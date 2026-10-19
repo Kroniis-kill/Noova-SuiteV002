@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import App from './App';
+import NativeSplash from './components/ui/NativeSplash';
 import AdminPortalApp from './pages/admin-portal/AdminPortalApp';
 import { Capacitor } from '@capacitor/core';
 import './index.css'; 
@@ -43,6 +44,7 @@ root.render(
         (desactiva transformaciones/desplazamientos; mantiene opacidad). */}
     <MotionConfig reducedMotion="user">
       {isAdminPortalRoute ? <AdminPortalApp /> : <App />}
+      <NativeSplash />
     </MotionConfig>
   </React.StrictMode>
 );
