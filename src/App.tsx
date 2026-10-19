@@ -20,6 +20,7 @@ import { useToast } from './context/ToastContext';
 import { useUIStore } from './store/uiStore'; 
 import { isNativePlatform } from './utils/platformUtils'; 
 import { useThemeSync } from './hooks/useThemeSync';
+import { useSplashDone } from './utils/splashState';
 import InAppNotifications from './components/ui/InAppNotifications';
 import OneSignal from 'onesignal-cordova-plugin';
 
@@ -102,6 +103,7 @@ const MainLayout: React.FC = () => {
   const { notifications, isLoading, accounts, clients, settings } = useData(); 
   const { showAlert } = useAlert(); 
   const { showToast } = useToast();
+  const splashDone = useSplashDone();
 
   useThemeSync(settings?.theme);
 
@@ -151,6 +153,8 @@ const MainLayout: React.FC = () => {
 
   // --- STARTUP SUMMARY LOGIC ---
   useEffect(() => {
+    // Espera a que la splash termine y la app esté estable antes de avisar.
+    if (!splashDone) return;
     if (isAuthenticated && !isLoading && notifications.length > 0) {
         const hasShown = sessionStorage.getItem('noova_startup_summary_shown');
         if (hasShown) return;
@@ -168,16 +172,17 @@ const MainLayout: React.FC = () => {
             if (pendingPay > 0) summaryText += `• ${pendingPay} pagos pendientes.\n`;
             summaryText += '\nRevisa la sección de alertas para más detalles.';
 
-            showAlert({
-                title: `¡Atención Requerida! (${urgentItems.length})`,
-                message: summaryText,
-                type: 'warning'
-            });
-
             sessionStorage.setItem('noova_startup_summary_shown', 'true');
+            setTimeout(() => {
+                showAlert({
+                    title: `¡Atención Requerida! (${urgentItems.length})`,
+                    message: summaryText,
+                    type: 'warning'
+                });
+            }, 400);
         }
     }
-  }, [isAuthenticated, isLoading, notifications, showAlert]);
+  }, [splashDone, isAuthenticated, isLoading, notifications, showAlert]);
 
   // Sincronizar Clics de Notificaciones / DeepLinks
   useEffect(() => {

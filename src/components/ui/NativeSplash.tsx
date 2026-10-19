@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { isNativePlatform } from '../../utils/platformUtils';
+import { markSplashDone } from '../../utils/splashState';
 
 /**
  * Splash animada de Noova (solo app nativa / Capacitor).
@@ -35,9 +36,9 @@ const NativeSplash: React.FC = () => {
   );
 
   useEffect(() => {
-    if (phase === 'gone') return;
+    if (phase === 'gone') { markSplashDone(); return; }
     const t1 = setTimeout(() => setPhase('fade'), SHOW_MS);
-    const t2 = setTimeout(() => setPhase('gone'), SHOW_MS + FADE_MS);
+    const t2 = setTimeout(() => { setPhase('gone'); markSplashDone(); }, SHOW_MS + FADE_MS);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -47,7 +48,7 @@ const NativeSplash: React.FC = () => {
     <div
       aria-hidden="true"
       style={{
-        position: 'fixed', inset: 0, zIndex: 99999, background: '#020203',
+        position: 'fixed', inset: 0, zIndex: 2147483647, background: '#020203',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         overflow: 'hidden', opacity: phase === 'fade' ? 0 : 1,
         transition: `opacity ${FADE_MS}ms ease-out`,

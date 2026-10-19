@@ -15,8 +15,8 @@ interface LayoutSelectorProps {
 }
 
 const LayoutSelector: React.FC<LayoutSelectorProps> = (props) => {
-  const [isMobile, setIsMobile] = useState(true);
-  const [mounted, setMounted] = useState(false);
+  // Se calcula de forma síncrona para no renderizar un frame vacío (parpadeo) al arrancar.
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 1024);
 
   useEffect(() => {
     // Initial check
@@ -26,14 +26,11 @@ const LayoutSelector: React.FC<LayoutSelectorProps> = (props) => {
     };
     
     checkLayout();
-    setMounted(true);
 
     // Listener
     window.addEventListener('resize', checkLayout);
     return () => window.removeEventListener('resize', checkLayout);
   }, []);
-
-  if (!mounted) return null; // Avoid hydration mismatch
 
   return (
     <>

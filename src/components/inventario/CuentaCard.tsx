@@ -1,7 +1,7 @@
 import React from 'react';
 import { Account } from '../../types';
 import { getAccountStatus, calculateOccupancy, getDaysRemaining } from '../../utils/inventarioUtils';
-import { ChevronRight, Calendar, Lock, Mail, Users, AlertTriangle, Truck } from 'lucide-react';
+import { ChevronRight, Calendar, Lock, Mail, User, Plus, AlertTriangle, Truck } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import Card from '../ui/Card';
 
@@ -10,6 +10,9 @@ interface CuentaCardProps {
   onClick?: (acc: Account) => void; 
   isActive?: boolean;
 }
+
+// Hasta este número de perfiles se dibujan casillas; con más, se usa la barra de progreso.
+const MAX_VISIBLE_SLOTS = 6;
 
 const CuentaCard: React.FC<CuentaCardProps> = React.memo(({ account, onClick, isActive }) => {
   const { settings } = useData();
@@ -98,37 +101,51 @@ const CuentaCard: React.FC<CuentaCardProps> = React.memo(({ account, onClick, is
                   {isFailing && <AlertTriangle size={14} className="text-status-expiring animate-pulse shrink-0" />}
                </div>
                <div className={`flex items-center gap-2 ${isFailing ? 'opacity-40' : ''}`}>
-                   <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-sunken border border-border-subtle">
+                   <div className="flex items-center gap-1.5">
                       <Lock size={10} className="text-text-faint" />
-                      <span className="text-tiny font-mono text-text-muted truncate max-w-[100px]">{account.password}</span>
+                      <span className="text-tiny font-mono text-text-muted truncate max-w-[140px]">{account.password}</span>
                    </div>
                </div>
             </div>
          </div>
 
-         <div className={`flex items-end justify-between pt-1 ${isFailing ? 'opacity-40' : ''}`}>
-             <div className={`flex flex-col gap-1 ${isFailing ? 'lg:hidden' : ''}`}>
-                <span className="text-micro font-bold text-text-disabled uppercase tracking-wider">Vencimiento</span>
-                <div className="flex items-center gap-1.5 text-caption font-mono font-medium text-text-secondary">
-                   <Calendar size={12} className={isExpired || isWarning || isToday ? "text-status-danger-soft" : "text-text-disabled"} />
-                   <span>{account.endDate}</span>
-                   <span className="text-tiny text-text-faint font-sans ml-1 opacity-70">
-                      ({daysLeft} días)
-                   </span>
-                </div>
+         <div className={`flex items-center justify-between ${isFailing ? 'opacity-40' : ''}`}>
+             <div className={`flex items-center gap-1.5 text-caption font-mono font-medium text-text-secondary ${isFailing ? 'lg:hidden' : ''}`}>
+                <Calendar size={12} className={isExpired || isWarning || isToday ? "text-status-danger-soft" : "text-text-disabled"} />
+                <span>{account.endDate}</span>
+                <span className="text-tiny text-text-faint font-sans ml-1 opacity-70">
+                   ({daysLeft} días)
+                </span>
              </div>
 
-             <div className="flex flex-col items-end gap-1">
-                <div className="flex items-center gap-1 text-tiny text-text-muted">
-                   <Users size={10} />
-                   <span>{usedSlots}/{totalSlots}</span>
-                </div>
-                <div className="w-16 h-1.5 bg-surface-sunken rounded-full overflow-hidden border border-border-subtle">
-                   <div 
-                     className={`h-full rounded-full transition-all duration-500 ${progressColor}`} 
-                     style={{ width: `${progress}%` }} 
-                   />
-                </div>
+             <div className="flex items-center gap-2" title={`${usedSlots}/${totalSlots} perfiles ocupados`}>
+                <span className="text-tiny font-medium text-text-muted">{usedSlots}/{totalSlots}</span>
+                {totalSlots <= MAX_VISIBLE_SLOTS ? (
+                   <div className="flex items-center gap-1" aria-hidden="true">
+                      {Array.from({ length: totalSlots }).map((_, i) => {
+                         const filled = i < usedSlots;
+                         return (
+                            <div
+                               key={i}
+                               className={`w-4 h-4 rounded-[5px] border border-dashed flex items-center justify-center ${
+                                  filled
+                                     ? 'border-status-success/60 bg-status-success/15 text-status-success-soft'
+                                     : 'border-border-strong text-text-faint'
+                               }`}
+                            >
+                               {filled ? <User size={10} strokeWidth={2.4} /> : <Plus size={9} strokeWidth={2.6} />}
+                            </div>
+                         );
+                      })}
+                   </div>
+                ) : (
+                   <div className="w-16 h-1.5 bg-surface-sunken rounded-full overflow-hidden border border-border-subtle">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${progressColor}`}
+                        style={{ width: `${progress}%` }}
+                      />
+                   </div>
+                )}
              </div>
          </div>
       </div>

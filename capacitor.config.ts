@@ -4,6 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.noova.suite',
   appName: 'Noova Suite',
   webDir: 'dist',
+  backgroundColor: '#050506',
   android: {
     allowMixedContent: false,
   },
