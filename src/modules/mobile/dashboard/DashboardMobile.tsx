@@ -678,341 +678,538 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
     error: { label: 'Error al subir', dot: 'bg-status-danger' },
   }[syncState];
 
+  // ================= DERIVADOS DEL NUEVO DISEÑO =================
+  const mainCurrency = settings.currency || 'USD';
+  const subCurrency = settings.subCurrency;
+  const exchangeRate = settings.exchangeRate || 0;
+  const isMainStrong = ['USD', 'USDT', 'USDC', 'EUR'].includes(mainCurrency);
+
+  const splitMoney = (n: number) => formatMoney(n).split('.');
+
+  const [slide, setSlide] = useState(0);
+
+  const slideKeys = [
+    widgets.showSales && 'balance',
+    widgets.showProfit && 'sales',
+    widgets.showProfit && 'profit',
+    widgets.showExchangeRate && 'rate',
+  ].filter(Boolean) as string[];
+
+  const handleCarouselScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    if (el.clientWidth > 0) setSlide(Math.round(el.scrollLeft / (el.clientWidth + 12)));
+  };
+
+  const salesMonthStats = useMemo(() => {
+    const now = new Date();
+    const DAYS = 12;
+    const daily: number[] = Array(DAYS).fill(0);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    let count = 0;
+
+    sales.forEach(s => {
+      const d = new Date(s.date);
+      if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) count++;
+      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const diff = Math.round((today - day) / 86400000);
+      if (diff >= 0 && diff < DAYS) daily[DAYS - 1 - diff] += s.amount;
+    });
+
+    return { count, daily, max: Math.max(...daily, 1) };
+  }, [sales]);
+
+  const profitMargin = profitBreakdown.revenue > 0
+    ? Math.max(0, Math.min(100, (realMonthlyProfit / profitBreakdown.revenue) * 100))
+    : 0;
+
+  const profitBadge = { loss: 'Bajo', low: 'Justo', normal: 'Normal' }[profitStatus];
+
+  const profitGradient = {
+    loss: 'from-status-danger to-rose-900',
+    low: 'from-status-warning to-amber-800',
+    normal: 'from-brand-primary to-brand-accent',
+  }[profitStatus];
+
+  const expiringCount = useMemo(
+    () => sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length,
+    [sales, warningDays]
+  );
+
+  const soonGroups = expiringSalesGroups.slice(0, 3);
+
+  const failureStats = useMemo(() => {
+    const clientIds = new Set<string>();
+    pendingFailures.forEach(f => {
+      const sale = sales.find(s => s.id === f.saleId);
+      if (sale) clientIds.add(sale.clientId);
+    });
+    return { count: pendingFailures.length, clients: clientIds.size };
+  }, [pendingFailures, sales]);
+
+  const accountSecondary = (acc: FinancialAccount) => {
+    if (!exchangeRate || !subCurrency) return null;
+
+    if (acc.currency === mainCurrency) {
+      const v = isMainStrong ? acc.balance * exchangeRate : acc.balance / exchangeRate;
+      return `≈ ${formatMoney(v)} ${subCurrency}`;
+    }
+
+    return `≈ ${formatMoney(convertToMain(acc.balance, acc.currency))} ${mainCurrency}`;
+  };
+
+  const stockPreview = stockDataByUrgency.slice(0, 3);
+  const stockMax = Math.max(...stockData.map(s => s.totalFree), 1);
+
+  const relativeDay = (iso: string) => {
+    const d = new Date(iso);
+    const n = new Date();
+    const diff = Math.round(
+      (new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime() -
+        new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86400000
+    );
+    if (diff === 0) return 'Hoy';
+    if (diff === 1) return 'Ayer';
+    return d.toLocaleDateString();
+  };
+
   return (
     <div className="min-h-dvh pb-32 bg-bg font-sans text-text-primary relative overflow-x-hidden">
 
-      <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-6`}>
+      <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-5`}>
 
           {/* ================= ENCABEZADO ================= */}
-          <div className="flex justify-between items-center">
+          <div className="relative flex justify-between items-center">
+              <Avatar
+                name={user?.name || 'Usuario'}
+                image={user?.avatar}
+                size={40}
+                className="rounded-full shrink-0"
+              />
+
+              <h1 className="absolute left-1/2 -translate-x-1/2 text-[22px] font-black tracking-tight text-text-primary leading-none">
+                  noova<span className="text-brand-accent">.</span>
+              </h1>
+
               <div className="flex items-center gap-3">
-                  <Avatar
-                    name={user?.name || 'Usuario'}
-                    image={user?.avatar}
-                    size={40}
-                    className="rounded-full shrink-0"
-                  />
-
-                  <div className="flex flex-col">
-                      <p className="text-text-disabled text-nano font-black uppercase tracking-[0.2em] leading-none mb-1">
-                        {greeting}
-                      </p>
-
-                      <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
-                          {user?.name?.split(' ')[0] || 'Hola'}
-                          <span className="text-brand-primary">.</span>
-                      </h1>
-                  </div>
-              </div>
-
-              <div className="flex gap-3">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
 
                   <motion.button
+                      aria-label="Notificaciones"
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setIsNotifOpen(true)}
-                      className="w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
+                      className="tap-44 w-9 h-9 flex items-center justify-center text-text-muted relative transition-colors hover:text-text-primary"
                   >
-                      <Bell size={18} />
+                      <Bell size={20} />
 
-                      {(sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length > 0) && (
-                          <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-dot-accent" />
+                      {expiringCount > 0 && (
+                          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-accent text-white text-micro font-bold flex items-center justify-center">
+                              {expiringCount > 9 ? '9+' : expiringCount}
+                          </span>
                       )}
                   </motion.button>
               </div>
           </div>
 
-          {/* ================= TARJETA PRINCIPAL (Balance) ================= */}
-          {widgets.showSales && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="relative"
-            >
-                <div className="relative z-10 overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-3.5 transition-all duration-500 active:scale-[0.99]">
+          {/* ================= CARRUSEL SUPERIOR ================= */}
+          {slideKeys.length > 0 && (
+            <div>
+              <div
+                onScroll={handleCarouselScroll}
+                style={{ scrollbarWidth: 'none' }}
+                className="flex gap-3 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
+              >
+                {/* 1 · Balance total */}
+                {widgets.showSales && (
+                  <div className="snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-brand-gradient shadow-2xl p-5 h-[172px] text-white">
+                    <svg
+                      className="absolute inset-x-0 bottom-0 w-full h-20 opacity-20"
+                      viewBox="0 0 360 80"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M0 70 L60 52 L110 62 L170 30 L230 42 L290 18 L360 4 V80 H0Z" fill="currentColor" />
+                    </svg>
 
-                    {/* Balance */}
-                    <div className="flex justify-between items-start relative z-20">
-                        <div className="flex flex-col">
-                            <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
-                                <PiggyBank size={12} className="text-white" />
-                                Balance Total
-                            </span>
+                    <div className="relative flex items-center justify-between">
+                      <span className="text-sm font-semibold flex items-center gap-2">
+                        Balance total
+                        <button
+                          aria-label={showBalance ? 'Ocultar saldo' : 'Mostrar saldo'}
+                          onClick={toggleBalance}
+                          className="tap-44 w-6 h-6 flex items-center justify-center text-white/90"
+                        >
+                          {showBalance ? <Eye size={16} /> : <EyeOff size={16} />}
+                        </button>
+                      </span>
 
-                            <div className="flex items-baseline gap-1.5">
-                                <span className="text-lg font-bold text-white/60">
-                                  {settings.currency}
-                                </span>
-
-                                <h2 className="text-4xl font-black text-white tracking-tight">
-                                    {showBalance ? formatMoney(walletStats.totalMain).split('.')[0] : '•••••'}
-
-                                    <span className="text-2xl text-white/50">
-                                      .{showBalance ? formatMoney(walletStats.totalMain).split('.')[1] : '••'}
-                                    </span>
-                                </h2>
-                            </div>
-
-                            {settings.subCurrency && (
-                                <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
-                                    <RotateCcw size={9} className="text-white/70" />
-                                    {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="flex flex-col items-end gap-3">
-                             <button aria-label="Mostrar u ocultar contraseña"
-                               onClick={toggleBalance}
-                               className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
-                             >
-                                {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
-                             </button>
-
-                             <span className="text-micro font-black text-brand-lime tracking-wider">
-                               ACTIVO
-                             </span>
-                        </div>
+                      <span className="flex items-center gap-1.5 text-micro font-semibold uppercase tracking-wider text-white/70">
+                        <span className={`w-1.5 h-1.5 rounded-full ${syncFooter.dot}`} />
+                        {syncFooter.label}
+                      </span>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-micro font-semibold uppercase tracking-wider relative z-20">
-                        <div className="flex items-center gap-1.5 text-white/60">
-                             <div className={`w-1 h-1 rounded-full ${syncFooter.dot}`} />
+                    <div className="relative flex items-baseline gap-2 mt-3">
+                      <span className="text-lg font-semibold text-white/80">{mainCurrency}</span>
 
-                             {syncFooter.label}
-                        </div>
+                      <span className="text-[40px] font-black tracking-tight leading-none">
+                        {showBalance ? splitMoney(walletStats.totalMain)[0] : '•••••'}
+                        <span className="text-2xl text-white/60">
+                          .{showBalance ? splitMoney(walletStats.totalMain)[1] : '••'}
+                        </span>
+                      </span>
+                    </div>
+
+                    {subCurrency && (
+                      <div className="relative mt-3 text-label text-white/85 space-y-0.5">
+                        <p>≈ {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {subCurrency}</p>
+                        {exchangeRate > 0 && <p>{formatMoney(exchangeRate)} {subCurrency} / {mainCurrency}</p>}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* 2 · Ventas del mes */}
+                {widgets.showProfit && (
+                  <div className="snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-gradient-to-br from-status-success to-emerald-900 p-5 h-[172px] text-white">
+                    <p className="text-sm font-semibold">Ventas del mes</p>
+
+                    <div className="flex items-baseline gap-2 mt-3">
+                      <span className="text-lg font-semibold text-white/80">{mainCurrency}</span>
+
+                      <span className="text-[40px] font-black tracking-tight leading-none">
+                        {splitMoney(salesThisMonth)[0]}
+                        <span className="text-2xl text-white/60">.{splitMoney(salesThisMonth)[1]}</span>
+                      </span>
+                    </div>
+
+                    <p className="text-label text-white/85 mt-3">
+                      {salesMonthStats.count} {salesMonthStats.count === 1 ? 'venta' : 'ventas'} este mes
+                    </p>
+
+                    <div className="absolute inset-x-5 bottom-4 h-9 flex items-end gap-1.5" aria-hidden="true">
+                      {salesMonthStats.daily.map((v, i) => (
+                        <span
+                          key={i}
+                          className={`flex-1 rounded-sm ${i === salesMonthStats.daily.length - 1 ? 'bg-white' : 'bg-white/40'}`}
+                          style={{ height: `${Math.max(8, (v / salesMonthStats.max) * 100)}%` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 3 · Ganancia real */}
+                {widgets.showProfit && (
+                  <div className={`snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-gradient-to-br ${profitGradient} p-5 h-[172px] text-white`}>
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-semibold">Ganancia real</p>
+
+                      <span className="text-label font-bold px-2.5 py-0.5 rounded-full bg-white/20">
+                        {profitBadge}
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline gap-2 mt-3">
+                      <span className="text-lg font-semibold text-white/80">{mainCurrency}</span>
+
+                      <span className="text-[40px] font-black tracking-tight leading-none">
+                        {splitMoney(realMonthlyProfit)[0]}
+                        <span className="text-2xl text-white/60">.{splitMoney(realMonthlyProfit)[1]}</span>
+                      </span>
+                    </div>
+
+                    <p className="text-label text-white/85 mt-3">Ingresos − costos − retiros</p>
+
+                    <div className="absolute inset-x-5 bottom-4 flex items-center gap-3 text-label font-bold">
+                      <span className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
+                        <span className="block h-full rounded-full bg-white" style={{ width: `${profitMargin}%` }} />
+                      </span>
+
+                      Margen {Math.round(profitMargin)}%
+                    </div>
+                  </div>
+                )}
+
+                {/* 4 · Tasa de cambio */}
+                {widgets.showExchangeRate && (
+                  <div className="snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-surface-3 border border-border-subtle p-5 h-[172px] text-text-primary">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-semibold">Tasa de cambio</p>
+
+                      {!isEditingRate && (
+                        <button
+                          aria-label="Editar tasa de cambio"
+                          onClick={() => {
+                            setRateInput(String(settings.exchangeRate || ''));
+                            setIsEditingRate(true);
+                          }}
+                          className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/10 text-text-secondary flex items-center justify-center active:scale-90"
+                        >
+                          <Pencil size={14} />
+                        </button>
+                      )}
+                    </div>
+
+                    {isEditingRate ? (
+                      <div className="flex items-center gap-2 mt-4">
+                        <input
+                          autoFocus
+                          type="number"
+                          inputMode="decimal"
+                          aria-label="Nueva tasa de cambio"
+                          value={rateInput}
+                          onChange={(e) => setRateInput(e.target.value)}
+                          className="w-32 h-11 px-3 rounded-md bg-surface-sunken border border-brand-primary/30 text-lg font-bold text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
+                        />
+
+                        <span className="text-sm text-text-muted">{subCurrency || 'Bs'}</span>
 
                         <button
-                          onClick={() => setView('reports')}
-                          className="flex items-center gap-1 text-white/60 hover:text-white transition-colors"
+                          aria-label="Confirmar"
+                          onClick={handleSaveRate}
+                          className="tap-44 w-9 h-9 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
                         >
-                            Ver Reportes
-                            <ChevronRight size={10} />
+                          <Check size={16} />
                         </button>
-                    </div>
+
+                        <button
+                          aria-label="Cancelar"
+                          onClick={() => setIsEditingRate(false)}
+                          className="tap-44 w-9 h-9 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex items-baseline gap-2 mt-3">
+                        <span className="text-lg font-semibold text-text-muted">{subCurrency || 'Bs'}</span>
+
+                        <span className="text-[40px] font-black tracking-tight leading-none">
+                          {splitMoney(exchangeRate)[0]}
+                          <span className="text-2xl text-text-muted">.{splitMoney(exchangeRate)[1]}</span>
+                        </span>
+                      </div>
+                    )}
+
+                    <p className="text-label text-text-muted mt-3">por cada 1 {mainCurrency}</p>
+                    <p className="text-label text-text-disabled mt-0.5">Toca el lápiz para actualizarla</p>
+                  </div>
+                )}
+              </div>
+
+              {slideKeys.length > 1 && (
+                <div className="flex justify-center gap-1.5 mt-3" aria-hidden="true">
+                  {slideKeys.map((k, i) => (
+                    <span
+                      key={k}
+                      className={`h-1.5 rounded-full transition-all ${i === slide ? 'w-5 bg-brand-primary' : 'w-1.5 bg-border-strong'}`}
+                    />
+                  ))}
                 </div>
-            </motion.div>
+              )}
+            </div>
           )}
 
           <SubscriptionAlert />
           <OnboardingWidget onNavigate={setView} />
 
-          {/* Bento Grid Stats */}
+          {/* ================= INGRESOS / GASTOS ================= */}
           {widgets.showProfit && (
             <div className="grid grid-cols-2 gap-3">
-
-              <motion.div 
-                whileHover={{ y: -2 }}
-                className="bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm hover:border-status-success/30 transition-all group overflow-hidden relative"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                   <div className="w-7 h-7 rounded-sm bg-status-success/10 text-status-success-soft flex items-center justify-center transition-transform group-hover:scale-105">
-                      <TrendingUp size={14} strokeWidth={2.5} />
-                   </div>
-
-                   <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
-                     VENTAS
-                   </p>
+              <div className="bg-surface-1 border border-border-subtle rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-status-success text-white flex items-center justify-center shrink-0">
+                  <ArrowUpRight size={18} strokeWidth={2.5} />
                 </div>
 
-                <div className="flex items-baseline gap-1">
-                  <span className="text-tiny text-text-disabled font-black uppercase">
-                    {settings.currency}
-                  </span>
+                <div className="min-w-0">
+                  <p className="text-label text-text-muted">Ingresos</p>
 
-                  <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
-                    {formatMoney(salesThisMonth)}
+                  <p className="text-sm font-bold text-status-success-soft truncate">
+                    + {mainCurrency} {formatMoney(financeStats.income)}
                   </p>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div 
-                 whileHover={{ y: -2 }}
-                 className="bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm hover:border-rose-500/30 transition-all group overflow-hidden relative"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                   <div className="w-7 h-7 rounded-sm bg-rose-500/10 text-rose-400 flex items-center justify-center transition-transform group-hover:scale-105">
-                      <TrendingDown size={14} strokeWidth={2.5} />
-                   </div>
-
-                   <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
-                     GASTOS
-                   </p>
+              <div className="bg-surface-1 border border-border-subtle rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-status-danger text-white flex items-center justify-center shrink-0">
+                  <ArrowDownRight size={18} strokeWidth={2.5} />
                 </div>
 
-                <div className="flex items-baseline gap-1">
-                  <span className="text-tiny text-text-disabled font-black uppercase">
-                    {settings.currency}
-                  </span>
+                <div className="min-w-0">
+                  <p className="text-label text-text-muted">Gastos</p>
 
-                  <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
-                    {formatMoney(financeStats.expense)}
+                  <p className="text-sm font-bold text-status-danger-soft truncate">
+                    − {mainCurrency} {formatMoney(financeStats.expense)}
                   </p>
                 </div>
-              </motion.div>
-
+              </div>
             </div>
           )}
 
           {/* ================= ATAJOS RÁPIDOS ================= */}
           {widgets.showQuickActions && (
-            <div className="px-1">
-              <div className="grid grid-cols-4 gap-y-4">
+            <div className="grid grid-cols-4 gap-x-2 gap-y-4">
+              <button
+                onClick={() => setIsConfigModalOpen(true)}
+                className="flex flex-col items-center gap-2 active:scale-95 transition-all"
+              >
+                <div className="w-[60px] h-[60px] rounded-[18px] bg-brand-primary/20 text-brand-primary flex items-center justify-center">
+                  <SlidersHorizontal size={22} strokeWidth={2.25} />
+                </div>
 
+                <span className="text-caption font-medium text-text-primary leading-none">Editar</span>
+              </button>
+
+              {renderedActions.map((action, index) => (
                 <button
-                  onClick={() => setIsConfigModalOpen(true)}
-                  className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
+                  key={index}
+                  onClick={action.onClick}
+                  className="flex flex-col items-center gap-2 active:scale-95 transition-all"
                 >
-                  <div className="w-[52px] h-[52px] rounded-md bg-brand-gradient shadow-glow-sm flex items-center justify-center">
-                    <SlidersHorizontal
-                      size={20}
-                      className="text-white"
-                      strokeWidth={2.25}
-                    />
+                  <div className="w-[60px] h-[60px] rounded-[18px] bg-surface-1 border border-border-subtle text-text-primary flex items-center justify-center">
+                    <action.icon size={22} strokeWidth={2} />
                   </div>
 
-                  <span className="text-[10.5px] font-semibold text-text-primary leading-none">
-                    Editar
+                  <span className="text-caption font-medium text-text-secondary leading-none truncate max-w-[64px]">
+                    {action.label}
                   </span>
                 </button>
-
-                {renderedActions.map((action, index) => (
-                  <button
-                    key={index}
-                    onClick={action.onClick}
-                    className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
-                  >
-                    <div className="w-[52px] h-[52px] rounded-md bg-surface-4 flex items-center justify-center">
-                      <action.icon
-                        size={20}
-                        className="text-text-secondary"
-                        strokeWidth={2}
-                      />
-                    </div>
-
-                    <span className="text-[10.5px] font-medium text-text-secondary leading-none truncate max-w-[60px]">
-                      {action.label}
-                    </span>
-                  </button>
-                ))}
-
-              </div>
+              ))}
             </div>
           )}
 
-          {/* Tasa de cambio */}
-          {widgets.showExchangeRate && (
-            <div className="bg-surface-1 border border-border-subtle rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
-              <div className="w-9 h-9 rounded-lg bg-[rgb(var(--fg-rgb))]/5 text-text-muted flex items-center justify-center shrink-0">
-                <RefreshCw size={16} />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-tiny font-black text-text-disabled uppercase tracking-wider mb-0.5">
-                  Tasa de cambio
-                </p>
-
-                {isEditingRate ? (
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      autoFocus
-                      type="number"
-                      inputMode="decimal"
-                      value={rateInput}
-                      onChange={(e) => setRateInput(e.target.value)}
-                      className="w-24 h-7 px-2 rounded-md bg-surface-sunken border border-brand-primary/30 text-label text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
-                    />
-
-                    <span className="text-caption text-text-muted">
-                      {settings.subCurrency || 'Bs'}
-                    </span>
-
-                    <button aria-label="Confirmar"
-                      onClick={handleSaveRate}
-                      className="tap-44 w-6 h-6 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
-                    >
-                      <Check size={12} />
-                    </button>
-
-                    <button aria-label="Cerrar"
-                      onClick={() => setIsEditingRate(false)}
-                      className="tap-44 w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
-                    >
-                      <X size={12} />
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setRateInput(String(settings.exchangeRate || ''));
-                      setIsEditingRate(true);
-                    }}
-                    className="flex items-center gap-1.5"
-                  >
-                    <span className="text-sm font-bold text-text-primary">
-                      1 {settings.currency || 'USD'} = {(settings.exchangeRate || 0).toLocaleString()} {settings.subCurrency || 'Bs'}
-                    </span>
-
-                    <Pencil size={11} className="text-brand-primary" />
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Vencimientos · Ventas */}
-          {widgets.showExpiringSales && expiringSalesGroups.length > 0 && (
+          {/* ================= VENCEN PRONTO ================= */}
+          {widgets.showExpiringSales && soonGroups.length > 0 && (
             <div>
-              <div className="flex justify-between items-center px-1 mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-status-danger/15 text-status-danger-soft flex items-center justify-center">
-                    <AlertTriangle size={14} />
-                  </div>
+              <div className="flex justify-between items-center mb-2.5 px-0.5">
+                <h3 className="text-[15px] font-bold text-text-primary flex items-center gap-2">
+                  Vencen pronto
 
-                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
-                    Vencimientos · Ventas
-                  </h3>
-
-                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-status-danger/15 text-status-danger-soft">
+                  <span className="text-label font-bold px-2 py-0.5 rounded-full bg-status-warning/15 text-status-warning-soft">
                     {expiringSalesGroups.length}
                   </span>
-                </div>
+                </h3>
 
                 <button
                   onClick={() => setView('expired')}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
                 >
-                  Ver todos <ChevronRight size={12} />
+                  Ver todas <ChevronRight size={14} />
                 </button>
               </div>
 
-              <div className="space-y-2 max-h-[360px] overflow-y-auto custom-scrollbar pr-0.5">
-                {expiringSalesGroups.map(group => {
+              <div className="bg-surface-1 border border-border-subtle rounded-2xl divide-y divide-hairline shadow-sm overflow-hidden">
+                {soonGroups.map(group => {
                   const groupSales = group.renewalGroups.flatMap(g => g.sales);
+                  const days = Math.min(...groupSales.map(s => getDaysRemaining(s.expiryDate)));
+                  const first = groupSales[0];
 
-                  const client: Client = {
-                    id: group.clientId,
-                    name: group.clientName,
-                    phone: group.clientPhone,
-                    registrationDate: '',
-                    activeServices: 0
-                  } as Client;
+                  const serviceLabel = `${first?.serviceName || 'Servicio'} · ${first?.saleType === 'cuenta_completa' ? 'Cuenta completa' : 'Perfil'}${groupSales.length > 1 ? ` +${groupSales.length - 1}` : ''}`;
+
+                  const pillTone = days <= 0
+                    ? 'bg-status-danger/15 text-status-danger-soft'
+                    : 'bg-status-warning/15 text-status-warning-soft';
+
+                  const pillLabel = days < 0 ? `Vencida ${Math.abs(days)}d` : days === 0 ? 'Hoy' : `${days} d`;
 
                   return (
-                    <ExpiredCard
-                      key={group.clientId}
-                      sales={groupSales}
-                      client={client}
-                      settings={settings}
-                      onRenew={handleRenewFromDashboard}
-                      onClick={() => setView('expired')}
-                      onMessageClick={handleSendExpiryReminder}
-                    />
+                    <div key={group.clientId} className="flex items-center gap-3 p-3">
+                      <button
+                        onClick={() => setView('expired')}
+                        className="flex items-center gap-3 flex-1 min-w-0 text-left"
+                      >
+                        <Avatar name={group.clientName} size={40} className="rounded-full shrink-0" />
+
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-text-primary truncate">{group.clientName}</p>
+                          <p className="text-label text-text-muted truncate">{serviceLabel}</p>
+                        </div>
+                      </button>
+
+                      <span className={`text-label font-bold px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap ${pillTone}`}>
+                        {pillLabel}
+                      </span>
+
+                      <button
+                        aria-label={`Renovar a ${group.clientName}`}
+                        onClick={() => handleRenewFromDashboard(groupSales)}
+                        className="tap-44 w-10 h-10 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center shrink-0 active:scale-90 transition-all"
+                      >
+                        <RefreshCw size={16} />
+                      </button>
+                    </div>
                   );
                 })}
+              </div>
+            </div>
+          )}
+
+          {/* ================= CUENTAS EN FALLA ================= */}
+          {widgets.showAgenda && failureStats.count > 0 && (
+            <button
+              onClick={() => setView('agenda')}
+              className="w-full text-left rounded-2xl bg-status-danger/10 border border-status-danger/30 p-3.5 flex items-center gap-3 active:scale-[0.98] transition-all"
+            >
+              <div className="w-10 h-10 rounded-xl bg-status-danger/15 text-status-danger-soft flex items-center justify-center shrink-0">
+                <AlertTriangle size={18} />
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-text-primary">
+                  {failureStats.count} {failureStats.count === 1 ? 'cuenta en falla' : 'cuentas en falla'}
+                </p>
+
+                <p className="text-label text-status-danger-soft">
+                  {failureStats.clients === 1 ? 'Afecta a 1 cliente' : `Afectan a ${failureStats.clients} clientes`}
+                </p>
+              </div>
+
+              <span className="text-body-sm font-bold text-status-danger-soft shrink-0">Agenda</span>
+            </button>
+          )}
+
+          {/* ================= MIS CUENTAS ================= */}
+          {widgets.showSales && sortedAccounts.length > 0 && (
+            <div>
+              <div className="flex justify-between items-center mb-2.5 px-0.5">
+                <h3 className="text-[15px] font-bold text-text-primary">Mis cuentas</h3>
+
+                <button
+                  onClick={() => {
+                    haptic('nav');
+                    setView('accounts');
+                  }}
+                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
+                >
+                  Ver todas <ChevronRight size={14} />
+                </button>
+              </div>
+
+              <div
+                style={{ scrollbarWidth: 'none' }}
+                className="flex gap-3 overflow-x-auto snap-x [&::-webkit-scrollbar]:hidden -mx-[var(--mobile-side-pad)] px-[var(--mobile-side-pad)]"
+              >
+                {sortedAccounts.map(acc => (
+                  <div
+                    key={acc.id}
+                    className={`snap-start shrink-0 w-[calc(50%-6px)] min-w-[150px] bg-surface-1 border border-border-subtle rounded-2xl p-3.5 shadow-sm ${acc.isActive === false ? 'opacity-50' : ''}`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Avatar name={acc.name} size={26} className="rounded-full shrink-0" />
+                      <p className="text-body-sm font-semibold text-text-primary truncate">{acc.name}</p>
+                    </div>
+
+                    <p className="text-xl font-black text-text-primary mt-2.5 tracking-tight truncate">
+                      {showBalance ? `${acc.currency === mainCurrency ? mainCurrency : acc.currency} ${formatMoney(acc.balance)}` : '••••••'}
+                    </p>
+
+                    <p className="text-label text-text-muted truncate">
+                      {showBalance ? accountSecondary(acc) ?? '\u00A0' : '\u00A0'}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -1091,276 +1288,117 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
             </div>
           )}
 
-          {/* Stock */}
-          {widgets.showStock && stockDataByUrgency.length > 0 && (
+          {/* ================= STOCK DISPONIBLE ================= */}
+          {widgets.showStock && stockPreview.length > 0 && (
             <div>
-              <div className="flex justify-between items-center px-1 mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-status-success/15 text-status-success-soft flex items-center justify-center">
-                    <Search size={14} />
-                  </div>
-
-                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
-                    Stock
-                  </h3>
-
-                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/10 text-text-disabled">
-                    {stockDataByUrgency.length}
-                  </span>
-                </div>
+              <div className="flex justify-between items-center mb-2.5 px-0.5">
+                <h3 className="text-[15px] font-bold text-text-primary">Stock disponible</h3>
 
                 <button
                   onClick={() => {
                     setSelectedStockService(null);
                     setIsStockFinderOpen(true);
                   }}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
                 >
-                  Ver todos <ChevronRight size={12} />
+                  Consultar <ChevronRight size={14} />
                 </button>
               </div>
 
-              <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-0.5">
-                {stockDataByUrgency.map(svc => {
+              <div className="bg-surface-1 border border-border-subtle rounded-2xl p-4 space-y-4 shadow-sm">
+                {stockPreview.map(svc => {
                   const isOut = svc.totalFree === 0;
                   const isLow = !isOut && svc.totalFree <= 2;
 
-                  const tone = isOut
-                    ? {
-                        bg: 'bg-status-danger/[0.06]',
-                        border: 'border-status-danger/20',
-                        chip: 'bg-status-danger/15 text-status-danger-soft',
-                        text: 'text-status-danger-soft',
-                        label: 'Sin stock'
-                      }
+                  const textTone = isOut
+                    ? 'text-status-danger-soft'
                     : isLow
-                      ? {
-                          bg: 'bg-status-warning/[0.06]',
-                          border: 'border-status-warning/20',
-                          chip: 'bg-status-warning/15 text-status-warning-soft',
-                          text: 'text-status-warning-soft',
-                          label: 'Quedan pocos'
-                        }
-                      : {
-                          bg: 'bg-surface-1',
-                          border: 'border-border-subtle',
-                          chip: 'bg-status-success/10 text-status-success-soft',
-                          text: 'text-status-success-soft',
-                          label: 'Disponible'
-                        };
+                      ? 'text-status-warning-soft'
+                      : 'text-status-success-soft';
+
+                  const barTone = isOut
+                    ? 'bg-status-danger'
+                    : isLow
+                      ? 'bg-status-warning'
+                      : 'bg-status-success';
 
                   return (
-                    <div
+                    <button
                       key={svc.id}
                       onClick={() => setSelectedStockService(svc)}
-                      className={`${tone.bg} border ${tone.border} rounded-xl p-3 flex items-center gap-3 active:scale-[0.98] transition-all cursor-pointer shadow-sm`}
+                      className="block w-full text-left active:opacity-70 transition-opacity"
                     >
-                      <div className={`w-9 h-9 rounded-lg ${tone.chip} flex items-center justify-center shrink-0 overflow-hidden`}>
-                        {svc.image_url ? (
-                          <img
-                            src={svc.image_url}
-                            alt={svc.name}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <Layers size={15} />
-                        )}
+                      <div className="flex justify-between items-center text-sm font-semibold text-text-primary">
+                        <span className="truncate">{svc.name}</span>
+
+                        <span className={`${textTone} shrink-0 ml-2`}>
+                          {isOut ? 'Sin stock' : `${svc.totalFree} ${svc.totalFree === 1 ? 'cupo' : 'cupos'}`}
+                        </span>
                       </div>
 
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-text-primary truncate">
-                          {svc.name}
-                        </p>
-
-                        <p className={`text-tiny ${isOut || isLow ? tone.text : 'text-text-disabled'}`}>
-                          {tone.label}
-                        </p>
+                      <div className="h-1.5 rounded-full bg-[rgb(var(--fg-rgb))]/10 mt-2 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${barTone}`}
+                          style={{ width: `${isOut ? 0 : Math.max(6, (svc.totalFree / stockMax) * 100)}%` }}
+                        />
                       </div>
-
-                      <span className={`text-base font-black shrink-0 ${tone.text}`}>
-                        {svc.totalFree}
-                      </span>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
             </div>
           )}
 
-          {/* Agenda (fallas pendientes) */}
-          {widgets.showAgenda && pendingFailures.length > 0 && (
-            <div>
-              <div className="flex justify-between items-center px-1 mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-brand-primary/15 text-brand-primary flex items-center justify-center">
-                    <ClipboardList size={14} />
-                  </div>
-
-                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
-                    Agenda
-                  </h3>
-
-                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-brand-primary/15 text-brand-primary">
-                    {pendingFailures.length}
-                  </span>
-                </div>
-
-                <button
-                  onClick={() => setView('agenda')}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
-                >
-                  Ver todas <ChevronRight size={12} />
-                </button>
-              </div>
-
-              <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-0.5">
-                {pendingFailures.map(f => {
-                  const sale = sales.find(s => s.id === f.saleId);
-                  const client = sale ? clients.find(c => c.id === sale.clientId) : null;
-
-                  const daysAgo = Math.max(
-                    0,
-                    Math.floor(
-                      (Date.now() - new Date(f.createdAt).getTime()) /
-                      (1000 * 3600 * 24)
-                    )
-                  );
-
-                  const timeLabel =
-                    daysAgo === 0
-                      ? 'hoy'
-                      : daysAgo === 1
-                        ? 'hace 1 día'
-                        : `hace ${daysAgo} días`;
-
-                  const tone = daysAgo >= 3
-                    ? {
-                        bg: 'bg-status-danger/10',
-                        text: 'text-status-danger-soft'
-                      }
-                    : daysAgo >= 1
-                      ? {
-                          bg: 'bg-status-warning/10',
-                          text: 'text-status-warning-soft'
-                        }
-                      : {
-                          bg: 'bg-brand-primary/10',
-                          text: 'text-brand-primary'
-                        };
-
-                  return (
-                    <div
-                      key={f.id}
-                      className="bg-surface-1 border border-border-subtle rounded-xl p-3 flex items-start gap-3 shadow-sm"
-                    >
-                      <div
-                        onClick={() => setView('agenda')}
-                        className={`w-9 h-9 rounded-lg ${tone.bg} ${tone.text} flex items-center justify-center shrink-0 cursor-pointer mt-0.5`}
-                      >
-                        <AlertTriangle size={15} />
-                      </div>
-
-                      <div
-                        onClick={() => setView('agenda')}
-                        className="flex-1 min-w-0 cursor-pointer"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs font-semibold text-text-primary truncate">
-                            {client?.name || 'Cliente'} {sale ? `· ${sale.serviceName}` : ''}
-                          </p>
-
-                          <span className={`text-micro font-semibold ${tone.text} shrink-0`}>
-                            {timeLabel}
-                          </span>
-                        </div>
-
-                        <p className="text-tiny text-text-disabled truncate mt-0.5">
-                          {f.notes || 'Sin notas'}
-                        </p>
-                      </div>
-
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          deleteFailure(f.id);
-                        }}
-                        className="tap-44 w-7 h-7 rounded-lg bg-status-success/15 text-status-success-soft flex items-center justify-center shrink-0 active:scale-90 transition-all mt-0.5"
-                        title="Marcar como resuelto"
-                      >
-                        <Check size={14} />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
+          {/* ================= ÚLTIMOS MOVIMIENTOS ================= */}
           {widgets.showMovements && (
             <div className="pb-10">
-              <div className="flex justify-between items-center px-1 mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-brand-primary/15 text-brand-primary flex items-center justify-center">
-                    <ArrowUpRight size={14} />
-                  </div>
-
-                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
-                    Últimos movimientos
-                  </h3>
-                </div>
+              <div className="flex justify-between items-center mb-2.5 px-0.5">
+                <h3 className="text-[15px] font-bold text-text-primary">Últimos movimientos</h3>
 
                 <button
                   onClick={() => {
                     haptic('nav');
                     setView('accounts');
                   }}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
                 >
-                  Ver todos <ChevronRight size={12} />
+                  Ver todos <ChevronRight size={14} />
                 </button>
               </div>
 
-              <div className="space-y-2">
-                {monthlyMovements.slice(0, 5).map(mov => {
+              <div className="bg-surface-1 border border-border-subtle rounded-2xl divide-y divide-hairline shadow-sm overflow-hidden">
+                {monthlyMovements.slice(0, 3).map(mov => {
                   const isIncome = mov.type === 'funding' || mov.type === 'transfer_in';
 
                   return (
-                    <div
+                    <button
                       key={mov.id}
                       onClick={() => setSelectedMovement(mov)}
-                      className="bg-surface-1 border border-border-subtle rounded-xl p-3 flex items-center justify-between active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+                      className="w-full flex items-center gap-3 p-3.5 text-left active:bg-[rgb(var(--fg-rgb))]/5 transition-colors"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isIncome ? 'bg-status-success/10 text-status-success-soft' : 'bg-status-danger/10 text-status-danger-soft'}`}>
-                          {isIncome ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
-                        </div>
-
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold text-text-primary truncate">
-                            {mov.description || 'Movimiento'}
-                          </p>
-
-                          <p className="text-tiny text-text-disabled">
-                            {new Date(mov.date).toLocaleDateString()}
-                          </p>
-                        </div>
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isIncome ? 'bg-status-success/15 text-status-success-soft' : 'bg-status-danger/15 text-status-danger-soft'}`}>
+                        {isIncome ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
                       </div>
 
-                      <div className="flex flex-col items-end shrink-0 ml-2">
-                        <span className={`text-sm font-bold ${isIncome ? 'text-status-success-soft' : 'text-status-danger-soft'}`}>
-                          {isIncome ? '+' : '-'}{mov.amount}
-                        </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-text-primary truncate">
+                          {mov.description || 'Movimiento'}
+                        </p>
 
-                        <span className="text-micro text-text-disabled uppercase">
-                          {mov.paymentMethod || 'Manual'}
-                        </span>
+                        <p className="text-label text-text-muted truncate">
+                          {relativeDay(mov.date)} · {mov.paymentMethod || 'Manual'}
+                        </p>
                       </div>
-                    </div>
+
+                      <span className={`text-sm font-bold shrink-0 ${isIncome ? 'text-status-success-soft' : 'text-status-danger-soft'}`}>
+                        {isIncome ? '+' : '−'}{formatMoney(mov.amount)}
+                      </span>
+                    </button>
                   );
                 })}
 
                 {monthlyMovements.length === 0 && (
-                  <div className="py-12 text-center text-text-disabled text-xs bg-surface-1 border border-hairline rounded-xl">
+                  <div className="py-12 text-center text-text-disabled text-xs">
                     No hay movimientos este mes.
                   </div>
                 )}
@@ -1586,15 +1624,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
               </button>
           </div>
       </Modal>
-
-      <NotificationCenter 
-         isOpen={isNotifOpen} 
-         onClose={() => setIsNotifOpen(false)} 
-         onNavigate={(view) => {
-            setIsNotifOpen(false);
-            setView(view);
-         }} 
-      />
 
       <NotificationCenter 
          isOpen={isNotifOpen} 
