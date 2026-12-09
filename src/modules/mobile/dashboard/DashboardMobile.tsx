@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useData } from '../../../context/DataContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useToast } from '../../../context/ToastContext';
@@ -14,7 +14,7 @@ import {
   Receipt, Bell, Eye, EyeOff, Search, MonitorPlay, Key, 
   ChevronRight, SlidersHorizontal, PiggyBank, HelpCircle, RotateCcw, UserMinus, AlertOctagon, CheckCircle2,
   RefreshCw, DollarSign, User, Briefcase, Truck, UserPlus, BarChart3, AlertTriangle, ArrowLeft, Copy,
-  ClipboardList, Trash2, Calculator, Package, Store, Users, Settings, X, Box, Cloud, CloudOff, UploadCloud, MessageCircle, Pencil, Check
+  ClipboardList, Trash2, Calculator, Package, Store, Users, Settings, X, Box, Cloud, CloudOff, UploadCloud, MessageCircle, Pencil, Check, Menu
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ViewState, Movement, FinancialAccount, Sale, Reseller, Provider, Client, PayableExpense } from '../../../types';
@@ -171,6 +171,12 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
   const formatMoney = (amount: number) => amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+  // Separa "1,248.50" en entero ("1,248") y decimales ("50") para mostrar los decimales más pequeños.
+  const splitMoney = (amount: number) => {
+    const [int, dec] = formatMoney(amount).split('.');
+    return { int, dec };
+  };
+
   const [activeTab, setActiveTab] = useState<'wallets' | 'movements'>('wallets');
 
   // Modals
@@ -199,6 +205,9 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   const [rateInput, setRateInput] = useState('');
   const [editingAccount, setEditingAccount] = useState<FinancialAccount | null>(null);
   const [selectedMovement, setSelectedMovement] = useState<Movement | null>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const salesThisMonth = useMemo(() => {
     const now = new Date();
@@ -233,6 +242,35 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   }, [stockData]);
 
   const warningDays = settings.salesPreferences?.warningDays ?? 2;
+
+  // Número que se muestra en la campana (antes era solo un punto)
+  const expiringCount = useMemo(
+    () => sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length,
+    [sales, warningDays]
+  );
+
+  // Tarjeta "Ventas del mes": cantidad de ventas del mes y barras de los últimos 12 días
+  const salesCountMonth = useMemo(() => {
+    const now = new Date();
+    return sales.filter(s => {
+      const d = new Date(s.date);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    }).length;
+  }, [sales]);
+
+  const salesLast12Days = useMemo(() => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const today = startOfDay(new Date());
+    const buckets = Array.from({ length: 12 }, () => 0);
+
+    sales.forEach(s => {
+      const diff = Math.round((today - startOfDay(new Date(s.date))) / DAY);
+      if (diff >= 0 && diff < 12) buckets[11 - diff] += s.amount;
+    });
+
+    return buckets;
+  }, [sales]);
 
   const expiringSalesGroups = useMemo(() => {
     const filtered = sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays);
@@ -389,6 +427,36 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
       return config[id];
   }).filter(Boolean);
+
+  // Carrusel de tarjetas (Balance, Ventas, Ganancia real, Tasa)
+  const carouselCount =
+    (widgets.showSales ? 1 : 0) +
+    (widgets.showProfit ? 2 : 0) +
+    (widgets.showExchangeRate ? 1 : 0);
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const step = el.clientWidth + 12; // ancho de la tarjeta + gap-3
+    setSlideIndex(Math.min(carouselCount - 1, Math.max(0, Math.round(el.scrollLeft / step))));
+  };
+
+  const scrollToSlide = (index: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * (el.clientWidth + 12), behavior: 'smooth' });
+  };
+
+  const menuItems: { label: string; icon: any; view: ViewState }[] = [
+    { label: 'Ventas', icon: Store, view: 'sales' },
+    { label: 'Contactos', icon: Users, view: 'contacts' },
+    { label: 'Inventario', icon: Package, view: 'inventory' },
+    { label: 'Reportes', icon: BarChart3, view: 'reports' },
+    { label: 'Agenda', icon: ClipboardList, view: 'agenda' },
+    { label: 'Reembolso', icon: Calculator, view: 'refund' },
+    { label: 'Papelera', icon: Trash2, view: 'trash' },
+    { label: 'Ajustes', icon: Settings, view: 'settings' },
+  ];
 
   const greeting = useMemo(() => {
     const hour = new Date().getHours();
@@ -678,264 +746,309 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
     error: { label: 'Error al subir', dot: 'bg-status-danger' },
   }[syncState];
 
-  // ================= DERIVADOS PARA EL DISEÑO DEL MOCKUP =================
-  const mainCurrency = settings.currency || 'USD';
-  const subCurrency = settings.subCurrency;
-  const exchangeRate = settings.exchangeRate || 0;
-  const isMainStrong = ['USD', 'USDT', 'USDC', 'EUR'].includes(mainCurrency);
-
-  // Formato "1.248,50" (igual al mockup)
-  const fmtEs = (n: number) =>
-    (n || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const splitEs = (n: number) => fmtEs(n).split(',');
-
-  const initials = (name: string) =>
-    (name || '?').trim().split(/\s+/).slice(0, 2).map(w => (w[0] || '').toUpperCase()).join('');
-
-  const [slide, setSlide] = useState(0);
-
-  const slideKeys = [
-    widgets.showSales && 'balance',
-    widgets.showProfit && 'sales',
-    widgets.showProfit && 'profit',
-    widgets.showExchangeRate && 'rate',
-  ].filter(Boolean) as string[];
-
-  const handleCarouselScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    if (el.clientWidth > 0) setSlide(Math.round(el.scrollLeft / (el.clientWidth + 12)));
-  };
-
-  const salesMonthStats = useMemo(() => {
-    const now = new Date();
-    const DAYS = 12;
-    const daily: number[] = Array(DAYS).fill(0);
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    let count = 0;
-
-    sales.forEach(s => {
-      const d = new Date(s.date);
-      if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) count++;
-      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-      const diff = Math.round((today - day) / 86400000);
-      if (diff >= 0 && diff < DAYS) daily[DAYS - 1 - diff] += s.amount;
-    });
-
-    return { count, daily, max: Math.max(...daily, 1) };
-  }, [sales]);
-
-  const profitMargin = profitBreakdown.revenue > 0
-    ? Math.max(0, Math.min(100, (realMonthlyProfit / profitBreakdown.revenue) * 100))
-    : 0;
-
-  const profitBadge = { loss: 'Bajo', low: 'Justo', normal: 'Normal' }[profitStatus];
-
-  const soonGroups = expiringSalesGroups.slice(0, 3);
-
-  const failureStats = useMemo(() => {
-    const clientIds = new Set<string>();
-    pendingFailures.forEach(f => {
-      const sale = sales.find(s => s.id === f.saleId);
-      if (sale) clientIds.add(sale.clientId);
-    });
-    return { count: pendingFailures.length, clients: clientIds.size };
-  }, [pendingFailures, sales]);
-
-  const accountSecondary = (acc: FinancialAccount) => {
-    if (!exchangeRate || !subCurrency) return '\u00A0';
-
-    if (acc.currency === mainCurrency) {
-      const v = isMainStrong ? acc.balance * exchangeRate : acc.balance / exchangeRate;
-      return `≈ ${subCurrency} ${fmtEs(v)}`;
-    }
-
-    return `≈ ${mainCurrency} ${fmtEs(convertToMain(acc.balance, acc.currency))}`;
-  };
-
-  const ACCOUNT_COLORS: [string, string][] = [
-    ['#F3BA2F', '#1A1400'], ['#1E8E5A', '#FFFFFF'], ['#6A2CFF', '#FFFFFF'], ['#E5484D', '#FFFFFF'],
-  ];
-
-  const stockPreview = stockData.slice(0, 3);
-  const stockMax = Math.max(...stockData.map(s => s.totalFree), 1);
-
-  const relativeDay = (iso: string) => {
-    const d = new Date(iso);
-    const n = new Date();
-    const diff = Math.round(
-      (new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime() -
-        new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86400000
-    );
-    if (diff === 0) return 'Hoy';
-    if (diff === 1) return 'Ayer';
-    return d.toLocaleDateString();
-  };
-
   return (
-    <div
-      className="min-h-dvh pb-32 font-sans relative overflow-x-hidden"
-      style={{
-        background: '#0E0E14',
-        color: '#F4F4F8',
-        '--bg': '14 14 20',
-        '--surface-1': '29 29 41',
-        '--surface-3': '34 34 46',
-        '--text-primary': '244 244 248',
-        '--text-secondary': '180 180 196',
-        '--text-muted': '161 161 179',
-        '--text-disabled': '125 125 140',
-        '--border-subtle': '#2C2C3A',
-      } as React.CSSProperties}
-    >
+    <div className="min-h-dvh pb-32 bg-bg font-sans text-text-primary relative overflow-x-hidden">
 
-      <div className={`px-4 pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 flex flex-col gap-5`}>
+      <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-6`}>
 
           {/* ================= ENCABEZADO ================= */}
-          <div className="flex justify-between items-center">
-              <div className="flex items-center gap-3">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+              <div className="flex items-center">
                   <Avatar
                     name={user?.name || 'Usuario'}
                     image={user?.avatar}
-                    size={40}
+                    size={32}
                     className="rounded-full shrink-0"
                   />
-
-                  <div className="flex flex-col">
-                      <p className="text-text-disabled text-nano font-black uppercase tracking-[0.2em] leading-none mb-1">
-                        {greeting}
-                      </p>
-
-                      <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
-                          {user?.name?.split(' ')[0] || 'Hola'}
-                          <span className="text-brand-primary">.</span>
-                      </h1>
-                  </div>
               </div>
 
-              <div className="flex gap-3">
+              <h1 className="text-lg font-black text-text-primary leading-none tracking-tight">
+                  noova<span className="text-brand-primary">.</span>
+              </h1>
+
+              <div className="flex items-center justify-end gap-1">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
 
                   <motion.button
                       whileTap={{ scale: 0.95 }}
+                      aria-label="Notificaciones"
                       onClick={() => setIsNotifOpen(true)}
-                      className="w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
+                      className="tap-44 w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
                   >
                       <Bell size={18} />
 
-                      {(sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length > 0) && (
-                          <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-dot-accent" />
+                      {expiringCount > 0 && (
+                          <span className="absolute top-0 right-0 min-w-[14px] h-[14px] px-1 rounded-full bg-brand-accent text-white text-nano font-black leading-[14px] text-center">
+                              {expiringCount > 99 ? '99+' : expiringCount}
+                          </span>
                       )}
                   </motion.button>
+
+                  <button
+                      aria-label="Menú"
+                      onClick={() => { haptic(); setIsMenuOpen(true); }}
+                      className="tap-44 w-8 h-8 flex items-center justify-center text-text-muted transition-all hover:text-text-primary active:scale-95"
+                  >
+                      <Menu size={18} />
+                  </button>
               </div>
           </div>
 
-          {/* ================= TARJETA PRINCIPAL (carrusel de 4 vistas) ================= */}
-          {slideKeys.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
-              <div
-                onScroll={handleCarouselScroll}
-                className="w-full [&::-webkit-scrollbar]:hidden"
-                style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollbarWidth: 'none' }}
-              >
-                {widgets.showSales && (
-                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#7C4DFF 0%,#6A2CFF 50%,#B8189F 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
-                    <svg width="260" height="120" viewBox="0 0 260 120" fill="none" aria-hidden="true" style={{ position: 'absolute', right: '0', bottom: '0' }}><path d="M0 110 L50 80 L90 92 L150 40 L200 58 L260 8 L260 120 L0 120 Z" fill="rgba(255,255,255,0.10)"></path><path d="M0 110 L50 80 L90 92 L150 40 L200 58 L260 8" stroke="rgba(255,255,255,0.35)" strokeWidth="2"></path></svg>
-                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', fontWeight: '600', color: '#fff' }}>
-                      Balance total
-                      <button aria-label={showBalance ? 'Ocultar balance' : 'Mostrar balance'} onClick={toggleBalance} style={{ border: '0', background: 'transparent', color: '#fff', padding: '0', display: 'flex' }}>
-                        {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
-                      </button>
-                    </div>
-                    <div style={{ position: 'relative', marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px', color: '#fff' }}>
-                      <span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{mainCurrency}</span>
-                      <span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>
-                        {showBalance ? splitEs(walletStats.totalMain)[0] : '•••••'}<span style={{ fontSize: '24px', opacity: '.8' }}>,{showBalance ? splitEs(walletStats.totalMain)[1] : '••'}</span>
-                      </span>
-                    </div>
-                    {subCurrency && (
-                      <div style={{ position: 'relative', marginTop: '12px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,.92)' }}>≈ {subCurrency} {showBalance ? fmtEs(walletStats.secondaryTotal) : '••••'}</div>
-                    )}
-                    {subCurrency && exchangeRate > 0 && (
-                      <div style={{ position: 'relative', marginTop: '4px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,.85)' }}>{subCurrency} {fmtEs(exchangeRate)} / {mainCurrency === 'USD' ? '$' : mainCurrency}</div>
-                    )}
-                  </div>
-                )}
+          {/* ================= CARRUSEL DE TARJETAS ================= */}
+          {carouselCount > 0 && (
+            <motion.div
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+                <div
+                  ref={carouselRef}
+                  onScroll={handleCarouselScroll}
+                  className="flex gap-3 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
 
-                {widgets.showProfit && (
-                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#047857 0%,#065F46 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
-                    <div style={{ fontSize: '15px', fontWeight: '600' }}>Ventas del mes</div>
-                    <div style={{ marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px' }}><span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{mainCurrency}</span><span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>{splitEs(salesThisMonth)[0]}<span style={{ fontSize: '24px', opacity: '.8' }}>,{splitEs(salesThisMonth)[1]}</span></span></div>
-                    <div style={{ marginTop: '12px', fontSize: '13px' }}>{salesMonthStats.count} {salesMonthStats.count === 1 ? 'venta' : 'ventas'} · últimos 12 días</div>
-                    <div aria-hidden="true" style={{ position: 'absolute', left: 22, right: 22, bottom: 16, height: 36, display: 'flex', alignItems: 'flex-end', gap: 4 }}>
-                      {salesMonthStats.daily.map((v, i) => (
-                        <span
-                          key={i}
-                          style={{
-                            flex: 1,
-                            height: `${Math.max(8, (v / salesMonthStats.max) * 100)}%`,
-                            borderRadius: 2,
-                            background: i === salesMonthStats.daily.length - 1 ? '#fff' : 'rgba(255,255,255,0.45)',
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                )}
+                    {/* 1 · Balance total */}
+                    {widgets.showSales && (
+                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-3.5 min-h-[136px] flex flex-col justify-between">
+                          <div className="flex justify-between items-start relative z-20">
+                              <div className="flex flex-col">
+                                  <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
+                                      <PiggyBank size={12} className="text-white" />
+                                      Balance Total
+                                  </span>
 
-                {widgets.showProfit && (
-                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#5B21D9 0%,#A3157F 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><span style={{ fontSize: '15px', fontWeight: '600' }}>Ganancia real</span><span style={{ fontSize: '12px', fontWeight: '700', padding: '3px 10px', borderRadius: '10px', background: 'rgba(255,255,255,.2)' }}>{profitBadge}</span></div>
-                    <div style={{ marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px' }}><span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{mainCurrency}</span><span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>{splitEs(realMonthlyProfit)[0]}<span style={{ fontSize: '24px', opacity: '.8' }}>,{splitEs(realMonthlyProfit)[1]}</span></span></div>
-                    <div style={{ marginTop: '12px', fontSize: '13px' }}>Ingresos − costos − retiros</div>
-                    <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '10px' }}><div style={{ flex: '1', height: '6px', borderRadius: '3px', background: 'rgba(255,255,255,.25)' }}><div style={{ width: `${profitMargin}%`, height: 6, borderRadius: 3, background: '#fff' }}></div></div><span style={{ fontSize: '12px', fontWeight: '700' }}>Margen {Math.round(profitMargin)}%</span></div>
-                  </div>
-                )}
+                                  <div className="flex items-baseline gap-1.5">
+                                      <span className="text-lg font-bold text-white/60">
+                                        {settings.currency}
+                                      </span>
 
-                {widgets.showExchangeRate && (
-                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#2B2B3A 0%,#3A3A4E 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '15px', fontWeight: '600' }}>Tasa de cambio</span>
-                      {!isEditingRate && (
-                        <button
-                          aria-label="Editar tasa de cambio"
-                          onClick={() => { setRateInput(String(settings.exchangeRate || '')); setIsEditingRate(true); }}
-                          style={{ width: '32px', height: '32px', borderRadius: '16px', border: '0', color: '#fff', background: 'rgba(255,255,255,.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0' }}
-                        ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button>
-                      )}
-                    </div>
-                    {isEditingRate ? (
-                      <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <input
-                          autoFocus
-                          type="number"
-                          inputMode="decimal"
-                          aria-label="Nueva tasa de cambio"
-                          value={rateInput}
-                          onChange={(e) => setRateInput(e.target.value)}
-                          style={{ width: '130px', height: '44px', borderRadius: '12px', border: '1px solid rgba(255,255,255,.3)', background: 'rgba(0,0,0,.25)', color: '#fff', fontSize: '20px', fontWeight: '800', padding: '0 12px', outline: 'none' }}
-                        />
-                        <button aria-label="Confirmar" onClick={handleSaveRate} style={{ width: '40px', height: '40px', borderRadius: '12px', border: '0', background: '#22A06B', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0' }}><Check size={18} /></button>
-                        <button aria-label="Cancelar" onClick={() => setIsEditingRate(false)} style={{ width: '40px', height: '40px', borderRadius: '12px', border: '0', background: 'rgba(255,255,255,.15)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0' }}><X size={18} /></button>
+                                      <h2 className="text-4xl font-black text-white tracking-tight">
+                                          {showBalance ? splitMoney(walletStats.totalMain).int : '•••••'}
+
+                                          <span className="text-2xl text-white/50">
+                                            .{showBalance ? splitMoney(walletStats.totalMain).dec : '••'}
+                                          </span>
+                                      </h2>
+                                  </div>
+
+                                  {settings.subCurrency && (
+                                      <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
+                                          <RotateCcw size={9} className="text-white/70" />
+                                          {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
+                                      </p>
+                                  )}
+
+                                  <p className="text-white/70 text-tiny font-semibold mt-0.5">
+                                      {settings.subCurrency || 'Bs'} {formatMoney(settings.exchangeRate || 0)} / {settings.currency}
+                                  </p>
+                              </div>
+
+                              <button aria-label="Mostrar u ocultar balance"
+                                onClick={toggleBalance}
+                                className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
+                              >
+                                  {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
+                              </button>
+                          </div>
                       </div>
-                    ) : (
-                      <div style={{ marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px' }}><span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{subCurrency || 'Bs.'}</span><span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>{splitEs(exchangeRate)[0]}<span style={{ fontSize: '24px', opacity: '.8' }}>,{splitEs(exchangeRate)[1]}</span></span></div>
                     )}
-                    <div style={{ marginTop: '12px', fontSize: '13px' }}>por cada 1 {mainCurrency}</div>
-                    <div style={{ marginTop: '4px', fontSize: '13px', opacity: '.85' }}>Toca el lápiz para actualizarla</div>
+
+                    {/* 2 · Ventas del mes */}
+                    {widgets.showProfit && (
+                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br from-emerald-600 to-emerald-800 shadow-2xl p-3.5 min-h-[136px] flex flex-col justify-between">
+                          <div className="flex flex-col relative z-20">
+                              <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
+                                  <TrendingUp size={12} className="text-white" />
+                                  Ventas del mes
+                              </span>
+
+                              <div className="flex items-baseline gap-1.5">
+                                  <span className="text-lg font-bold text-white/60">
+                                    {settings.currency}
+                                  </span>
+
+                                  <h2 className="text-4xl font-black text-white tracking-tight">
+                                      {splitMoney(salesThisMonth).int}
+
+                                      <span className="text-2xl text-white/50">
+                                        .{splitMoney(salesThisMonth).dec}
+                                      </span>
+                                  </h2>
+                              </div>
+
+                              <p className="text-white/70 text-tiny font-semibold mt-1">
+                                  {salesCountMonth} {salesCountMonth === 1 ? 'venta' : 'ventas'} este mes
+                              </p>
+                          </div>
+
+                          <div className="flex items-end gap-1 h-7 mt-2 relative z-20" aria-hidden="true">
+                              {salesLast12Days.map((v, i) => {
+                                  const max = Math.max(...salesLast12Days, 1);
+                                  const h = Math.max(12, Math.round((v / max) * 100));
+
+                                  return (
+                                      <div
+                                          key={i}
+                                          style={{ height: `${h}%` }}
+                                          className={`flex-1 rounded-sm ${i === 11 ? 'bg-white' : 'bg-white/35'}`}
+                                      />
+                                  );
+                              })}
+                          </div>
+                      </div>
+                    )}
+
+                    {/* 3 · Ganancia real */}
+                    {widgets.showProfit && (() => {
+                      const marginPct = profitBreakdown.revenue > 0
+                        ? Math.max(0, Math.min(100, Math.round((realMonthlyProfit / profitBreakdown.revenue) * 100)))
+                        : 0;
+
+                      const tone = profitStatus === 'loss'
+                        ? { bg: 'from-rose-600 to-rose-800', label: 'Pérdida' }
+                        : profitStatus === 'low'
+                          ? { bg: 'from-amber-600 to-amber-800', label: 'Baja' }
+                          : { bg: 'from-violet-700 to-fuchsia-800', label: 'Normal' };
+
+                      const parts = splitMoney(Math.abs(realMonthlyProfit));
+
+                      return (
+                        <div className={`snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br ${tone.bg} shadow-2xl p-3.5 min-h-[136px] flex flex-col justify-between`}>
+                            <div className="flex flex-col relative z-20">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em]">
+                                        <DollarSign size={12} className="text-white" />
+                                        Ganancia real
+                                    </span>
+
+                                    <span className="text-micro font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">
+                                        {tone.label}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-baseline gap-1.5">
+                                    <span className="text-lg font-bold text-white/60">
+                                      {settings.currency}
+                                    </span>
+
+                                    <h2 className="text-4xl font-black text-white tracking-tight">
+                                        {realMonthlyProfit < 0 ? '-' : ''}{parts.int}
+
+                                        <span className="text-2xl text-white/50">
+                                          .{parts.dec}
+                                        </span>
+                                    </h2>
+                                </div>
+
+                                <p className="text-white/70 text-tiny font-semibold mt-1">
+                                    Ingresos − costos − retiros
+                                </p>
+                            </div>
+
+                            <div className="flex items-center gap-2 mt-2 relative z-20">
+                                <div className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
+                                    <div className="h-full rounded-full bg-white" style={{ width: `${marginPct}%` }} />
+                                </div>
+
+                                <span className="text-micro font-bold text-white/80">
+                                    Margen {marginPct}%
+                                </span>
+                            </div>
+                        </div>
+                      );
+                    })()}
+
+                    {/* 4 · Tasa de cambio */}
+                    {widgets.showExchangeRate && (
+                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-surface-1 border border-border-subtle shadow-sm p-3.5 min-h-[136px] flex flex-col justify-between">
+                          <div className="flex justify-between items-start">
+                              <span className="flex items-center gap-2 text-text-disabled text-micro font-black uppercase tracking-[0.2em]">
+                                  <RefreshCw size={12} />
+                                  Tasa de cambio
+                              </span>
+
+                              {!isEditingRate && (
+                                <button
+                                  aria-label="Editar tasa"
+                                  onClick={() => {
+                                    setRateInput(String(settings.exchangeRate || ''));
+                                    setIsEditingRate(true);
+                                  }}
+                                  className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-brand-primary flex items-center justify-center active:scale-90"
+                                >
+                                  <Pencil size={13} />
+                                </button>
+                              )}
+                          </div>
+
+                          {isEditingRate ? (
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                autoFocus
+                                type="number"
+                                inputMode="decimal"
+                                value={rateInput}
+                                onChange={(e) => setRateInput(e.target.value)}
+                                className="w-28 h-9 px-2 rounded-md bg-surface-sunken border border-brand-primary/30 text-label text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
+                              />
+
+                              <span className="text-caption text-text-muted">
+                                {settings.subCurrency || 'Bs'}
+                              </span>
+
+                              <button aria-label="Confirmar"
+                                onClick={handleSaveRate}
+                                className="tap-44 w-8 h-8 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
+                              >
+                                <Check size={14} />
+                              </button>
+
+                              <button aria-label="Cerrar"
+                                onClick={() => setIsEditingRate(false)}
+                                className="tap-44 w-8 h-8 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
+                              >
+                                <X size={14} />
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="flex items-baseline gap-1.5">
+                                <span className="text-lg font-bold text-text-disabled">
+                                  {settings.subCurrency || 'Bs'}
+                                </span>
+
+                                <h2 className="text-4xl font-black text-text-primary tracking-tight">
+                                    {splitMoney(settings.exchangeRate || 0).int}
+
+                                    <span className="text-2xl text-text-disabled">
+                                      .{splitMoney(settings.exchangeRate || 0).dec}
+                                    </span>
+                                </h2>
+                            </div>
+                          )}
+
+                          <p className="text-text-muted text-tiny font-semibold">
+                              por cada 1 {settings.currency || 'USD'}
+                          </p>
+                      </div>
+                    )}
+
+                </div>
+
+                {carouselCount > 1 && (
+                  <div className="flex justify-center gap-1.5 mt-3">
+                      {Array.from({ length: carouselCount }).map((_, i) => (
+                          <button
+                              key={i}
+                              aria-label={`Ir a la tarjeta ${i + 1}`}
+                              onClick={() => scrollToSlide(i)}
+                              className={`h-1.5 rounded-full transition-all ${i === slideIndex ? 'w-5 bg-brand-primary' : 'w-1.5 bg-[rgb(var(--fg-rgb))]/20'}`}
+                          />
+                      ))}
                   </div>
                 )}
-              </div>
-
-              {slideKeys.length > 1 && (
-                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }} aria-hidden="true">
-                  {slideKeys.map((k, i) => (
-                    <span key={k} style={{ width: i === slide ? 26 : 8, height: 8, borderRadius: 4, background: i === slide ? '#A98BFF' : '#3A3A4A', transition: 'width .2s' }} />
-                  ))}
-                </div>
-              )}
-            </div>
+            </motion.div>
           )}
 
           <SubscriptionAlert />
@@ -943,85 +1056,163 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
           {/* ================= INGRESOS / GASTOS ================= */}
           {widgets.showProfit && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '12px' }}>
-              <div style={{ textAlign: 'left', border: '1px solid #2C2C3A', background: 'transparent', borderRadius: '20px', padding: '14px', display: 'flex', alignItems: 'center', gap: '12px', color: '#F4F4F8' }}>
-                <span style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#22A06B', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: '0', color: '#fff' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>
-                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
-                  <span style={{ fontSize: '13px', color: '#B4B4C4', fontWeight: '500' }}>Ingresos</span>
-                  <span style={{ fontSize: '15px', fontWeight: '800', whiteSpace: 'nowrap' }}><span style={{ color: '#34D399' }}>+</span> {mainCurrency} {fmtEs(financeStats.income)}</span>
-                </span>
-              </div>
-              <div style={{ textAlign: 'left', border: '1px solid #2C2C3A', background: 'transparent', borderRadius: '20px', padding: '14px', display: 'flex', alignItems: 'center', gap: '12px', color: '#F4F4F8' }}>
-                <span style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#E5484D', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: '0', color: '#fff' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg></span>
-                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
-                  <span style={{ fontSize: '13px', color: '#B4B4C4', fontWeight: '500' }}>Gastos</span>
-                  <span style={{ fontSize: '15px', fontWeight: '800', whiteSpace: 'nowrap' }}><span style={{ color: '#FF6B70' }}>−</span> {mainCurrency} {fmtEs(financeStats.expense)}</span>
-                </span>
-              </div>
-            </div>
-          )}
+            <div className="grid grid-cols-2 gap-3">
 
-          {/* ================= ATAJOS (4 x 2) ================= */}
-          {widgets.showQuickActions && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: '16px 10px' }}>
-              <button onClick={() => setIsConfigModalOpen(true)} style={{ border: '0', background: 'transparent', color: '#F4F4F8', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '0', cursor: 'pointer' }}>
-                <span style={{ width: '64px', height: '64px', borderRadius: '20px', background: '#A98BFF', color: '#1B0F3D', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Pencil size={26} strokeWidth={2} /></span>
-                <span style={{ fontSize: '12px', fontWeight: '500' }}>Editar</span>
+              <button
+                onClick={() => setView('reports')}
+                className="text-left bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm active:scale-[0.98] transition-all"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                   <div className="w-7 h-7 rounded-sm bg-status-success text-white flex items-center justify-center">
+                      <ArrowUpRight size={14} strokeWidth={2.5} />
+                   </div>
+
+                   <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
+                     INGRESOS
+                   </p>
+
+                   <ChevronRight size={14} className="ml-auto text-text-disabled" />
+                </div>
+
+                <div className="flex items-baseline gap-1">
+                  <span className="text-tiny text-text-disabled font-black uppercase">
+                    {settings.currency}
+                  </span>
+
+                  <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
+                    <span className="text-status-success-soft">+</span>{formatMoney(financeStats.income)}
+                  </p>
+                </div>
               </button>
 
-              {renderedActions.map((action, index) => (
-                <button key={index} onClick={action.onClick} style={{ border: '0', background: 'transparent', color: '#F4F4F8', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '0', cursor: 'pointer' }}>
-                  <span style={{ width: '64px', height: '64px', borderRadius: '20px', background: '#22222E', color: '#F4F4F8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><action.icon size={26} strokeWidth={2} /></span>
-                  <span style={{ fontSize: '12px', fontWeight: '500' }}>{action.label}</span>
-                </button>
-              ))}
+              <button
+                onClick={() => setView('reports')}
+                className="text-left bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm active:scale-[0.98] transition-all"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                   <div className="w-7 h-7 rounded-sm bg-status-danger text-white flex items-center justify-center">
+                      <ArrowDownRight size={14} strokeWidth={2.5} />
+                   </div>
+
+                   <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
+                     GASTOS
+                   </p>
+
+                   <ChevronRight size={14} className="ml-auto text-text-disabled" />
+                </div>
+
+                <div className="flex items-baseline gap-1">
+                  <span className="text-tiny text-text-disabled font-black uppercase">
+                    {settings.currency}
+                  </span>
+
+                  <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
+                    <span className="text-status-danger-soft">−</span>{formatMoney(financeStats.expense)}
+                  </p>
+                </div>
+              </button>
+
             </div>
           )}
 
-          {/* ================= VENCEN PRONTO ================= */}
-          {widgets.showExpiringSales && soonGroups.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>
-                  <span style={{ color: '#FBBF24', display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
-                  Vencen pronto
-                  <span style={{ fontSize: '12px', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', background: 'rgba(251,191,36,.15)', color: '#FBBF24' }}>{expiringSalesGroups.length}</span>
-                </div>
-                <button onClick={() => setView('expired')} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Ver todas</button>
+          {/* ================= ATAJOS RÁPIDOS ================= */}
+          {widgets.showQuickActions && (
+            <div className="px-1">
+              <div className="grid grid-cols-4 gap-y-4">
+
+                <button
+                  onClick={() => setIsConfigModalOpen(true)}
+                  className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <div className="w-[52px] h-[52px] rounded-md bg-brand-gradient shadow-glow-sm flex items-center justify-center">
+                    <SlidersHorizontal
+                      size={20}
+                      className="text-white"
+                      strokeWidth={2.25}
+                    />
+                  </div>
+
+                  <span className="text-[10.5px] font-semibold text-text-primary leading-none">
+                    Editar
+                  </span>
+                </button>
+
+                {renderedActions.map((action, index) => (
+                  <button
+                    key={index}
+                    onClick={action.onClick}
+                    className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
+                  >
+                    <div className="w-[52px] h-[52px] rounded-md bg-surface-4 flex items-center justify-center">
+                      <action.icon
+                        size={20}
+                        className="text-text-secondary"
+                        strokeWidth={2}
+                      />
+                    </div>
+
+                    <span className="text-[10.5px] font-medium text-text-secondary leading-none truncate max-w-[60px]">
+                      {action.label}
+                    </span>
+                  </button>
+                ))}
+
               </div>
-              <div style={{ background: '#1D1D29', borderRadius: '24px', overflow: 'hidden' }}>
-                {soonGroups.map((group, idx) => {
+            </div>
+          )}
+
+          {/* Vencimientos · Ventas */}
+          {widgets.showExpiringSales && expiringSalesGroups.length > 0 && (
+            <div>
+              <div className="flex justify-between items-center px-1 mb-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-status-danger/15 text-status-danger-soft flex items-center justify-center">
+                    <AlertTriangle size={14} />
+                  </div>
+
+                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
+                    Vencimientos · Ventas
+                  </h3>
+
+                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-status-danger/15 text-status-danger-soft">
+                    {expiringSalesGroups.length}
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => setView('expired')}
+                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                >
+                  Ver todos <ChevronRight size={12} />
+                </button>
+              </div>
+
+              <div className="space-y-2 max-h-[360px] overflow-y-auto custom-scrollbar pr-0.5">
+                {expiringSalesGroups.map(group => {
                   const groupSales = group.renewalGroups.flatMap(g => g.sales);
-                  const days = Math.min(...groupSales.map(s => getDaysRemaining(s.expiryDate)));
-                  const first = groupSales[0];
-                  const serviceLabel = `${first?.serviceName || 'Servicio'} · ${first?.saleType === 'cuenta_completa' ? 'Cuenta completa' : 'Perfil'}${groupSales.length > 1 ? ` +${groupSales.length - 1}` : ''}`;
-                  const pillLabel = days < 0 ? `Vencida ${Math.abs(days)}d` : days === 0 ? 'Hoy' : `${days} d`;
-                  const pill = days <= 0
-                    ? { background: 'rgba(229,72,77,.18)', color: '#FF8A8E' }
-                    : { background: 'rgba(251,191,36,.15)', color: '#FBBF24' };
+
+                  const client: Client = {
+                    id: group.clientId,
+                    name: group.clientName,
+                    phone: group.clientPhone,
+                    registrationDate: '',
+                    activeServices: 0
+                  } as Client;
 
                   return (
-                    <div key={group.clientId} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderTop: idx === 0 ? undefined : '1px solid #2C2C3A' }}>
-                      <button onClick={() => setView('expired')} style={{ flex: '1', minWidth: '0', display: 'flex', alignItems: 'center', gap: '12px', border: '0', background: 'transparent', padding: '0', textAlign: 'left', color: '#F4F4F8' }}>
-                        <span style={{ width: '40px', height: '40px', borderRadius: '20px', background: '#2A2A3A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '13px', flexShrink: '0' }}>{initials(group.clientName)}</span>
-                        <span style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}><span style={{ fontSize: '14px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{group.clientName}</span><span style={{ fontSize: '12px', color: '#A1A1B3', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{serviceLabel}</span></span>
-                      </button>
-                      <span style={{ fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 10, whiteSpace: 'nowrap', ...pill }}>{pillLabel}</span>
-                      <button aria-label={`Renovar a ${group.clientName}`} onClick={() => handleRenewFromDashboard(groupSales)} style={{ width: '40px', height: '40px', borderRadius: '12px', border: '0', background: '#2A2A3A', color: '#B9A2FF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0', flexShrink: '0' }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5M3 21v-5h5"></path></svg></button>
-                    </div>
+                    <ExpiredCard
+                      key={group.clientId}
+                      sales={groupSales}
+                      client={client}
+                      settings={settings}
+                      onRenew={handleRenewFromDashboard}
+                      onClick={() => setView('expired')}
+                      onMessageClick={handleSendExpiryReminder}
+                    />
                   );
                 })}
               </div>
             </div>
-          )}
-
-          {/* ================= AGENDA DE FALLAS ================= */}
-          {widgets.showAgenda && failureStats.count > 0 && (
-            <button onClick={() => setView('agenda')} style={{ width: '100%', textAlign: 'left', color: '#F4F4F8', display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', borderRadius: '20px', background: 'rgba(229,72,77,.10)', border: '1px solid rgba(229,72,77,.35)' }}>
-              <span style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(229,72,77,.2)', color: '#FF8A8E', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: '0' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21.7 16-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 19h16a2 2 0 0 0 1.7-3z"></path><path d="M12 9v4M12 17h.01"></path></svg></span>
-              <span style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}><span style={{ fontSize: '14px', fontWeight: '700' }}>{failureStats.count} {failureStats.count === 1 ? 'cuenta en falla' : 'cuentas en falla'}</span><span style={{ fontSize: '12px', color: '#FF9A9E' }}>{failureStats.clients === 1 ? 'Afecta a 1 cliente' : `Afectan a ${failureStats.clients} clientes`}</span></span>
-              <span style={{ fontSize: '13px', fontWeight: '700', color: '#FF9A9E' }}>Agenda</span>
-            </button>
           )}
 
           {/* Vencimientos · Cuentas */}
@@ -1098,25 +1289,95 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
             </div>
           )}
 
-          {/* ================= MIS CUENTAS ================= */}
-          {widgets.showSales && sortedAccounts.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>
-                  <span style={{ color: '#A98BFF', display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"></path></svg></span>
-                  Mis cuentas
+          {/* Stock */}
+          {widgets.showStock && stockDataByUrgency.length > 0 && (
+            <div>
+              <div className="flex justify-between items-center px-1 mb-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-status-success/15 text-status-success-soft flex items-center justify-center">
+                    <Search size={14} />
+                  </div>
+
+                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
+                    Stock
+                  </h3>
+
+                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/10 text-text-disabled">
+                    {stockDataByUrgency.length}
+                  </span>
                 </div>
-                <button onClick={() => { haptic('nav'); setView('accounts'); }} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Ver todas</button>
+
+                <button
+                  onClick={() => {
+                    setSelectedStockService(null);
+                    setIsStockFinderOpen(true);
+                  }}
+                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                >
+                  Ver todos <ChevronRight size={12} />
+                </button>
               </div>
-              <div className="[&::-webkit-scrollbar]:hidden" style={{ display: 'flex', gap: '10px', overflowX: 'auto', margin: '0 -16px', padding: '0 16px 4px', scrollbarWidth: 'none' }}>
-                {sortedAccounts.map((acc, i) => {
-                  const [bg, fg] = ACCOUNT_COLORS[i % ACCOUNT_COLORS.length];
+
+              <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-0.5">
+                {stockDataByUrgency.map(svc => {
+                  const isOut = svc.totalFree === 0;
+                  const isLow = !isOut && svc.totalFree <= 2;
+
+                  const tone = isOut
+                    ? {
+                        bg: 'bg-status-danger/[0.06]',
+                        border: 'border-status-danger/20',
+                        chip: 'bg-status-danger/15 text-status-danger-soft',
+                        text: 'text-status-danger-soft',
+                        label: 'Sin stock'
+                      }
+                    : isLow
+                      ? {
+                          bg: 'bg-status-warning/[0.06]',
+                          border: 'border-status-warning/20',
+                          chip: 'bg-status-warning/15 text-status-warning-soft',
+                          text: 'text-status-warning-soft',
+                          label: 'Quedan pocos'
+                        }
+                      : {
+                          bg: 'bg-surface-1',
+                          border: 'border-border-subtle',
+                          chip: 'bg-status-success/10 text-status-success-soft',
+                          text: 'text-status-success-soft',
+                          label: 'Disponible'
+                        };
 
                   return (
-                    <div key={acc.id} style={{ flex: '0 0 176px', boxSizing: 'border-box', background: '#1D1D29', borderRadius: 20, padding: 14, display: 'flex', flexDirection: 'column', gap: 4, opacity: acc.isActive === false ? 0.5 : 1 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><span style={{ width: 28, height: 28, borderRadius: 14, background: bg, color: fg, fontWeight: 800, fontSize: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{initials(acc.name)}</span><span style={{ fontSize: '13px', fontWeight: '600', color: '#D7D7E2', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{acc.name}</span></div>
-                      <div style={{ fontSize: '17px', fontWeight: '800', marginTop: '6px', whiteSpace: 'nowrap' }}>{acc.currency} {fmtEs(acc.balance)}</div>
-                      <div style={{ fontSize: '12px', color: '#A1A1B3' }}>{accountSecondary(acc)}</div>
+                    <div
+                      key={svc.id}
+                      onClick={() => setSelectedStockService(svc)}
+                      className={`${tone.bg} border ${tone.border} rounded-xl p-3 flex items-center gap-3 active:scale-[0.98] transition-all cursor-pointer shadow-sm`}
+                    >
+                      <div className={`w-9 h-9 rounded-lg ${tone.chip} flex items-center justify-center shrink-0 overflow-hidden`}>
+                        {svc.image_url ? (
+                          <img
+                            src={svc.image_url}
+                            alt={svc.name}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <Layers size={15} />
+                        )}
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-semibold text-text-primary truncate">
+                          {svc.name}
+                        </p>
+
+                        <p className={`text-tiny ${isOut || isLow ? tone.text : 'text-text-disabled'}`}>
+                          {tone.label}
+                        </p>
+                      </div>
+
+                      <span className={`text-base font-black shrink-0 ${tone.text}`}>
+                        {svc.totalFree}
+                      </span>
                     </div>
                   );
                 })}
@@ -1124,62 +1385,182 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
             </div>
           )}
 
-          {/* ================= STOCK ================= */}
-          {widgets.showStock && stockPreview.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>
-                  <span style={{ color: '#34D399', display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg></span>
-                  Stock disponible
+          {/* Agenda (fallas pendientes) */}
+          {widgets.showAgenda && pendingFailures.length > 0 && (
+            <div>
+              <div className="flex justify-between items-center px-1 mb-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-brand-primary/15 text-brand-primary flex items-center justify-center">
+                    <ClipboardList size={14} />
+                  </div>
+
+                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
+                    Agenda
+                  </h3>
+
+                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-brand-primary/15 text-brand-primary">
+                    {pendingFailures.length}
+                  </span>
                 </div>
-                <button onClick={() => { setSelectedStockService(null); setIsStockFinderOpen(true); }} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Consultar</button>
+
+                <button
+                  onClick={() => setView('agenda')}
+                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                >
+                  Ver todas <ChevronRight size={12} />
+                </button>
               </div>
-              <div style={{ background: '#1D1D29', borderRadius: '24px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                {stockPreview.map(svc => {
-                  const isOut = svc.totalFree === 0;
-                  const isLow = !isOut && svc.totalFree <= 2;
-                  const textColor = isOut ? '#FF8A8E' : isLow ? '#FBBF24' : '#34D399';
-                  const barColor = isOut ? '#E5484D' : isLow ? '#FBBF24' : '#22A06B';
+
+              <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-0.5">
+                {pendingFailures.map(f => {
+                  const sale = sales.find(s => s.id === f.saleId);
+                  const client = sale ? clients.find(c => c.id === sale.clientId) : null;
+
+                  const daysAgo = Math.max(
+                    0,
+                    Math.floor(
+                      (Date.now() - new Date(f.createdAt).getTime()) /
+                      (1000 * 3600 * 24)
+                    )
+                  );
+
+                  const timeLabel =
+                    daysAgo === 0
+                      ? 'hoy'
+                      : daysAgo === 1
+                        ? 'hace 1 día'
+                        : `hace ${daysAgo} días`;
+
+                  const tone = daysAgo >= 3
+                    ? {
+                        bg: 'bg-status-danger/10',
+                        text: 'text-status-danger-soft'
+                      }
+                    : daysAgo >= 1
+                      ? {
+                          bg: 'bg-status-warning/10',
+                          text: 'text-status-warning-soft'
+                        }
+                      : {
+                          bg: 'bg-brand-primary/10',
+                          text: 'text-brand-primary'
+                        };
 
                   return (
-                    <button key={svc.id} onClick={() => setSelectedStockService(svc)} style={{ display: 'flex', flexDirection: 'column', gap: '6px', border: '0', background: 'transparent', padding: '0', textAlign: 'left', color: '#F4F4F8', width: '100%' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', width: '100%' }}><span style={{ fontWeight: '600' }}>{svc.name}</span><span style={{ fontWeight: 700, color: textColor }}>{isOut ? 'Sin stock' : `${svc.totalFree} ${svc.totalFree === 1 ? 'cupo' : 'cupos'}`}</span></div>
-                      <div style={{ height: '6px', borderRadius: '3px', background: '#2A2A3A', width: '100%' }}><div style={{ width: `${isOut ? 0 : Math.max(6, (svc.totalFree / stockMax) * 100)}%`, height: 6, borderRadius: 3, background: barColor }}></div></div>
-                    </button>
+                    <div
+                      key={f.id}
+                      className="bg-surface-1 border border-border-subtle rounded-xl p-3 flex items-start gap-3 shadow-sm"
+                    >
+                      <div
+                        onClick={() => setView('agenda')}
+                        className={`w-9 h-9 rounded-lg ${tone.bg} ${tone.text} flex items-center justify-center shrink-0 cursor-pointer mt-0.5`}
+                      >
+                        <AlertTriangle size={15} />
+                      </div>
+
+                      <div
+                        onClick={() => setView('agenda')}
+                        className="flex-1 min-w-0 cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-semibold text-text-primary truncate">
+                            {client?.name || 'Cliente'} {sale ? `· ${sale.serviceName}` : ''}
+                          </p>
+
+                          <span className={`text-micro font-semibold ${tone.text} shrink-0`}>
+                            {timeLabel}
+                          </span>
+                        </div>
+
+                        <p className="text-tiny text-text-disabled truncate mt-0.5">
+                          {f.notes || 'Sin notas'}
+                        </p>
+                      </div>
+
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteFailure(f.id);
+                        }}
+                        className="tap-44 w-7 h-7 rounded-lg bg-status-success/15 text-status-success-soft flex items-center justify-center shrink-0 active:scale-90 transition-all mt-0.5"
+                        title="Marcar como resuelto"
+                      >
+                        <Check size={14} />
+                      </button>
+                    </div>
                   );
                 })}
               </div>
             </div>
           )}
 
-          {/* ================= ÚLTIMOS MOVIMIENTOS ================= */}
           {widgets.showMovements && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>Últimos movimientos</div>
-                <button onClick={() => { haptic('nav'); setView('accounts'); }} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Ver todos</button>
+            <div className="pb-10">
+              <div className="flex justify-between items-center px-1 mb-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-brand-primary/15 text-brand-primary flex items-center justify-center">
+                    <ArrowUpRight size={14} />
+                  </div>
+
+                  <h3 className="text-sm font-bold text-text-primary tracking-tight">
+                    Últimos movimientos
+                  </h3>
+                </div>
+
+                <button
+                  onClick={() => {
+                    haptic('nav');
+                    setView('accounts');
+                  }}
+                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                >
+                  Ver todos <ChevronRight size={12} />
+                </button>
               </div>
-              <div style={{ background: '#1D1D29', borderRadius: '24px', overflow: 'hidden' }}>
-                {monthlyMovements.slice(0, 3).map((mov, idx) => {
+
+              <div className="space-y-2">
+                {monthlyMovements.slice(0, 5).map(mov => {
                   const isIncome = mov.type === 'funding' || mov.type === 'transfer_in';
 
                   return (
-                    <button
+                    <div
                       key={mov.id}
                       onClick={() => setSelectedMovement(mov)}
-                      style={{ width: '100%', border: 0, background: 'transparent', color: '#F4F4F8', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderTop: idx === 0 ? undefined : '1px solid #2C2C3A' }}
+                      className="bg-surface-1 border border-border-subtle rounded-xl p-3 flex items-center justify-between active:scale-[0.98] transition-all cursor-pointer shadow-sm"
                     >
-                      <span style={{ width: 36, height: 36, borderRadius: 18, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: isIncome ? 'rgba(34,160,107,.18)' : 'rgba(229,72,77,.18)', color: isIncome ? '#34D399' : '#FF8A8E' }}>
-                        {isIncome ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg> : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>}
-                      </span>
-                      <span style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}><span style={{ fontSize: '14px', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{mov.description || 'Movimiento'}</span><span style={{ fontSize: '12px', color: '#A1A1B3' }}>{relativeDay(mov.date)} · {mov.paymentMethod || 'Manual'}</span></span>
-                      <span style={{ fontSize: 14, fontWeight: 800, color: isIncome ? '#34D399' : '#FF8A8E' }}>{isIncome ? '+' : '−'}{fmtEs(mov.amount)}</span>
-                    </button>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isIncome ? 'bg-status-success/10 text-status-success-soft' : 'bg-status-danger/10 text-status-danger-soft'}`}>
+                          {isIncome ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-text-primary truncate">
+                            {mov.description || 'Movimiento'}
+                          </p>
+
+                          <p className="text-tiny text-text-disabled">
+                            {new Date(mov.date).toLocaleDateString()}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col items-end shrink-0 ml-2">
+                        <span className={`text-sm font-bold ${isIncome ? 'text-status-success-soft' : 'text-status-danger-soft'}`}>
+                          {isIncome ? '+' : '-'}{mov.amount}
+                        </span>
+
+                        <span className="text-micro text-text-disabled uppercase">
+                          {mov.paymentMethod || 'Manual'}
+                        </span>
+                      </div>
+                    </div>
                   );
                 })}
 
                 {monthlyMovements.length === 0 && (
-                  <div style={{ padding: '40px 16px', textAlign: 'center', fontSize: '13px', color: '#A1A1B3' }}>No hay movimientos este mes.</div>
+                  <div className="py-12 text-center text-text-disabled text-xs bg-surface-1 border border-hairline rounded-xl">
+                    No hay movimientos este mes.
+                  </div>
                 )}
               </div>
             </div>
@@ -1404,6 +1785,36 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
           </div>
       </Modal>
 
+      {/* MENÚ (hamburguesa) */}
+      <Modal
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        title="Menú"
+      >
+        <div className="grid grid-cols-1 gap-2 pt-1 pb-2">
+          {menuItems.map(item => (
+            <button
+              key={item.view}
+              onClick={() => {
+                setIsMenuOpen(false);
+                setView(item.view);
+              }}
+              className="w-full p-3 rounded-xl bg-surface-1 border border-hairline flex items-center gap-3 active:scale-[0.98] transition-all"
+            >
+              <div className="w-9 h-9 rounded-lg bg-surface-3 text-text-secondary flex items-center justify-center shrink-0">
+                <item.icon size={16} />
+              </div>
+
+              <span className="text-xs font-semibold text-text-primary">
+                {item.label}
+              </span>
+
+              <ChevronRight size={14} className="ml-auto text-text-disabled" />
+            </button>
+          ))}
+        </div>
+      </Modal>
+
       <NotificationCenter 
          isOpen={isNotifOpen} 
          onClose={() => setIsNotifOpen(false)} 
@@ -1412,6 +1823,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
             setView(view);
          }} 
       />
+
 
     </div>
   );
