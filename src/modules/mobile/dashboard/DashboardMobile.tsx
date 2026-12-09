@@ -678,13 +678,19 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
     error: { label: 'Error al subir', dot: 'bg-status-danger' },
   }[syncState];
 
-  // ================= DERIVADOS DEL NUEVO DISEÑO =================
+  // ================= DERIVADOS PARA EL DISEÑO DEL MOCKUP =================
   const mainCurrency = settings.currency || 'USD';
   const subCurrency = settings.subCurrency;
   const exchangeRate = settings.exchangeRate || 0;
   const isMainStrong = ['USD', 'USDT', 'USDC', 'EUR'].includes(mainCurrency);
 
-  const splitMoney = (n: number) => formatMoney(n).split('.');
+  // Formato "1.248,50" (igual al mockup)
+  const fmtEs = (n: number) =>
+    (n || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const splitEs = (n: number) => fmtEs(n).split(',');
+
+  const initials = (name: string) =>
+    (name || '?').trim().split(/\s+/).slice(0, 2).map(w => (w[0] || '').toUpperCase()).join('');
 
   const [slide, setSlide] = useState(0);
 
@@ -724,17 +730,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
   const profitBadge = { loss: 'Bajo', low: 'Justo', normal: 'Normal' }[profitStatus];
 
-  const profitGradient = {
-    loss: 'from-status-danger to-rose-900',
-    low: 'from-status-warning to-amber-800',
-    normal: 'from-brand-primary to-brand-accent',
-  }[profitStatus];
-
-  const expiringCount = useMemo(
-    () => sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length,
-    [sales, warningDays]
-  );
-
   const soonGroups = expiringSalesGroups.slice(0, 3);
 
   const failureStats = useMemo(() => {
@@ -747,17 +742,21 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   }, [pendingFailures, sales]);
 
   const accountSecondary = (acc: FinancialAccount) => {
-    if (!exchangeRate || !subCurrency) return null;
+    if (!exchangeRate || !subCurrency) return '\u00A0';
 
     if (acc.currency === mainCurrency) {
       const v = isMainStrong ? acc.balance * exchangeRate : acc.balance / exchangeRate;
-      return `≈ ${formatMoney(v)} ${subCurrency}`;
+      return `≈ ${subCurrency} ${fmtEs(v)}`;
     }
 
-    return `≈ ${formatMoney(convertToMain(acc.balance, acc.currency))} ${mainCurrency}`;
+    return `≈ ${mainCurrency} ${fmtEs(convertToMain(acc.balance, acc.currency))}`;
   };
 
-  const stockPreview = stockDataByUrgency.slice(0, 3);
+  const ACCOUNT_COLORS: [string, string][] = [
+    ['#F3BA2F', '#1A1400'], ['#1E8E5A', '#FFFFFF'], ['#6A2CFF', '#FFFFFF'], ['#E5484D', '#FFFFFF'],
+  ];
+
+  const stockPreview = stockData.slice(0, 3);
   const stockMax = Math.max(...stockData.map(s => s.totalFree), 1);
 
   const relativeDay = (iso: string) => {
@@ -773,187 +772,141 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   };
 
   return (
-    <div className="min-h-dvh pb-32 bg-bg font-sans text-text-primary relative overflow-x-hidden">
+    <div
+      className="min-h-dvh pb-32 font-sans relative overflow-x-hidden"
+      style={{
+        background: '#0E0E14',
+        color: '#F4F4F8',
+        '--bg': '14 14 20',
+        '--surface-1': '29 29 41',
+        '--surface-3': '34 34 46',
+        '--text-primary': '244 244 248',
+        '--text-secondary': '180 180 196',
+        '--text-muted': '161 161 179',
+        '--text-disabled': '125 125 140',
+        '--border-subtle': '#2C2C3A',
+      } as React.CSSProperties}
+    >
 
-      <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-5`}>
+      <div className={`px-4 pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 flex flex-col gap-5`}>
 
           {/* ================= ENCABEZADO ================= */}
-          <div className="relative flex justify-between items-center">
-              <Avatar
-                name={user?.name || 'Usuario'}
-                image={user?.avatar}
-                size={40}
-                className="rounded-full shrink-0"
-              />
-
-              <h1 className="absolute left-1/2 -translate-x-1/2 text-[22px] font-black tracking-tight text-text-primary leading-none">
-                  noova<span className="text-brand-accent">.</span>
-              </h1>
-
+          <div className="flex justify-between items-center">
               <div className="flex items-center gap-3">
+                  <Avatar
+                    name={user?.name || 'Usuario'}
+                    image={user?.avatar}
+                    size={40}
+                    className="rounded-full shrink-0"
+                  />
+
+                  <div className="flex flex-col">
+                      <p className="text-text-disabled text-nano font-black uppercase tracking-[0.2em] leading-none mb-1">
+                        {greeting}
+                      </p>
+
+                      <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
+                          {user?.name?.split(' ')[0] || 'Hola'}
+                          <span className="text-brand-primary">.</span>
+                      </h1>
+                  </div>
+              </div>
+
+              <div className="flex gap-3">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
 
                   <motion.button
-                      aria-label="Notificaciones"
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setIsNotifOpen(true)}
-                      className="tap-44 w-9 h-9 flex items-center justify-center text-text-muted relative transition-colors hover:text-text-primary"
+                      className="w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
                   >
-                      <Bell size={20} />
+                      <Bell size={18} />
 
-                      {expiringCount > 0 && (
-                          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-accent text-white text-micro font-bold flex items-center justify-center">
-                              {expiringCount > 9 ? '9+' : expiringCount}
-                          </span>
+                      {(sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length > 0) && (
+                          <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-dot-accent" />
                       )}
                   </motion.button>
               </div>
           </div>
 
-          {/* ================= CARRUSEL SUPERIOR ================= */}
+          {/* ================= TARJETA PRINCIPAL (carrusel de 4 vistas) ================= */}
           {slideKeys.length > 0 && (
-            <div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
               <div
                 onScroll={handleCarouselScroll}
-                style={{ scrollbarWidth: 'none' }}
-                className="flex gap-3 overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
+                className="w-full [&::-webkit-scrollbar]:hidden"
+                style={{ display: 'flex', gap: 12, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollbarWidth: 'none' }}
               >
-                {/* 1 · Balance total */}
                 {widgets.showSales && (
-                  <div className="snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-brand-gradient shadow-2xl p-5 h-[172px] text-white">
-                    <svg
-                      className="absolute inset-x-0 bottom-0 w-full h-20 opacity-20"
-                      viewBox="0 0 360 80"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M0 70 L60 52 L110 62 L170 30 L230 42 L290 18 L360 4 V80 H0Z" fill="currentColor" />
-                    </svg>
-
-                    <div className="relative flex items-center justify-between">
-                      <span className="text-sm font-semibold flex items-center gap-2">
-                        Balance total
-                        <button
-                          aria-label={showBalance ? 'Ocultar saldo' : 'Mostrar saldo'}
-                          onClick={toggleBalance}
-                          className="tap-44 w-6 h-6 flex items-center justify-center text-white/90"
-                        >
-                          {showBalance ? <Eye size={16} /> : <EyeOff size={16} />}
-                        </button>
-                      </span>
-
-                      <span className="flex items-center gap-1.5 text-micro font-semibold uppercase tracking-wider text-white/70">
-                        <span className={`w-1.5 h-1.5 rounded-full ${syncFooter.dot}`} />
-                        {syncFooter.label}
+                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#7C4DFF 0%,#6A2CFF 50%,#B8189F 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
+                    <svg width="260" height="120" viewBox="0 0 260 120" fill="none" aria-hidden="true" style={{ position: 'absolute', right: '0', bottom: '0' }}><path d="M0 110 L50 80 L90 92 L150 40 L200 58 L260 8 L260 120 L0 120 Z" fill="rgba(255,255,255,0.10)"></path><path d="M0 110 L50 80 L90 92 L150 40 L200 58 L260 8" stroke="rgba(255,255,255,0.35)" strokeWidth="2"></path></svg>
+                    <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', fontWeight: '600', color: '#fff' }}>
+                      Balance total
+                      <button aria-label={showBalance ? 'Ocultar balance' : 'Mostrar balance'} onClick={toggleBalance} style={{ border: '0', background: 'transparent', color: '#fff', padding: '0', display: 'flex' }}>
+                        {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
+                      </button>
+                    </div>
+                    <div style={{ position: 'relative', marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px', color: '#fff' }}>
+                      <span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{mainCurrency}</span>
+                      <span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>
+                        {showBalance ? splitEs(walletStats.totalMain)[0] : '•••••'}<span style={{ fontSize: '24px', opacity: '.8' }}>,{showBalance ? splitEs(walletStats.totalMain)[1] : '••'}</span>
                       </span>
                     </div>
-
-                    <div className="relative flex items-baseline gap-2 mt-3">
-                      <span className="text-lg font-semibold text-white/80">{mainCurrency}</span>
-
-                      <span className="text-[40px] font-black tracking-tight leading-none">
-                        {showBalance ? splitMoney(walletStats.totalMain)[0] : '•••••'}
-                        <span className="text-2xl text-white/60">
-                          .{showBalance ? splitMoney(walletStats.totalMain)[1] : '••'}
-                        </span>
-                      </span>
-                    </div>
-
                     {subCurrency && (
-                      <div className="relative mt-3 text-label text-white/85 space-y-0.5">
-                        <p>≈ {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {subCurrency}</p>
-                        {exchangeRate > 0 && <p>{formatMoney(exchangeRate)} {subCurrency} / {mainCurrency}</p>}
-                      </div>
+                      <div style={{ position: 'relative', marginTop: '12px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,.92)' }}>≈ {subCurrency} {showBalance ? fmtEs(walletStats.secondaryTotal) : '••••'}</div>
+                    )}
+                    {subCurrency && exchangeRate > 0 && (
+                      <div style={{ position: 'relative', marginTop: '4px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,.85)' }}>{subCurrency} {fmtEs(exchangeRate)} / {mainCurrency === 'USD' ? '$' : mainCurrency}</div>
                     )}
                   </div>
                 )}
 
-                {/* 2 · Ventas del mes */}
                 {widgets.showProfit && (
-                  <div className="snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-gradient-to-br from-status-success to-emerald-900 p-5 h-[172px] text-white">
-                    <p className="text-sm font-semibold">Ventas del mes</p>
-
-                    <div className="flex items-baseline gap-2 mt-3">
-                      <span className="text-lg font-semibold text-white/80">{mainCurrency}</span>
-
-                      <span className="text-[40px] font-black tracking-tight leading-none">
-                        {splitMoney(salesThisMonth)[0]}
-                        <span className="text-2xl text-white/60">.{splitMoney(salesThisMonth)[1]}</span>
-                      </span>
-                    </div>
-
-                    <p className="text-label text-white/85 mt-3">
-                      {salesMonthStats.count} {salesMonthStats.count === 1 ? 'venta' : 'ventas'} este mes
-                    </p>
-
-                    <div className="absolute inset-x-5 bottom-4 h-9 flex items-end gap-1.5" aria-hidden="true">
+                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#047857 0%,#065F46 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
+                    <div style={{ fontSize: '15px', fontWeight: '600' }}>Ventas del mes</div>
+                    <div style={{ marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px' }}><span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{mainCurrency}</span><span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>{splitEs(salesThisMonth)[0]}<span style={{ fontSize: '24px', opacity: '.8' }}>,{splitEs(salesThisMonth)[1]}</span></span></div>
+                    <div style={{ marginTop: '12px', fontSize: '13px' }}>{salesMonthStats.count} {salesMonthStats.count === 1 ? 'venta' : 'ventas'} · últimos 12 días</div>
+                    <div aria-hidden="true" style={{ position: 'absolute', left: 22, right: 22, bottom: 16, height: 36, display: 'flex', alignItems: 'flex-end', gap: 4 }}>
                       {salesMonthStats.daily.map((v, i) => (
                         <span
                           key={i}
-                          className={`flex-1 rounded-sm ${i === salesMonthStats.daily.length - 1 ? 'bg-white' : 'bg-white/40'}`}
-                          style={{ height: `${Math.max(8, (v / salesMonthStats.max) * 100)}%` }}
+                          style={{
+                            flex: 1,
+                            height: `${Math.max(8, (v / salesMonthStats.max) * 100)}%`,
+                            borderRadius: 2,
+                            background: i === salesMonthStats.daily.length - 1 ? '#fff' : 'rgba(255,255,255,0.45)',
+                          }}
                         />
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* 3 · Ganancia real */}
                 {widgets.showProfit && (
-                  <div className={`snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-gradient-to-br ${profitGradient} p-5 h-[172px] text-white`}>
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-semibold">Ganancia real</p>
-
-                      <span className="text-label font-bold px-2.5 py-0.5 rounded-full bg-white/20">
-                        {profitBadge}
-                      </span>
-                    </div>
-
-                    <div className="flex items-baseline gap-2 mt-3">
-                      <span className="text-lg font-semibold text-white/80">{mainCurrency}</span>
-
-                      <span className="text-[40px] font-black tracking-tight leading-none">
-                        {splitMoney(realMonthlyProfit)[0]}
-                        <span className="text-2xl text-white/60">.{splitMoney(realMonthlyProfit)[1]}</span>
-                      </span>
-                    </div>
-
-                    <p className="text-label text-white/85 mt-3">Ingresos − costos − retiros</p>
-
-                    <div className="absolute inset-x-5 bottom-4 flex items-center gap-3 text-label font-bold">
-                      <span className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
-                        <span className="block h-full rounded-full bg-white" style={{ width: `${profitMargin}%` }} />
-                      </span>
-
-                      Margen {Math.round(profitMargin)}%
-                    </div>
+                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#5B21D9 0%,#A3157F 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><span style={{ fontSize: '15px', fontWeight: '600' }}>Ganancia real</span><span style={{ fontSize: '12px', fontWeight: '700', padding: '3px 10px', borderRadius: '10px', background: 'rgba(255,255,255,.2)' }}>{profitBadge}</span></div>
+                    <div style={{ marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px' }}><span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{mainCurrency}</span><span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>{splitEs(realMonthlyProfit)[0]}<span style={{ fontSize: '24px', opacity: '.8' }}>,{splitEs(realMonthlyProfit)[1]}</span></span></div>
+                    <div style={{ marginTop: '12px', fontSize: '13px' }}>Ingresos − costos − retiros</div>
+                    <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '10px' }}><div style={{ flex: '1', height: '6px', borderRadius: '3px', background: 'rgba(255,255,255,.25)' }}><div style={{ width: `${profitMargin}%`, height: 6, borderRadius: 3, background: '#fff' }}></div></div><span style={{ fontSize: '12px', fontWeight: '700' }}>Margen {Math.round(profitMargin)}%</span></div>
                   </div>
                 )}
 
-                {/* 4 · Tasa de cambio */}
                 {widgets.showExchangeRate && (
-                  <div className="snap-center shrink-0 basis-full relative overflow-hidden rounded-3xl bg-surface-3 border border-border-subtle p-5 h-[172px] text-text-primary">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-semibold">Tasa de cambio</p>
-
+                  <div style={{ position: 'relative', flex: '0 0 100%', scrollSnapAlign: 'center', height: '184px', borderRadius: '28px', overflow: 'hidden', background: 'linear-gradient(135deg,#2B2B3A 0%,#3A3A4E 100%)', boxSizing: 'border-box', padding: '20px 22px', color: '#fff' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '15px', fontWeight: '600' }}>Tasa de cambio</span>
                       {!isEditingRate && (
                         <button
                           aria-label="Editar tasa de cambio"
-                          onClick={() => {
-                            setRateInput(String(settings.exchangeRate || ''));
-                            setIsEditingRate(true);
-                          }}
-                          className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/10 text-text-secondary flex items-center justify-center active:scale-90"
-                        >
-                          <Pencil size={14} />
-                        </button>
+                          onClick={() => { setRateInput(String(settings.exchangeRate || '')); setIsEditingRate(true); }}
+                          style={{ width: '32px', height: '32px', borderRadius: '16px', border: '0', color: '#fff', background: 'rgba(255,255,255,.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0' }}
+                        ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button>
                       )}
                     </div>
-
                     {isEditingRate ? (
-                      <div className="flex items-center gap-2 mt-4">
+                      <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <input
                           autoFocus
                           type="number"
@@ -961,51 +914,24 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                           aria-label="Nueva tasa de cambio"
                           value={rateInput}
                           onChange={(e) => setRateInput(e.target.value)}
-                          className="w-32 h-11 px-3 rounded-md bg-surface-sunken border border-brand-primary/30 text-lg font-bold text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
+                          style={{ width: '130px', height: '44px', borderRadius: '12px', border: '1px solid rgba(255,255,255,.3)', background: 'rgba(0,0,0,.25)', color: '#fff', fontSize: '20px', fontWeight: '800', padding: '0 12px', outline: 'none' }}
                         />
-
-                        <span className="text-sm text-text-muted">{subCurrency || 'Bs'}</span>
-
-                        <button
-                          aria-label="Confirmar"
-                          onClick={handleSaveRate}
-                          className="tap-44 w-9 h-9 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
-                        >
-                          <Check size={16} />
-                        </button>
-
-                        <button
-                          aria-label="Cancelar"
-                          onClick={() => setIsEditingRate(false)}
-                          className="tap-44 w-9 h-9 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
-                        >
-                          <X size={16} />
-                        </button>
+                        <button aria-label="Confirmar" onClick={handleSaveRate} style={{ width: '40px', height: '40px', borderRadius: '12px', border: '0', background: '#22A06B', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0' }}><Check size={18} /></button>
+                        <button aria-label="Cancelar" onClick={() => setIsEditingRate(false)} style={{ width: '40px', height: '40px', borderRadius: '12px', border: '0', background: 'rgba(255,255,255,.15)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0' }}><X size={18} /></button>
                       </div>
                     ) : (
-                      <div className="flex items-baseline gap-2 mt-3">
-                        <span className="text-lg font-semibold text-text-muted">{subCurrency || 'Bs'}</span>
-
-                        <span className="text-[40px] font-black tracking-tight leading-none">
-                          {splitMoney(exchangeRate)[0]}
-                          <span className="text-2xl text-text-muted">.{splitMoney(exchangeRate)[1]}</span>
-                        </span>
-                      </div>
+                      <div style={{ marginTop: '14px', display: 'flex', alignItems: 'baseline', gap: '8px' }}><span style={{ fontSize: '18px', fontWeight: '700', opacity: '.9' }}>{subCurrency || 'Bs.'}</span><span style={{ fontSize: '42px', fontWeight: '900', letterSpacing: '-0.03em', lineHeight: '1' }}>{splitEs(exchangeRate)[0]}<span style={{ fontSize: '24px', opacity: '.8' }}>,{splitEs(exchangeRate)[1]}</span></span></div>
                     )}
-
-                    <p className="text-label text-text-muted mt-3">por cada 1 {mainCurrency}</p>
-                    <p className="text-label text-text-disabled mt-0.5">Toca el lápiz para actualizarla</p>
+                    <div style={{ marginTop: '12px', fontSize: '13px' }}>por cada 1 {mainCurrency}</div>
+                    <div style={{ marginTop: '4px', fontSize: '13px', opacity: '.85' }}>Toca el lápiz para actualizarla</div>
                   </div>
                 )}
               </div>
 
               {slideKeys.length > 1 && (
-                <div className="flex justify-center gap-1.5 mt-3" aria-hidden="true">
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }} aria-hidden="true">
                   {slideKeys.map((k, i) => (
-                    <span
-                      key={k}
-                      className={`h-1.5 rounded-full transition-all ${i === slide ? 'w-5 bg-brand-primary' : 'w-1.5 bg-border-strong'}`}
-                    />
+                    <span key={k} style={{ width: i === slide ? 26 : 8, height: 8, borderRadius: 4, background: i === slide ? '#A98BFF' : '#3A3A4A', transition: 'width .2s' }} />
                   ))}
                 </div>
               )}
@@ -1017,64 +943,36 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
           {/* ================= INGRESOS / GASTOS ================= */}
           {widgets.showProfit && (
-            <div className="grid grid-cols-2 gap-3">
-              <div className="bg-surface-1 border border-border-subtle rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
-                <div className="w-9 h-9 rounded-xl bg-status-success text-white flex items-center justify-center shrink-0">
-                  <ArrowUpRight size={18} strokeWidth={2.5} />
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-label text-text-muted">Ingresos</p>
-
-                  <p className="text-sm font-bold text-status-success-soft truncate">
-                    + {mainCurrency} {formatMoney(financeStats.income)}
-                  </p>
-                </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '12px' }}>
+              <div style={{ textAlign: 'left', border: '1px solid #2C2C3A', background: 'transparent', borderRadius: '20px', padding: '14px', display: 'flex', alignItems: 'center', gap: '12px', color: '#F4F4F8' }}>
+                <span style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#22A06B', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: '0', color: '#fff' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></span>
+                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
+                  <span style={{ fontSize: '13px', color: '#B4B4C4', fontWeight: '500' }}>Ingresos</span>
+                  <span style={{ fontSize: '15px', fontWeight: '800', whiteSpace: 'nowrap' }}><span style={{ color: '#34D399' }}>+</span> {mainCurrency} {fmtEs(financeStats.income)}</span>
+                </span>
               </div>
-
-              <div className="bg-surface-1 border border-border-subtle rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
-                <div className="w-9 h-9 rounded-xl bg-status-danger text-white flex items-center justify-center shrink-0">
-                  <ArrowDownRight size={18} strokeWidth={2.5} />
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-label text-text-muted">Gastos</p>
-
-                  <p className="text-sm font-bold text-status-danger-soft truncate">
-                    − {mainCurrency} {formatMoney(financeStats.expense)}
-                  </p>
-                </div>
+              <div style={{ textAlign: 'left', border: '1px solid #2C2C3A', background: 'transparent', borderRadius: '20px', padding: '14px', display: 'flex', alignItems: 'center', gap: '12px', color: '#F4F4F8' }}>
+                <span style={{ width: '40px', height: '40px', borderRadius: '12px', background: '#E5484D', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: '0', color: '#fff' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg></span>
+                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
+                  <span style={{ fontSize: '13px', color: '#B4B4C4', fontWeight: '500' }}>Gastos</span>
+                  <span style={{ fontSize: '15px', fontWeight: '800', whiteSpace: 'nowrap' }}><span style={{ color: '#FF6B70' }}>−</span> {mainCurrency} {fmtEs(financeStats.expense)}</span>
+                </span>
               </div>
             </div>
           )}
 
-          {/* ================= ATAJOS RÁPIDOS ================= */}
+          {/* ================= ATAJOS (4 x 2) ================= */}
           {widgets.showQuickActions && (
-            <div className="grid grid-cols-4 gap-x-2 gap-y-4">
-              <button
-                onClick={() => setIsConfigModalOpen(true)}
-                className="flex flex-col items-center gap-2 active:scale-95 transition-all"
-              >
-                <div className="w-[60px] h-[60px] rounded-[18px] bg-brand-primary/20 text-brand-primary flex items-center justify-center">
-                  <SlidersHorizontal size={22} strokeWidth={2.25} />
-                </div>
-
-                <span className="text-caption font-medium text-text-primary leading-none">Editar</span>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: '16px 10px' }}>
+              <button onClick={() => setIsConfigModalOpen(true)} style={{ border: '0', background: 'transparent', color: '#F4F4F8', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '0', cursor: 'pointer' }}>
+                <span style={{ width: '64px', height: '64px', borderRadius: '20px', background: '#A98BFF', color: '#1B0F3D', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Pencil size={26} strokeWidth={2} /></span>
+                <span style={{ fontSize: '12px', fontWeight: '500' }}>Editar</span>
               </button>
 
               {renderedActions.map((action, index) => (
-                <button
-                  key={index}
-                  onClick={action.onClick}
-                  className="flex flex-col items-center gap-2 active:scale-95 transition-all"
-                >
-                  <div className="w-[60px] h-[60px] rounded-[18px] bg-surface-1 border border-border-subtle text-text-primary flex items-center justify-center">
-                    <action.icon size={22} strokeWidth={2} />
-                  </div>
-
-                  <span className="text-caption font-medium text-text-secondary leading-none truncate max-w-[64px]">
-                    {action.label}
-                  </span>
+                <button key={index} onClick={action.onClick} style={{ border: '0', background: 'transparent', color: '#F4F4F8', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '0', cursor: 'pointer' }}>
+                  <span style={{ width: '64px', height: '64px', borderRadius: '20px', background: '#22222E', color: '#F4F4F8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><action.icon size={26} strokeWidth={2} /></span>
+                  <span style={{ fontSize: '12px', fontWeight: '500' }}>{action.label}</span>
                 </button>
               ))}
             </div>
@@ -1082,63 +980,34 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
           {/* ================= VENCEN PRONTO ================= */}
           {widgets.showExpiringSales && soonGroups.length > 0 && (
-            <div>
-              <div className="flex justify-between items-center mb-2.5 px-0.5">
-                <h3 className="text-[15px] font-bold text-text-primary flex items-center gap-2">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>
+                  <span style={{ color: '#FBBF24', display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
                   Vencen pronto
-
-                  <span className="text-label font-bold px-2 py-0.5 rounded-full bg-status-warning/15 text-status-warning-soft">
-                    {expiringSalesGroups.length}
-                  </span>
-                </h3>
-
-                <button
-                  onClick={() => setView('expired')}
-                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
-                >
-                  Ver todas <ChevronRight size={14} />
-                </button>
+                  <span style={{ fontSize: '12px', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', background: 'rgba(251,191,36,.15)', color: '#FBBF24' }}>{expiringSalesGroups.length}</span>
+                </div>
+                <button onClick={() => setView('expired')} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Ver todas</button>
               </div>
-
-              <div className="bg-surface-1 border border-border-subtle rounded-2xl divide-y divide-hairline shadow-sm overflow-hidden">
-                {soonGroups.map(group => {
+              <div style={{ background: '#1D1D29', borderRadius: '24px', overflow: 'hidden' }}>
+                {soonGroups.map((group, idx) => {
                   const groupSales = group.renewalGroups.flatMap(g => g.sales);
                   const days = Math.min(...groupSales.map(s => getDaysRemaining(s.expiryDate)));
                   const first = groupSales[0];
-
                   const serviceLabel = `${first?.serviceName || 'Servicio'} · ${first?.saleType === 'cuenta_completa' ? 'Cuenta completa' : 'Perfil'}${groupSales.length > 1 ? ` +${groupSales.length - 1}` : ''}`;
-
-                  const pillTone = days <= 0
-                    ? 'bg-status-danger/15 text-status-danger-soft'
-                    : 'bg-status-warning/15 text-status-warning-soft';
-
                   const pillLabel = days < 0 ? `Vencida ${Math.abs(days)}d` : days === 0 ? 'Hoy' : `${days} d`;
+                  const pill = days <= 0
+                    ? { background: 'rgba(229,72,77,.18)', color: '#FF8A8E' }
+                    : { background: 'rgba(251,191,36,.15)', color: '#FBBF24' };
 
                   return (
-                    <div key={group.clientId} className="flex items-center gap-3 p-3">
-                      <button
-                        onClick={() => setView('expired')}
-                        className="flex items-center gap-3 flex-1 min-w-0 text-left"
-                      >
-                        <Avatar name={group.clientName} size={40} className="rounded-full shrink-0" />
-
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-text-primary truncate">{group.clientName}</p>
-                          <p className="text-label text-text-muted truncate">{serviceLabel}</p>
-                        </div>
+                    <div key={group.clientId} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderTop: idx === 0 ? undefined : '1px solid #2C2C3A' }}>
+                      <button onClick={() => setView('expired')} style={{ flex: '1', minWidth: '0', display: 'flex', alignItems: 'center', gap: '12px', border: '0', background: 'transparent', padding: '0', textAlign: 'left', color: '#F4F4F8' }}>
+                        <span style={{ width: '40px', height: '40px', borderRadius: '20px', background: '#2A2A3A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '13px', flexShrink: '0' }}>{initials(group.clientName)}</span>
+                        <span style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}><span style={{ fontSize: '14px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{group.clientName}</span><span style={{ fontSize: '12px', color: '#A1A1B3', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{serviceLabel}</span></span>
                       </button>
-
-                      <span className={`text-label font-bold px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap ${pillTone}`}>
-                        {pillLabel}
-                      </span>
-
-                      <button
-                        aria-label={`Renovar a ${group.clientName}`}
-                        onClick={() => handleRenewFromDashboard(groupSales)}
-                        className="tap-44 w-10 h-10 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center shrink-0 active:scale-90 transition-all"
-                      >
-                        <RefreshCw size={16} />
-                      </button>
+                      <span style={{ fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 10, whiteSpace: 'nowrap', ...pill }}>{pillLabel}</span>
+                      <button aria-label={`Renovar a ${group.clientName}`} onClick={() => handleRenewFromDashboard(groupSales)} style={{ width: '40px', height: '40px', borderRadius: '12px', border: '0', background: '#2A2A3A', color: '#B9A2FF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0', flexShrink: '0' }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5M3 21v-5h5"></path></svg></button>
                     </div>
                   );
                 })}
@@ -1146,72 +1015,13 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
             </div>
           )}
 
-          {/* ================= CUENTAS EN FALLA ================= */}
+          {/* ================= AGENDA DE FALLAS ================= */}
           {widgets.showAgenda && failureStats.count > 0 && (
-            <button
-              onClick={() => setView('agenda')}
-              className="w-full text-left rounded-2xl bg-status-danger/10 border border-status-danger/30 p-3.5 flex items-center gap-3 active:scale-[0.98] transition-all"
-            >
-              <div className="w-10 h-10 rounded-xl bg-status-danger/15 text-status-danger-soft flex items-center justify-center shrink-0">
-                <AlertTriangle size={18} />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-text-primary">
-                  {failureStats.count} {failureStats.count === 1 ? 'cuenta en falla' : 'cuentas en falla'}
-                </p>
-
-                <p className="text-label text-status-danger-soft">
-                  {failureStats.clients === 1 ? 'Afecta a 1 cliente' : `Afectan a ${failureStats.clients} clientes`}
-                </p>
-              </div>
-
-              <span className="text-body-sm font-bold text-status-danger-soft shrink-0">Agenda</span>
+            <button onClick={() => setView('agenda')} style={{ width: '100%', textAlign: 'left', color: '#F4F4F8', display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', borderRadius: '20px', background: 'rgba(229,72,77,.10)', border: '1px solid rgba(229,72,77,.35)' }}>
+              <span style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(229,72,77,.2)', color: '#FF8A8E', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: '0' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21.7 16-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 19h16a2 2 0 0 0 1.7-3z"></path><path d="M12 9v4M12 17h.01"></path></svg></span>
+              <span style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}><span style={{ fontSize: '14px', fontWeight: '700' }}>{failureStats.count} {failureStats.count === 1 ? 'cuenta en falla' : 'cuentas en falla'}</span><span style={{ fontSize: '12px', color: '#FF9A9E' }}>{failureStats.clients === 1 ? 'Afecta a 1 cliente' : `Afectan a ${failureStats.clients} clientes`}</span></span>
+              <span style={{ fontSize: '13px', fontWeight: '700', color: '#FF9A9E' }}>Agenda</span>
             </button>
-          )}
-
-          {/* ================= MIS CUENTAS ================= */}
-          {widgets.showSales && sortedAccounts.length > 0 && (
-            <div>
-              <div className="flex justify-between items-center mb-2.5 px-0.5">
-                <h3 className="text-[15px] font-bold text-text-primary">Mis cuentas</h3>
-
-                <button
-                  onClick={() => {
-                    haptic('nav');
-                    setView('accounts');
-                  }}
-                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
-                >
-                  Ver todas <ChevronRight size={14} />
-                </button>
-              </div>
-
-              <div
-                style={{ scrollbarWidth: 'none' }}
-                className="flex gap-3 overflow-x-auto snap-x [&::-webkit-scrollbar]:hidden -mx-[var(--mobile-side-pad)] px-[var(--mobile-side-pad)]"
-              >
-                {sortedAccounts.map(acc => (
-                  <div
-                    key={acc.id}
-                    className={`snap-start shrink-0 w-[calc(50%-6px)] min-w-[150px] bg-surface-1 border border-border-subtle rounded-2xl p-3.5 shadow-sm ${acc.isActive === false ? 'opacity-50' : ''}`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Avatar name={acc.name} size={26} className="rounded-full shrink-0" />
-                      <p className="text-body-sm font-semibold text-text-primary truncate">{acc.name}</p>
-                    </div>
-
-                    <p className="text-xl font-black text-text-primary mt-2.5 tracking-tight truncate">
-                      {showBalance ? `${acc.currency === mainCurrency ? mainCurrency : acc.currency} ${formatMoney(acc.balance)}` : '••••••'}
-                    </p>
-
-                    <p className="text-label text-text-muted truncate">
-                      {showBalance ? accountSecondary(acc) ?? '\u00A0' : '\u00A0'}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
           )}
 
           {/* Vencimientos · Cuentas */}
@@ -1288,60 +1098,53 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
             </div>
           )}
 
-          {/* ================= STOCK DISPONIBLE ================= */}
-          {widgets.showStock && stockPreview.length > 0 && (
-            <div>
-              <div className="flex justify-between items-center mb-2.5 px-0.5">
-                <h3 className="text-[15px] font-bold text-text-primary">Stock disponible</h3>
-
-                <button
-                  onClick={() => {
-                    setSelectedStockService(null);
-                    setIsStockFinderOpen(true);
-                  }}
-                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
-                >
-                  Consultar <ChevronRight size={14} />
-                </button>
+          {/* ================= MIS CUENTAS ================= */}
+          {widgets.showSales && sortedAccounts.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>
+                  <span style={{ color: '#A98BFF', display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"></path></svg></span>
+                  Mis cuentas
+                </div>
+                <button onClick={() => { haptic('nav'); setView('accounts'); }} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Ver todas</button>
               </div>
+              <div className="[&::-webkit-scrollbar]:hidden" style={{ display: 'flex', gap: '10px', overflowX: 'auto', margin: '0 -16px', padding: '0 16px 4px', scrollbarWidth: 'none' }}>
+                {sortedAccounts.map((acc, i) => {
+                  const [bg, fg] = ACCOUNT_COLORS[i % ACCOUNT_COLORS.length];
 
-              <div className="bg-surface-1 border border-border-subtle rounded-2xl p-4 space-y-4 shadow-sm">
+                  return (
+                    <div key={acc.id} style={{ flex: '0 0 176px', boxSizing: 'border-box', background: '#1D1D29', borderRadius: 20, padding: 14, display: 'flex', flexDirection: 'column', gap: 4, opacity: acc.isActive === false ? 0.5 : 1 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><span style={{ width: 28, height: 28, borderRadius: 14, background: bg, color: fg, fontWeight: 800, fontSize: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{initials(acc.name)}</span><span style={{ fontSize: '13px', fontWeight: '600', color: '#D7D7E2', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{acc.name}</span></div>
+                      <div style={{ fontSize: '17px', fontWeight: '800', marginTop: '6px', whiteSpace: 'nowrap' }}>{acc.currency} {fmtEs(acc.balance)}</div>
+                      <div style={{ fontSize: '12px', color: '#A1A1B3' }}>{accountSecondary(acc)}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* ================= STOCK ================= */}
+          {widgets.showStock && stockPreview.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>
+                  <span style={{ color: '#34D399', display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg></span>
+                  Stock disponible
+                </div>
+                <button onClick={() => { setSelectedStockService(null); setIsStockFinderOpen(true); }} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Consultar</button>
+              </div>
+              <div style={{ background: '#1D1D29', borderRadius: '24px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 {stockPreview.map(svc => {
                   const isOut = svc.totalFree === 0;
                   const isLow = !isOut && svc.totalFree <= 2;
-
-                  const textTone = isOut
-                    ? 'text-status-danger-soft'
-                    : isLow
-                      ? 'text-status-warning-soft'
-                      : 'text-status-success-soft';
-
-                  const barTone = isOut
-                    ? 'bg-status-danger'
-                    : isLow
-                      ? 'bg-status-warning'
-                      : 'bg-status-success';
+                  const textColor = isOut ? '#FF8A8E' : isLow ? '#FBBF24' : '#34D399';
+                  const barColor = isOut ? '#E5484D' : isLow ? '#FBBF24' : '#22A06B';
 
                   return (
-                    <button
-                      key={svc.id}
-                      onClick={() => setSelectedStockService(svc)}
-                      className="block w-full text-left active:opacity-70 transition-opacity"
-                    >
-                      <div className="flex justify-between items-center text-sm font-semibold text-text-primary">
-                        <span className="truncate">{svc.name}</span>
-
-                        <span className={`${textTone} shrink-0 ml-2`}>
-                          {isOut ? 'Sin stock' : `${svc.totalFree} ${svc.totalFree === 1 ? 'cupo' : 'cupos'}`}
-                        </span>
-                      </div>
-
-                      <div className="h-1.5 rounded-full bg-[rgb(var(--fg-rgb))]/10 mt-2 overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${barTone}`}
-                          style={{ width: `${isOut ? 0 : Math.max(6, (svc.totalFree / stockMax) * 100)}%` }}
-                        />
-                      </div>
+                    <button key={svc.id} onClick={() => setSelectedStockService(svc)} style={{ display: 'flex', flexDirection: 'column', gap: '6px', border: '0', background: 'transparent', padding: '0', textAlign: 'left', color: '#F4F4F8', width: '100%' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', width: '100%' }}><span style={{ fontWeight: '600' }}>{svc.name}</span><span style={{ fontWeight: 700, color: textColor }}>{isOut ? 'Sin stock' : `${svc.totalFree} ${svc.totalFree === 1 ? 'cupo' : 'cupos'}`}</span></div>
+                      <div style={{ height: '6px', borderRadius: '3px', background: '#2A2A3A', width: '100%' }}><div style={{ width: `${isOut ? 0 : Math.max(6, (svc.totalFree / stockMax) * 100)}%`, height: 6, borderRadius: 3, background: barColor }}></div></div>
                     </button>
                   );
                 })}
@@ -1351,56 +1154,32 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
           {/* ================= ÚLTIMOS MOVIMIENTOS ================= */}
           {widgets.showMovements && (
-            <div className="pb-10">
-              <div className="flex justify-between items-center mb-2.5 px-0.5">
-                <h3 className="text-[15px] font-bold text-text-primary">Últimos movimientos</h3>
-
-                <button
-                  onClick={() => {
-                    haptic('nav');
-                    setView('accounts');
-                  }}
-                  className="text-body-sm font-semibold text-brand-primary flex items-center gap-0.5"
-                >
-                  Ver todos <ChevronRight size={14} />
-                </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ fontSize: '18px', fontWeight: '800', letterSpacing: '-0.01em' }}>Últimos movimientos</div>
+                <button onClick={() => { haptic('nav'); setView('accounts'); }} style={{ fontSize: '14px', fontWeight: '600', color: '#B9A2FF', background: 'transparent', border: '0', padding: '0' }}>Ver todos</button>
               </div>
-
-              <div className="bg-surface-1 border border-border-subtle rounded-2xl divide-y divide-hairline shadow-sm overflow-hidden">
-                {monthlyMovements.slice(0, 3).map(mov => {
+              <div style={{ background: '#1D1D29', borderRadius: '24px', overflow: 'hidden' }}>
+                {monthlyMovements.slice(0, 3).map((mov, idx) => {
                   const isIncome = mov.type === 'funding' || mov.type === 'transfer_in';
 
                   return (
                     <button
                       key={mov.id}
                       onClick={() => setSelectedMovement(mov)}
-                      className="w-full flex items-center gap-3 p-3.5 text-left active:bg-[rgb(var(--fg-rgb))]/5 transition-colors"
+                      style={{ width: '100%', border: 0, background: 'transparent', color: '#F4F4F8', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderTop: idx === 0 ? undefined : '1px solid #2C2C3A' }}
                     >
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isIncome ? 'bg-status-success/15 text-status-success-soft' : 'bg-status-danger/15 text-status-danger-soft'}`}>
-                        {isIncome ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-text-primary truncate">
-                          {mov.description || 'Movimiento'}
-                        </p>
-
-                        <p className="text-label text-text-muted truncate">
-                          {relativeDay(mov.date)} · {mov.paymentMethod || 'Manual'}
-                        </p>
-                      </div>
-
-                      <span className={`text-sm font-bold shrink-0 ${isIncome ? 'text-status-success-soft' : 'text-status-danger-soft'}`}>
-                        {isIncome ? '+' : '−'}{formatMoney(mov.amount)}
+                      <span style={{ width: 36, height: 36, borderRadius: 18, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: isIncome ? 'rgba(34,160,107,.18)' : 'rgba(229,72,77,.18)', color: isIncome ? '#34D399' : '#FF8A8E' }}>
+                        {isIncome ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg> : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>}
                       </span>
+                      <span style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}><span style={{ fontSize: '14px', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{mov.description || 'Movimiento'}</span><span style={{ fontSize: '12px', color: '#A1A1B3' }}>{relativeDay(mov.date)} · {mov.paymentMethod || 'Manual'}</span></span>
+                      <span style={{ fontSize: 14, fontWeight: 800, color: isIncome ? '#34D399' : '#FF8A8E' }}>{isIncome ? '+' : '−'}{fmtEs(mov.amount)}</span>
                     </button>
                   );
                 })}
 
                 {monthlyMovements.length === 0 && (
-                  <div className="py-12 text-center text-text-disabled text-xs">
-                    No hay movimientos este mes.
-                  </div>
+                  <div style={{ padding: '40px 16px', textAlign: 'center', fontSize: '13px', color: '#A1A1B3' }}>No hay movimientos este mes.</div>
                 )}
               </div>
             </div>
