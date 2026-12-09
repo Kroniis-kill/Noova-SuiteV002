@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useData } from '../../../context/DataContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useToast } from '../../../context/ToastContext';
@@ -14,7 +14,7 @@ import {
   Receipt, Bell, Eye, EyeOff, Search, MonitorPlay, Key, 
   ChevronRight, SlidersHorizontal, PiggyBank, HelpCircle, RotateCcw, UserMinus, AlertOctagon, CheckCircle2,
   RefreshCw, DollarSign, User, Briefcase, Truck, UserPlus, BarChart3, AlertTriangle, ArrowLeft, Copy,
-  ClipboardList, Trash2, Calculator, Package, Store, Users, Settings, X, Box, Cloud, CloudOff, UploadCloud, MessageCircle, Pencil, Check, Menu
+  ClipboardList, Trash2, Calculator, Package, Store, Users, Settings, X, Box, Cloud, CloudOff, UploadCloud, MessageCircle, Pencil, Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ViewState, Movement, FinancialAccount, Sale, Reseller, Provider, Client, PayableExpense } from '../../../types';
@@ -171,12 +171,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
   const formatMoney = (amount: number) => amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  // Separa "1,248.50" en entero ("1,248") y decimales ("50") para mostrar los decimales más pequeños.
-  const splitMoney = (amount: number) => {
-    const [int, dec] = formatMoney(amount).split('.');
-    return { int, dec };
-  };
-
   const [activeTab, setActiveTab] = useState<'wallets' | 'movements'>('wallets');
 
   // Modals
@@ -205,9 +199,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   const [rateInput, setRateInput] = useState('');
   const [editingAccount, setEditingAccount] = useState<FinancialAccount | null>(null);
   const [selectedMovement, setSelectedMovement] = useState<Movement | null>(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [slideIndex, setSlideIndex] = useState(0);
-  const carouselRef = useRef<HTMLDivElement>(null);
 
   const salesThisMonth = useMemo(() => {
     const now = new Date();
@@ -242,35 +233,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   }, [stockData]);
 
   const warningDays = settings.salesPreferences?.warningDays ?? 2;
-
-  // Número que se muestra en la campana (antes era solo un punto)
-  const expiringCount = useMemo(
-    () => sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length,
-    [sales, warningDays]
-  );
-
-  // Tarjeta "Ventas del mes": cantidad de ventas del mes y barras de los últimos 12 días
-  const salesCountMonth = useMemo(() => {
-    const now = new Date();
-    return sales.filter(s => {
-      const d = new Date(s.date);
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-    }).length;
-  }, [sales]);
-
-  const salesLast12Days = useMemo(() => {
-    const DAY = 24 * 60 * 60 * 1000;
-    const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const today = startOfDay(new Date());
-    const buckets = Array.from({ length: 12 }, () => 0);
-
-    sales.forEach(s => {
-      const diff = Math.round((today - startOfDay(new Date(s.date))) / DAY);
-      if (diff >= 0 && diff < 12) buckets[11 - diff] += s.amount;
-    });
-
-    return buckets;
-  }, [sales]);
 
   const expiringSalesGroups = useMemo(() => {
     const filtered = sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays);
@@ -427,36 +389,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
       return config[id];
   }).filter(Boolean);
-
-  // Carrusel de tarjetas (Balance, Ventas, Ganancia real, Tasa)
-  const carouselCount =
-    (widgets.showSales ? 1 : 0) +
-    (widgets.showProfit ? 2 : 0) +
-    (widgets.showExchangeRate ? 1 : 0);
-
-  const handleCarouselScroll = () => {
-    const el = carouselRef.current;
-    if (!el) return;
-    const step = el.clientWidth + 12; // ancho de la tarjeta + gap-3
-    setSlideIndex(Math.min(carouselCount - 1, Math.max(0, Math.round(el.scrollLeft / step))));
-  };
-
-  const scrollToSlide = (index: number) => {
-    const el = carouselRef.current;
-    if (!el) return;
-    el.scrollTo({ left: index * (el.clientWidth + 12), behavior: 'smooth' });
-  };
-
-  const menuItems: { label: string; icon: any; view: ViewState }[] = [
-    { label: 'Ventas', icon: Store, view: 'sales' },
-    { label: 'Contactos', icon: Users, view: 'contacts' },
-    { label: 'Inventario', icon: Package, view: 'inventory' },
-    { label: 'Reportes', icon: BarChart3, view: 'reports' },
-    { label: 'Agenda', icon: ClipboardList, view: 'agenda' },
-    { label: 'Reembolso', icon: Calculator, view: 'refund' },
-    { label: 'Papelera', icon: Trash2, view: 'trash' },
-    { label: 'Ajustes', icon: Settings, view: 'settings' },
-  ];
 
   const greeting = useMemo(() => {
     const hour = new Date().getHours();
@@ -752,326 +684,138 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
       <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-6`}>
 
           {/* ================= ENCABEZADO ================= */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-              <div className="flex items-center">
+          <div className="flex justify-between items-center">
+              <div className="flex items-center gap-3">
                   <Avatar
                     name={user?.name || 'Usuario'}
                     image={user?.avatar}
-                    size={32}
+                    size={40}
                     className="rounded-full shrink-0"
                   />
+
+                  <div className="flex flex-col">
+                      <p className="text-text-disabled text-nano font-black uppercase tracking-[0.2em] leading-none mb-1">
+                        {greeting}
+                      </p>
+
+                      <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
+                          {user?.name?.split(' ')[0] || 'Hola'}
+                          <span className="text-brand-primary">.</span>
+                      </h1>
+                  </div>
               </div>
 
-              <h1 className="text-lg font-black text-text-primary leading-none tracking-tight">
-                  noova<span className="text-brand-primary">.</span>
-              </h1>
-
-              <div className="flex items-center justify-end gap-1">
+              <div className="flex gap-3">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
 
                   <motion.button
                       whileTap={{ scale: 0.95 }}
-                      aria-label="Notificaciones"
                       onClick={() => setIsNotifOpen(true)}
-                      className="tap-44 w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
+                      className="w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
                   >
                       <Bell size={18} />
 
-                      {expiringCount > 0 && (
-                          <span className="absolute top-0 right-0 min-w-[14px] h-[14px] px-1 rounded-full bg-brand-accent text-white text-nano font-black leading-[14px] text-center">
-                              {expiringCount > 99 ? '99+' : expiringCount}
-                          </span>
+                      {(sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length > 0) && (
+                          <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-dot-accent" />
                       )}
                   </motion.button>
-
-                  <button
-                      aria-label="Menú"
-                      onClick={() => { haptic(); setIsMenuOpen(true); }}
-                      className="tap-44 w-8 h-8 flex items-center justify-center text-text-muted transition-all hover:text-text-primary active:scale-95"
-                  >
-                      <Menu size={18} />
-                  </button>
               </div>
           </div>
 
-          {/* ================= CARRUSEL DE TARJETAS ================= */}
-          {carouselCount > 0 && (
+          {/* ================= TARJETA PRINCIPAL (Balance) ================= */}
+          {widgets.showSales && (
             <motion.div
               layout
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
+              className="relative"
             >
-                <div
-                  ref={carouselRef}
-                  onScroll={handleCarouselScroll}
-                  className="flex gap-3 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                >
+                <div className="relative z-10 overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-3.5 transition-all duration-500 active:scale-[0.99]">
 
-                    {/* 1 · Balance total */}
-                    {widgets.showSales && (
-                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-3.5 min-h-[136px] flex flex-col justify-between">
-                          <div className="flex justify-between items-start relative z-20">
-                              <div className="flex flex-col">
-                                  <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
-                                      <PiggyBank size={12} className="text-white" />
-                                      Balance Total
-                                  </span>
+                    {/* Balance */}
+                    <div className="flex justify-between items-start relative z-20">
+                        <div className="flex flex-col">
+                            <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
+                                <PiggyBank size={12} className="text-white" />
+                                Balance Total
+                            </span>
 
-                                  <div className="flex items-baseline gap-1.5">
-                                      <span className="text-lg font-bold text-white/60">
-                                        {settings.currency}
-                                      </span>
-
-                                      <h2 className="text-4xl font-black text-white tracking-tight">
-                                          {showBalance ? splitMoney(walletStats.totalMain).int : '•••••'}
-
-                                          <span className="text-2xl text-white/50">
-                                            .{showBalance ? splitMoney(walletStats.totalMain).dec : '••'}
-                                          </span>
-                                      </h2>
-                                  </div>
-
-                                  {settings.subCurrency && (
-                                      <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
-                                          <RotateCcw size={9} className="text-white/70" />
-                                          {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
-                                      </p>
-                                  )}
-
-                                  <p className="text-white/70 text-tiny font-semibold mt-0.5">
-                                      {settings.subCurrency || 'Bs'} {formatMoney(settings.exchangeRate || 0)} / {settings.currency}
-                                  </p>
-                              </div>
-
-                              <button aria-label="Mostrar u ocultar balance"
-                                onClick={toggleBalance}
-                                className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
-                              >
-                                  {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
-                              </button>
-                          </div>
-                      </div>
-                    )}
-
-                    {/* 2 · Ventas del mes */}
-                    {widgets.showProfit && (
-                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br from-emerald-600 to-emerald-800 shadow-2xl p-3.5 min-h-[136px] flex flex-col justify-between">
-                          <div className="flex flex-col relative z-20">
-                              <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
-                                  <TrendingUp size={12} className="text-white" />
-                                  Ventas del mes
-                              </span>
-
-                              <div className="flex items-baseline gap-1.5">
-                                  <span className="text-lg font-bold text-white/60">
-                                    {settings.currency}
-                                  </span>
-
-                                  <h2 className="text-4xl font-black text-white tracking-tight">
-                                      {splitMoney(salesThisMonth).int}
-
-                                      <span className="text-2xl text-white/50">
-                                        .{splitMoney(salesThisMonth).dec}
-                                      </span>
-                                  </h2>
-                              </div>
-
-                              <p className="text-white/70 text-tiny font-semibold mt-1">
-                                  {salesCountMonth} {salesCountMonth === 1 ? 'venta' : 'ventas'} este mes
-                              </p>
-                          </div>
-
-                          <div className="flex items-end gap-1 h-7 mt-2 relative z-20" aria-hidden="true">
-                              {salesLast12Days.map((v, i) => {
-                                  const max = Math.max(...salesLast12Days, 1);
-                                  const h = Math.max(12, Math.round((v / max) * 100));
-
-                                  return (
-                                      <div
-                                          key={i}
-                                          style={{ height: `${h}%` }}
-                                          className={`flex-1 rounded-sm ${i === 11 ? 'bg-white' : 'bg-white/35'}`}
-                                      />
-                                  );
-                              })}
-                          </div>
-                      </div>
-                    )}
-
-                    {/* 3 · Ganancia real */}
-                    {widgets.showProfit && (() => {
-                      const marginPct = profitBreakdown.revenue > 0
-                        ? Math.max(0, Math.min(100, Math.round((realMonthlyProfit / profitBreakdown.revenue) * 100)))
-                        : 0;
-
-                      const tone = profitStatus === 'loss'
-                        ? { bg: 'from-rose-600 to-rose-800', label: 'Pérdida' }
-                        : profitStatus === 'low'
-                          ? { bg: 'from-amber-600 to-amber-800', label: 'Baja' }
-                          : { bg: 'from-violet-700 to-fuchsia-800', label: 'Normal' };
-
-                      const parts = splitMoney(Math.abs(realMonthlyProfit));
-
-                      return (
-                        <div className={`snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br ${tone.bg} shadow-2xl p-3.5 min-h-[136px] flex flex-col justify-between`}>
-                            <div className="flex flex-col relative z-20">
-                                <div className="flex items-center justify-between mb-2">
-                                    <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em]">
-                                        <DollarSign size={12} className="text-white" />
-                                        Ganancia real
-                                    </span>
-
-                                    <span className="text-micro font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">
-                                        {tone.label}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-baseline gap-1.5">
-                                    <span className="text-lg font-bold text-white/60">
-                                      {settings.currency}
-                                    </span>
-
-                                    <h2 className="text-4xl font-black text-white tracking-tight">
-                                        {realMonthlyProfit < 0 ? '-' : ''}{parts.int}
-
-                                        <span className="text-2xl text-white/50">
-                                          .{parts.dec}
-                                        </span>
-                                    </h2>
-                                </div>
-
-                                <p className="text-white/70 text-tiny font-semibold mt-1">
-                                    Ingresos − costos − retiros
-                                </p>
-                            </div>
-
-                            <div className="flex items-center gap-2 mt-2 relative z-20">
-                                <div className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
-                                    <div className="h-full rounded-full bg-white" style={{ width: `${marginPct}%` }} />
-                                </div>
-
-                                <span className="text-micro font-bold text-white/80">
-                                    Margen {marginPct}%
-                                </span>
-                            </div>
-                        </div>
-                      );
-                    })()}
-
-                    {/* 4 · Tasa de cambio */}
-                    {widgets.showExchangeRate && (
-                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-surface-1 border border-border-subtle shadow-sm p-3.5 min-h-[136px] flex flex-col justify-between">
-                          <div className="flex justify-between items-start">
-                              <span className="flex items-center gap-2 text-text-disabled text-micro font-black uppercase tracking-[0.2em]">
-                                  <RefreshCw size={12} />
-                                  Tasa de cambio
-                              </span>
-
-                              {!isEditingRate && (
-                                <button
-                                  aria-label="Editar tasa"
-                                  onClick={() => {
-                                    setRateInput(String(settings.exchangeRate || ''));
-                                    setIsEditingRate(true);
-                                  }}
-                                  className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-brand-primary flex items-center justify-center active:scale-90"
-                                >
-                                  <Pencil size={13} />
-                                </button>
-                              )}
-                          </div>
-
-                          {isEditingRate ? (
-                            <div className="flex items-center gap-1.5">
-                              <input
-                                autoFocus
-                                type="number"
-                                inputMode="decimal"
-                                value={rateInput}
-                                onChange={(e) => setRateInput(e.target.value)}
-                                className="w-28 h-9 px-2 rounded-md bg-surface-sunken border border-brand-primary/30 text-label text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
-                              />
-
-                              <span className="text-caption text-text-muted">
-                                {settings.subCurrency || 'Bs'}
-                              </span>
-
-                              <button aria-label="Confirmar"
-                                onClick={handleSaveRate}
-                                className="tap-44 w-8 h-8 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
-                              >
-                                <Check size={14} />
-                              </button>
-
-                              <button aria-label="Cerrar"
-                                onClick={() => setIsEditingRate(false)}
-                                className="tap-44 w-8 h-8 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
-                              >
-                                <X size={14} />
-                              </button>
-                            </div>
-                          ) : (
                             <div className="flex items-baseline gap-1.5">
-                                <span className="text-lg font-bold text-text-disabled">
-                                  {settings.subCurrency || 'Bs'}
+                                <span className="text-lg font-bold text-white/60">
+                                  {settings.currency}
                                 </span>
 
-                                <h2 className="text-4xl font-black text-text-primary tracking-tight">
-                                    {splitMoney(settings.exchangeRate || 0).int}
+                                <h2 className="text-4xl font-black text-white tracking-tight">
+                                    {showBalance ? formatMoney(walletStats.totalMain).split('.')[0] : '•••••'}
 
-                                    <span className="text-2xl text-text-disabled">
-                                      .{splitMoney(settings.exchangeRate || 0).dec}
+                                    <span className="text-2xl text-white/50">
+                                      .{showBalance ? formatMoney(walletStats.totalMain).split('.')[1] : '••'}
                                     </span>
                                 </h2>
                             </div>
-                          )}
 
-                          <p className="text-text-muted text-tiny font-semibold">
-                              por cada 1 {settings.currency || 'USD'}
-                          </p>
-                      </div>
-                    )}
+                            {settings.subCurrency && (
+                                <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
+                                    <RotateCcw size={9} className="text-white/70" />
+                                    {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
+                                </p>
+                            )}
+                        </div>
 
+                        <div className="flex flex-col items-end gap-3">
+                             <button aria-label="Mostrar u ocultar contraseña"
+                               onClick={toggleBalance}
+                               className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
+                             >
+                                {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
+                             </button>
+
+                             <span className="text-micro font-black text-brand-lime tracking-wider">
+                               ACTIVO
+                             </span>
+                        </div>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-micro font-semibold uppercase tracking-wider relative z-20">
+                        <div className="flex items-center gap-1.5 text-white/60">
+                             <div className={`w-1 h-1 rounded-full ${syncFooter.dot}`} />
+
+                             {syncFooter.label}
+                        </div>
+
+                        <button
+                          onClick={() => setView('reports')}
+                          className="flex items-center gap-1 text-white/60 hover:text-white transition-colors"
+                        >
+                            Ver Reportes
+                            <ChevronRight size={10} />
+                        </button>
+                    </div>
                 </div>
-
-                {carouselCount > 1 && (
-                  <div className="flex justify-center gap-1.5 mt-3">
-                      {Array.from({ length: carouselCount }).map((_, i) => (
-                          <button
-                              key={i}
-                              aria-label={`Ir a la tarjeta ${i + 1}`}
-                              onClick={() => scrollToSlide(i)}
-                              className={`h-1.5 rounded-full transition-all ${i === slideIndex ? 'w-5 bg-brand-primary' : 'w-1.5 bg-[rgb(var(--fg-rgb))]/20'}`}
-                          />
-                      ))}
-                  </div>
-                )}
             </motion.div>
           )}
 
           <SubscriptionAlert />
           <OnboardingWidget onNavigate={setView} />
 
-          {/* ================= INGRESOS / GASTOS ================= */}
+          {/* Bento Grid Stats */}
           {widgets.showProfit && (
             <div className="grid grid-cols-2 gap-3">
 
-              <button
-                onClick={() => setView('reports')}
-                className="text-left bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm active:scale-[0.98] transition-all"
+              <motion.div 
+                whileHover={{ y: -2 }}
+                className="bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm hover:border-status-success/30 transition-all group overflow-hidden relative"
               >
                 <div className="flex items-center gap-2 mb-2">
-                   <div className="w-7 h-7 rounded-sm bg-status-success text-white flex items-center justify-center">
-                      <ArrowUpRight size={14} strokeWidth={2.5} />
+                   <div className="w-7 h-7 rounded-sm bg-status-success/10 text-status-success-soft flex items-center justify-center transition-transform group-hover:scale-105">
+                      <TrendingUp size={14} strokeWidth={2.5} />
                    </div>
 
                    <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
-                     INGRESOS
+                     VENTAS
                    </p>
-
-                   <ChevronRight size={14} className="ml-auto text-text-disabled" />
                 </div>
 
                 <div className="flex items-baseline gap-1">
@@ -1080,25 +824,23 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </span>
 
                   <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
-                    <span className="text-status-success-soft">+</span>{formatMoney(financeStats.income)}
+                    {formatMoney(salesThisMonth)}
                   </p>
                 </div>
-              </button>
+              </motion.div>
 
-              <button
-                onClick={() => setView('reports')}
-                className="text-left bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm active:scale-[0.98] transition-all"
+              <motion.div 
+                 whileHover={{ y: -2 }}
+                 className="bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm hover:border-rose-500/30 transition-all group overflow-hidden relative"
               >
                 <div className="flex items-center gap-2 mb-2">
-                   <div className="w-7 h-7 rounded-sm bg-status-danger text-white flex items-center justify-center">
-                      <ArrowDownRight size={14} strokeWidth={2.5} />
+                   <div className="w-7 h-7 rounded-sm bg-rose-500/10 text-rose-400 flex items-center justify-center transition-transform group-hover:scale-105">
+                      <TrendingDown size={14} strokeWidth={2.5} />
                    </div>
 
                    <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
                      GASTOS
                    </p>
-
-                   <ChevronRight size={14} className="ml-auto text-text-disabled" />
                 </div>
 
                 <div className="flex items-baseline gap-1">
@@ -1107,10 +849,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </span>
 
                   <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
-                    <span className="text-status-danger-soft">−</span>{formatMoney(financeStats.expense)}
+                    {formatMoney(financeStats.expense)}
                   </p>
                 </div>
-              </button>
+              </motion.div>
 
             </div>
           )}
@@ -1157,6 +899,66 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </button>
                 ))}
 
+              </div>
+            </div>
+          )}
+
+          {/* Tasa de cambio */}
+          {widgets.showExchangeRate && (
+            <div className="bg-surface-1 border border-border-subtle rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
+              <div className="w-9 h-9 rounded-lg bg-[rgb(var(--fg-rgb))]/5 text-text-muted flex items-center justify-center shrink-0">
+                <RefreshCw size={16} />
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <p className="text-tiny font-black text-text-disabled uppercase tracking-wider mb-0.5">
+                  Tasa de cambio
+                </p>
+
+                {isEditingRate ? (
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      autoFocus
+                      type="number"
+                      inputMode="decimal"
+                      value={rateInput}
+                      onChange={(e) => setRateInput(e.target.value)}
+                      className="w-24 h-7 px-2 rounded-md bg-surface-sunken border border-brand-primary/30 text-label text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
+                    />
+
+                    <span className="text-caption text-text-muted">
+                      {settings.subCurrency || 'Bs'}
+                    </span>
+
+                    <button aria-label="Confirmar"
+                      onClick={handleSaveRate}
+                      className="tap-44 w-6 h-6 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
+                    >
+                      <Check size={12} />
+                    </button>
+
+                    <button aria-label="Cerrar"
+                      onClick={() => setIsEditingRate(false)}
+                      className="tap-44 w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
+                    >
+                      <X size={12} />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setRateInput(String(settings.exchangeRate || ''));
+                      setIsEditingRate(true);
+                    }}
+                    className="flex items-center gap-1.5"
+                  >
+                    <span className="text-sm font-bold text-text-primary">
+                      1 {settings.currency || 'USD'} = {(settings.exchangeRate || 0).toLocaleString()} {settings.subCurrency || 'Bs'}
+                    </span>
+
+                    <Pencil size={11} className="text-brand-primary" />
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -1785,36 +1587,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
           </div>
       </Modal>
 
-      {/* MENÚ (hamburguesa) */}
-      <Modal
-        isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-        title="Menú"
-      >
-        <div className="grid grid-cols-1 gap-2 pt-1 pb-2">
-          {menuItems.map(item => (
-            <button
-              key={item.view}
-              onClick={() => {
-                setIsMenuOpen(false);
-                setView(item.view);
-              }}
-              className="w-full p-3 rounded-xl bg-surface-1 border border-hairline flex items-center gap-3 active:scale-[0.98] transition-all"
-            >
-              <div className="w-9 h-9 rounded-lg bg-surface-3 text-text-secondary flex items-center justify-center shrink-0">
-                <item.icon size={16} />
-              </div>
-
-              <span className="text-xs font-semibold text-text-primary">
-                {item.label}
-              </span>
-
-              <ChevronRight size={14} className="ml-auto text-text-disabled" />
-            </button>
-          ))}
-        </div>
-      </Modal>
-
       <NotificationCenter 
          isOpen={isNotifOpen} 
          onClose={() => setIsNotifOpen(false)} 
@@ -1824,6 +1596,14 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
          }} 
       />
 
+      <NotificationCenter 
+         isOpen={isNotifOpen} 
+         onClose={() => setIsNotifOpen(false)} 
+         onNavigate={(view) => {
+            setIsNotifOpen(false);
+            setView(view);
+         }} 
+      />
 
     </div>
   );
