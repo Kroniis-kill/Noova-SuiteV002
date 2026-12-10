@@ -693,7 +693,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   return (
     <div className="min-h-dvh pb-32 bg-bg font-sans text-text-primary relative overflow-x-hidden">
 
-      <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-6`}>
+      <div className={`px-1 pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-6`}>
 
           {/* ================= ENCABEZADO ================= */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center">
@@ -712,7 +712,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </button>
               </div>
 
-              <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
+              <h1 className="text-2xl font-black text-text-primary leading-none tracking-tight">
                   noo
                   <span className="inline-block bg-brand-gradient bg-clip-text text-transparent">v</span>
                   a<span className="text-brand-primary">.</span>
