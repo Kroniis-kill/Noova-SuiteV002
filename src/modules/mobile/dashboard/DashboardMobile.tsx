@@ -712,10 +712,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </button>
               </div>
 
-              <h1 className="text-2xl font-black text-text-primary leading-none tracking-tight [-webkit-text-stroke:0.6px_currentColor]">
+              <h1 className="text-2xl font-['Exo_2',sans-serif] italic font-black text-text-primary leading-none">
                   Noo
-                  <span className="inline-block text-[1.15em] bg-brand-gradient bg-clip-text text-transparent [-webkit-text-stroke:0.6px_#b420c9]">V</span>
-                  a<span className="text-brand-primary">.</span>
+                  <span className="inline-block px-[0.06em] text-[1.3em] bg-brand-gradient bg-clip-text text-transparent">V</span>
+                  a
               </h1>
 
               <div className="flex items-center justify-end -mr-2">
