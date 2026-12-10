@@ -712,13 +712,13 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </button>
               </div>
 
-              <h1 className="text-2xl font-black text-text-primary leading-none tracking-tight">
+              <h1 className="text-2xl font-black text-text-primary leading-none tracking-tight [-webkit-text-stroke:0.6px_currentColor]">
                   noo
-                  <span className="inline-block bg-brand-gradient bg-clip-text text-transparent">v</span>
+                  <span className="inline-block bg-brand-gradient bg-clip-text text-transparent [-webkit-text-stroke:0.6px_#b420c9]">v</span>
                   a<span className="text-brand-primary">.</span>
               </h1>
 
-              <div className="flex items-center justify-end">
+              <div className="flex items-center justify-end -mr-2">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
