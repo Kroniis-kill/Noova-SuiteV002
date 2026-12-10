@@ -712,10 +712,15 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </button>
               </div>
 
-              <h1 className="text-2xl font-['Exo_2',sans-serif] italic font-black text-text-primary leading-none">
-                  Noo
-                  <span className="inline-block px-[0.06em] text-[1.3em] bg-brand-gradient bg-clip-text text-transparent">V</span>
-                  a
+              <h1 className="m-0 leading-none">
+                  <img
+                    src="/noova_logo_header.png"
+                    alt="Noova"
+                    width={95}
+                    height={30}
+                    draggable={false}
+                    className="h-[30px] w-auto select-none"
+                  />
               </h1>
 
               <div className="flex items-center justify-end -mr-2">
