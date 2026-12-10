@@ -8,13 +8,7 @@ import { useUIStore } from '../../../store/uiStore';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../../../supabaseClient';
 import {
-  TrendingUp, TrendingDown, Clock,
-  ShoppingCart, Layers,
-  Plus, ArrowUpRight, ArrowDownRight, 
-  Receipt, Bell, Eye, EyeOff, Search, MonitorPlay, Key, 
-  ChevronRight, SlidersHorizontal, PiggyBank, HelpCircle, RotateCcw, UserMinus, AlertOctagon, CheckCircle2,
-  RefreshCw, DollarSign, User, Briefcase, Truck, UserPlus, BarChart3, AlertTriangle, ArrowLeft, Copy,
-  ClipboardList, Trash2, Calculator, Package, Store, Users, Settings, X, Box, Cloud, CloudOff, UploadCloud, MessageCircle, Pencil, Check
+  TrendingUp, TrendingDown, Clock, ShoppingCart, Layers, Plus, ArrowUpRight, ArrowDownRight, Receipt, Bell, Eye, EyeOff, Search, MonitorPlay, Key, ChevronRight, SlidersHorizontal, PiggyBank, HelpCircle, RotateCcw, UserMinus, AlertOctagon, CheckCircle2, RefreshCw, DollarSign, User, Briefcase, Truck, UserPlus, BarChart3, AlertTriangle, ArrowLeft, Copy, ClipboardList, Trash2, Calculator, Package, Store, Users, Settings, X, Box, Cloud, CloudOff, UploadCloud, MessageCircle, Pencil, Check, Menu
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ViewState, Movement, FinancialAccount, Sale, Reseller, Provider, Client, PayableExpense } from '../../../types';
@@ -199,6 +193,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   const [rateInput, setRateInput] = useState('');
   const [editingAccount, setEditingAccount] = useState<FinancialAccount | null>(null);
   const [selectedMovement, setSelectedMovement] = useState<Movement | null>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const salesThisMonth = useMemo(() => {
     const now = new Date();
@@ -233,6 +228,12 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   }, [stockData]);
 
   const warningDays = settings.salesPreferences?.warningDays ?? 2;
+
+  // Número que se muestra en la campana (antes era solo un punto)
+  const expiringCount = useMemo(
+    () => sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length,
+    [sales, warningDays]
+  );
 
   const expiringSalesGroups = useMemo(() => {
     const filtered = sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays);
@@ -389,6 +390,17 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
       return config[id];
   }).filter(Boolean);
+
+  const menuItems: { label: string; icon: any; view: ViewState }[] = [
+    { label: 'Ventas', icon: Store, view: 'sales' },
+    { label: 'Contactos', icon: Users, view: 'contacts' },
+    { label: 'Inventario', icon: Package, view: 'inventory' },
+    { label: 'Reportes', icon: BarChart3, view: 'reports' },
+    { label: 'Agenda', icon: ClipboardList, view: 'agenda' },
+    { label: 'Reembolso', icon: Calculator, view: 'refund' },
+    { label: 'Papelera', icon: Trash2, view: 'trash' },
+    { label: 'Ajustes', icon: Settings, view: 'settings' },
+  ];
 
   const greeting = useMemo(() => {
     const hour = new Date().getHours();
@@ -684,43 +696,55 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
       <div className={`px-[var(--mobile-side-pad)] pt-safe ${isNative ? 'mt-2' : 'mt-4'} relative z-10 space-y-6`}>
 
           {/* ================= ENCABEZADO ================= */}
-          <div className="flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                  <Avatar
-                    name={user?.name || 'Usuario'}
-                    image={user?.avatar}
-                    size={40}
-                    className="rounded-full shrink-0"
-                  />
-
-                  <div className="flex flex-col">
-                      <p className="text-text-disabled text-nano font-black uppercase tracking-[0.2em] leading-none mb-1">
-                        {greeting}
-                      </p>
-
-                      <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
-                          {user?.name?.split(' ')[0] || 'Hola'}
-                          <span className="text-brand-primary">.</span>
-                      </h1>
-                  </div>
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+              <div className="flex items-center">
+                  <button
+                    aria-label="Abrir perfil y menú"
+                    onClick={() => { haptic(); setIsMenuOpen(true); }}
+                    className="active:scale-95 transition-all"
+                  >
+                      <Avatar
+                        name={user?.name || 'Usuario'}
+                        image={user?.avatar}
+                        size={32}
+                        className="rounded-full shrink-0"
+                      />
+                  </button>
               </div>
 
-              <div className="flex gap-3">
+              <h1 className="text-xl font-black text-text-primary leading-none tracking-tight">
+                  noo
+                  <span className="inline-block bg-brand-gradient bg-clip-text text-transparent">v</span>
+                  a<span className="text-brand-primary">.</span>
+              </h1>
+
+              <div className="flex items-center justify-end">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
 
                   <motion.button
                       whileTap={{ scale: 0.95 }}
+                      aria-label="Notificaciones"
                       onClick={() => setIsNotifOpen(true)}
-                      className="w-8 h-8 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
+                      className="tap-44 w-9 h-9 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
                   >
-                      <Bell size={18} />
+                      <Bell size={20} />
 
-                      {(sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length > 0) && (
-                          <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-dot-accent" />
+                      {expiringCount > 0 && (
+                          <span className="absolute top-0.5 right-0 min-w-[14px] h-[14px] px-1 rounded-full bg-brand-accent text-white text-nano font-black leading-[14px] text-center">
+                              {expiringCount > 99 ? '99+' : expiringCount}
+                          </span>
                       )}
                   </motion.button>
+
+                  <button
+                      aria-label="Menú"
+                      onClick={() => { haptic(); setIsMenuOpen(true); }}
+                      className="tap-44 w-9 h-9 flex items-center justify-center text-text-muted transition-all hover:text-text-primary active:scale-95"
+                  >
+                      <Menu size={20} />
+                  </button>
               </div>
           </div>
 
@@ -1585,6 +1609,56 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   <ArrowLeft size={14} /> Volver a la lista
               </button>
           </div>
+      </Modal>
+
+      {/* MENÚ (avatar / hamburguesa) */}
+      <Modal
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        title="Menú"
+      >
+        <div className="flex items-center gap-3 pb-3 mb-2 border-b border-hairline">
+          <Avatar
+            name={user?.name || 'Usuario'}
+            image={user?.avatar}
+            size={44}
+            className="rounded-full shrink-0"
+          />
+
+          <div className="flex flex-col">
+            <p className="text-text-disabled text-nano font-black uppercase tracking-[0.2em] leading-none mb-1">
+              {greeting}
+            </p>
+
+            <p className="text-xl font-black text-text-primary leading-none tracking-tight">
+              {user?.name?.split(' ')[0] || 'Hola'}
+              <span className="text-brand-primary">.</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 pb-2">
+          {menuItems.map(item => (
+            <button
+              key={item.view}
+              onClick={() => {
+                setIsMenuOpen(false);
+                setView(item.view);
+              }}
+              className="w-full p-3 rounded-xl bg-surface-1 border border-hairline flex items-center gap-3 active:scale-[0.98] transition-all"
+            >
+              <div className="w-9 h-9 rounded-lg bg-surface-3 text-text-secondary flex items-center justify-center shrink-0">
+                <item.icon size={16} />
+              </div>
+
+              <span className="text-xs font-semibold text-text-primary">
+                {item.label}
+              </span>
+
+              <ChevronRight size={14} className="ml-auto text-text-disabled" />
+            </button>
+          ))}
+        </div>
       </Modal>
 
       <NotificationCenter 
