@@ -713,8 +713,8 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
               </div>
 
               <h1 className="text-2xl font-black text-text-primary leading-none tracking-tight [-webkit-text-stroke:0.6px_currentColor]">
-                  noo
-                  <span className="inline-block bg-brand-gradient bg-clip-text text-transparent [-webkit-text-stroke:0.6px_#b420c9]">v</span>
+                  Noo
+                  <span className="inline-block text-[1.15em] bg-brand-gradient bg-clip-text text-transparent [-webkit-text-stroke:0.6px_#b420c9]">V</span>
                   a<span className="text-brand-primary">.</span>
               </h1>
 
