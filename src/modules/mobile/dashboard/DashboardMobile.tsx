@@ -761,7 +761,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
               animate={{ opacity: 1, y: 0 }}
               className="relative"
             >
-                <div className="relative z-10 overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-3.5 transition-all duration-500 active:scale-[0.99]">
+                <div className="relative z-10 overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between transition-all duration-500 active:scale-[0.99]">
 
                     {/* Balance */}
                     <div className="flex justify-between items-start relative z-20">
@@ -776,10 +776,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                                   {settings.currency}
                                 </span>
 
-                                <h2 className="text-4xl font-black text-white tracking-tight">
+                                <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
                                     {showBalance ? formatMoney(walletStats.totalMain).split('.')[0] : '•••••'}
 
-                                    <span className="text-2xl text-white/50">
+                                    <span className="text-[26px] text-white/50">
                                       .{showBalance ? formatMoney(walletStats.totalMain).split('.')[1] : '••'}
                                     </span>
                                 </h2>
@@ -835,14 +835,14 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
               <motion.div 
                 whileHover={{ y: -2 }}
-                className="bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm hover:border-status-success/30 transition-all group overflow-hidden relative"
+                className="bg-surface-1/50 border border-hairline rounded-xl p-3.5 shadow-sm hover:border-status-success/30 transition-all group overflow-hidden relative"
               >
-                <div className="flex items-center gap-2 mb-2">
-                   <div className="w-7 h-7 rounded-sm bg-status-success/10 text-status-success-soft flex items-center justify-center transition-transform group-hover:scale-105">
-                      <TrendingUp size={14} strokeWidth={2.5} />
+                <div className="flex items-center gap-2.5 mb-2.5">
+                   <div className="w-8 h-8 rounded-md bg-status-success/10 text-status-success-soft flex items-center justify-center transition-transform group-hover:scale-105">
+                      <TrendingUp size={16} strokeWidth={2.5} />
                    </div>
 
-                   <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
+                   <p className="text-[11px] text-text-secondary font-black uppercase tracking-[0.05em]">
                      VENTAS
                    </p>
                 </div>
@@ -852,7 +852,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                     {settings.currency}
                   </span>
 
-                  <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
+                  <p className="text-2xl font-black text-text-primary tracking-tighter leading-none">
                     {formatMoney(salesThisMonth)}
                   </p>
                 </div>
@@ -860,14 +860,14 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
               <motion.div 
                  whileHover={{ y: -2 }}
-                 className="bg-surface-1/50 border border-hairline rounded-xl p-3 shadow-sm hover:border-rose-500/30 transition-all group overflow-hidden relative"
+                 className="bg-surface-1/50 border border-hairline rounded-xl p-3.5 shadow-sm hover:border-rose-500/30 transition-all group overflow-hidden relative"
               >
-                <div className="flex items-center gap-2 mb-2">
-                   <div className="w-7 h-7 rounded-sm bg-rose-500/10 text-rose-400 flex items-center justify-center transition-transform group-hover:scale-105">
-                      <TrendingDown size={14} strokeWidth={2.5} />
+                <div className="flex items-center gap-2.5 mb-2.5">
+                   <div className="w-8 h-8 rounded-md bg-rose-500/10 text-rose-400 flex items-center justify-center transition-transform group-hover:scale-105">
+                      <TrendingDown size={16} strokeWidth={2.5} />
                    </div>
 
-                   <p className="text-tiny text-text-secondary font-black uppercase tracking-[0.05em]">
+                   <p className="text-[11px] text-text-secondary font-black uppercase tracking-[0.05em]">
                      GASTOS
                    </p>
                 </div>
@@ -877,7 +877,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                     {settings.currency}
                   </span>
 
-                  <p className="text-xl font-black text-text-primary tracking-tighter leading-none">
+                  <p className="text-2xl font-black text-text-primary tracking-tighter leading-none">
                     {formatMoney(financeStats.expense)}
                   </p>
                 </div>
@@ -895,15 +895,15 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   onClick={() => setIsConfigModalOpen(true)}
                   className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
                 >
-                  <div className="w-[52px] h-[52px] rounded-md bg-brand-gradient shadow-glow-sm flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-[18px] bg-brand-gradient shadow-glow-sm flex items-center justify-center">
                     <SlidersHorizontal
-                      size={20}
+                      size={22}
                       className="text-white"
                       strokeWidth={2.25}
                     />
                   </div>
 
-                  <span className="text-[10.5px] font-semibold text-text-primary leading-none">
+                  <span className="text-xs font-semibold text-text-primary leading-none">
                     Editar
                   </span>
                 </button>
@@ -914,15 +914,15 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                     onClick={action.onClick}
                     className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
                   >
-                    <div className="w-[52px] h-[52px] rounded-md bg-surface-4 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-[18px] bg-surface-4 flex items-center justify-center">
                       <action.icon
-                        size={20}
+                        size={22}
                         className="text-text-secondary"
                         strokeWidth={2}
                       />
                     </div>
 
-                    <span className="text-[10.5px] font-medium text-text-secondary leading-none truncate max-w-[60px]">
+                    <span className="text-xs font-medium text-text-secondary leading-none truncate max-w-[72px]">
                       {action.label}
                     </span>
                   </button>
