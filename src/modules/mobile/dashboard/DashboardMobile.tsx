@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useData } from '../../../context/DataContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useToast } from '../../../context/ToastContext';
@@ -165,6 +165,12 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
   const formatMoney = (amount: number) => amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+  // Separa "1,248.50" en entero ("1,248") y decimales ("50") para mostrar los decimales más pequeños.
+  const splitMoney = (amount: number) => {
+    const [int, dec] = formatMoney(amount).split('.');
+    return { int, dec };
+  };
+
   const [activeTab, setActiveTab] = useState<'wallets' | 'movements'>('wallets');
 
   // Modals
@@ -194,6 +200,8 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
   const [editingAccount, setEditingAccount] = useState<FinancialAccount | null>(null);
   const [selectedMovement, setSelectedMovement] = useState<Movement | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const salesThisMonth = useMemo(() => {
     const now = new Date();
@@ -234,6 +242,29 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
     () => sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays).length,
     [sales, warningDays]
   );
+
+  // Tarjeta "Ventas del mes": cantidad de ventas del mes y barras de los últimos 12 días
+  const salesCountMonth = useMemo(() => {
+    const now = new Date();
+    return sales.filter(s => {
+      const d = new Date(s.date);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    }).length;
+  }, [sales]);
+
+  const salesLast12Days = useMemo(() => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const today = startOfDay(new Date());
+    const buckets = Array.from({ length: 12 }, () => 0);
+
+    sales.forEach(s => {
+      const diff = Math.round((today - startOfDay(new Date(s.date))) / DAY);
+      if (diff >= 0 && diff < 12) buckets[11 - diff] += s.amount;
+    });
+
+    return buckets;
+  }, [sales]);
 
   const expiringSalesGroups = useMemo(() => {
     const filtered = sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays);
@@ -390,6 +421,25 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
 
       return config[id];
   }).filter(Boolean);
+
+  // Carrusel de tarjetas (Balance, Ventas, Ganancia real, Tasa)
+  const carouselCount =
+    (widgets.showSales ? 1 : 0) +
+    (widgets.showProfit ? 2 : 0) +
+    (widgets.showExchangeRate ? 1 : 0);
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const step = el.clientWidth + 12; // ancho de la tarjeta + gap-3
+    setSlideIndex(Math.min(Math.max(carouselCount - 1, 0), Math.max(0, Math.round(el.scrollLeft / step))));
+  };
+
+  const scrollToSlide = (index: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * (el.clientWidth + 12), behavior: 'smooth' });
+  };
 
   const menuItems: { label: string; icon: any; view: ViewState }[] = [
     { label: 'Ventas', icon: Store, view: 'sales' },
@@ -753,76 +803,270 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
               </div>
           </div>
 
-          {/* ================= TARJETA PRINCIPAL (Balance) ================= */}
-          {widgets.showSales && (
+          {/* ================= CARRUSEL DE TARJETAS ================= */}
+          {carouselCount > 0 && (
             <motion.div
               layout
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="relative"
             >
-                <div className="relative z-10 overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between transition-all duration-500 active:scale-[0.99]">
+                <div
+                  ref={carouselRef}
+                  onScroll={handleCarouselScroll}
+                  className="flex gap-3 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
 
-                    {/* Balance */}
-                    <div className="flex justify-between items-start relative z-20">
-                        <div className="flex flex-col">
-                            <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
-                                <PiggyBank size={12} className="text-white" />
-                                Balance Total
-                            </span>
+                    {/* 1 · Balance total */}
+                    {widgets.showSales && (
+                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-brand-gradient shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between">
 
+                          <div className="flex justify-between items-start relative z-20">
+                              <div className="flex flex-col">
+                                  <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
+                                      <PiggyBank size={12} className="text-white" />
+                                      Balance Total
+                                  </span>
+
+                                  <div className="flex items-baseline gap-1.5">
+                                      <span className="text-lg font-bold text-white/60">
+                                        {settings.currency}
+                                      </span>
+
+                                      <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
+                                          {showBalance ? splitMoney(walletStats.totalMain).int : '•••••'}
+
+                                          <span className="text-[26px] text-white/50">
+                                            .{showBalance ? splitMoney(walletStats.totalMain).dec : '••'}
+                                          </span>
+                                      </h2>
+                                  </div>
+
+                                  {settings.subCurrency && (
+                                      <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
+                                          <RotateCcw size={9} className="text-white/70" />
+                                          {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
+                                      </p>
+                                  )}
+                              </div>
+
+                              <button aria-label="Mostrar u ocultar balance"
+                                onClick={toggleBalance}
+                                className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
+                              >
+                                  {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
+                              </button>
+                          </div>
+
+                          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-micro font-semibold uppercase tracking-wider relative z-20">
+                              <div className="text-white/60">
+                                  {settings.subCurrency || 'Bs'} {formatMoney(settings.exchangeRate || 0)} / {settings.currency}
+                              </div>
+
+                              <button
+                                onClick={() => setView('reports')}
+                                className="flex items-center gap-1 text-white/60 hover:text-white transition-colors"
+                              >
+                                  Ver Reportes
+                                  <ChevronRight size={10} />
+                              </button>
+                          </div>
+                      </div>
+                    )}
+
+                    {/* 2 · Ventas del mes */}
+                    {widgets.showProfit && (
+                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br from-emerald-600 to-emerald-800 shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between">
+                          <div className="flex flex-col relative z-20">
+                              <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
+                                  <TrendingUp size={12} className="text-white" />
+                                  Ventas del mes
+                              </span>
+
+                              <div className="flex items-baseline gap-1.5">
+                                  <span className="text-lg font-bold text-white/60">
+                                    {settings.currency}
+                                  </span>
+
+                                  <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
+                                      {splitMoney(salesThisMonth).int}
+
+                                      <span className="text-[26px] text-white/50">
+                                        .{splitMoney(salesThisMonth).dec}
+                                      </span>
+                                  </h2>
+                              </div>
+
+                              <p className="text-white/70 text-tiny font-semibold mt-1">
+                                  {salesCountMonth} {salesCountMonth === 1 ? 'venta' : 'ventas'} este mes
+                              </p>
+                          </div>
+
+                          <div className="flex items-end gap-1 h-[30px] mt-3 relative z-20" aria-hidden="true">
+                              {salesLast12Days.map((v, i) => {
+                                  const max = Math.max(...salesLast12Days, 1);
+                                  const h = Math.max(12, Math.round((v / max) * 100));
+
+                                  return (
+                                      <div
+                                          key={i}
+                                          style={{ height: `${h}%` }}
+                                          className={`flex-1 rounded-sm ${i === 11 ? 'bg-white' : 'bg-white/40'}`}
+                                      />
+                                  );
+                              })}
+                          </div>
+                      </div>
+                    )}
+
+                    {/* 3 · Ganancia real */}
+                    {widgets.showProfit && (() => {
+                      const marginPct = profitBreakdown.revenue > 0
+                        ? Math.max(0, Math.min(100, Math.round((realMonthlyProfit / profitBreakdown.revenue) * 100)))
+                        : 0;
+
+                      const tone = profitStatus === 'loss'
+                        ? { bg: 'from-rose-600 to-rose-800', label: 'Pérdida' }
+                        : profitStatus === 'low'
+                          ? { bg: 'from-amber-600 to-amber-800', label: 'Baja' }
+                          : { bg: 'from-violet-700 to-fuchsia-800', label: 'Normal' };
+
+                      const parts = splitMoney(Math.abs(realMonthlyProfit));
+
+                      return (
+                        <div className={`snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br ${tone.bg} shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between`}>
+                            <div className="flex flex-col relative z-20">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em]">
+                                        <DollarSign size={12} className="text-white" />
+                                        Ganancia real
+                                    </span>
+
+                                    <span className="text-micro font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">
+                                        {tone.label}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-baseline gap-1.5">
+                                    <span className="text-lg font-bold text-white/60">
+                                      {settings.currency}
+                                    </span>
+
+                                    <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
+                                        {realMonthlyProfit < 0 ? '-' : ''}{parts.int}
+
+                                        <span className="text-[26px] text-white/50">
+                                          .{parts.dec}
+                                        </span>
+                                    </h2>
+                                </div>
+
+                                <p className="text-white/70 text-tiny font-semibold mt-1">
+                                    Ingresos − costos − retiros
+                                </p>
+                            </div>
+
+                            <div className="flex items-center gap-2.5 mt-3 relative z-20">
+                                <div className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
+                                    <div className="h-full rounded-full bg-white" style={{ width: `${marginPct}%` }} />
+                                </div>
+
+                                <span className="text-micro font-bold text-white/80">
+                                    Margen {marginPct}%
+                                </span>
+                            </div>
+                        </div>
+                      );
+                    })()}
+
+                    {/* 4 · Tasa de cambio */}
+                    {widgets.showExchangeRate && (
+                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-surface-1 border border-border-subtle shadow-sm p-[18px] min-h-[160px] flex flex-col justify-between">
+                          <div className="flex justify-between items-start">
+                              <span className="flex items-center gap-2 text-text-disabled text-micro font-black uppercase tracking-[0.2em]">
+                                  <RefreshCw size={12} />
+                                  Tasa de cambio
+                              </span>
+
+                              {!isEditingRate && (
+                                <button
+                                  aria-label="Editar tasa"
+                                  onClick={() => {
+                                    setRateInput(String(settings.exchangeRate || ''));
+                                    setIsEditingRate(true);
+                                  }}
+                                  className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-brand-primary flex items-center justify-center active:scale-90"
+                                >
+                                  <Pencil size={13} />
+                                </button>
+                              )}
+                          </div>
+
+                          {isEditingRate ? (
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                autoFocus
+                                type="number"
+                                inputMode="decimal"
+                                value={rateInput}
+                                onChange={(e) => setRateInput(e.target.value)}
+                                className="w-28 h-10 px-2 rounded-md bg-surface-sunken border border-brand-primary/30 text-label text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
+                              />
+
+                              <span className="text-caption text-text-muted">
+                                {settings.subCurrency || 'Bs'}
+                              </span>
+
+                              <button aria-label="Confirmar"
+                                onClick={handleSaveRate}
+                                className="tap-44 w-9 h-9 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
+                              >
+                                <Check size={14} />
+                              </button>
+
+                              <button aria-label="Cerrar"
+                                onClick={() => setIsEditingRate(false)}
+                                className="tap-44 w-9 h-9 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
+                              >
+                                <X size={14} />
+                              </button>
+                            </div>
+                          ) : (
                             <div className="flex items-baseline gap-1.5">
-                                <span className="text-lg font-bold text-white/60">
-                                  {settings.currency}
+                                <span className="text-lg font-bold text-text-disabled">
+                                  {settings.subCurrency || 'Bs'}
                                 </span>
 
-                                <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
-                                    {showBalance ? formatMoney(walletStats.totalMain).split('.')[0] : '•••••'}
+                                <h2 className="text-[40px] leading-none font-black text-text-primary tracking-tight">
+                                    {splitMoney(settings.exchangeRate || 0).int}
 
-                                    <span className="text-[26px] text-white/50">
-                                      .{showBalance ? formatMoney(walletStats.totalMain).split('.')[1] : '••'}
+                                    <span className="text-[26px] text-text-disabled">
+                                      .{splitMoney(settings.exchangeRate || 0).dec}
                                     </span>
                                 </h2>
                             </div>
+                          )}
 
-                            {settings.subCurrency && (
-                                <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
-                                    <RotateCcw size={9} className="text-white/70" />
-                                    {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
-                                </p>
-                            )}
-                        </div>
+                          <p className="text-text-muted text-tiny font-semibold">
+                              por cada 1 {settings.currency || 'USD'}
+                          </p>
+                      </div>
+                    )}
 
-                        <div className="flex flex-col items-end gap-3">
-                             <button aria-label="Mostrar u ocultar contraseña"
-                               onClick={toggleBalance}
-                               className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
-                             >
-                                {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
-                             </button>
-
-                             <span className="text-micro font-black text-brand-lime tracking-wider">
-                               ACTIVO
-                             </span>
-                        </div>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-micro font-semibold uppercase tracking-wider relative z-20">
-                        <div className="flex items-center gap-1.5 text-white/60">
-                             <div className={`w-1 h-1 rounded-full ${syncFooter.dot}`} />
-
-                             {syncFooter.label}
-                        </div>
-
-                        <button
-                          onClick={() => setView('reports')}
-                          className="flex items-center gap-1 text-white/60 hover:text-white transition-colors"
-                        >
-                            Ver Reportes
-                            <ChevronRight size={10} />
-                        </button>
-                    </div>
                 </div>
+
+                {carouselCount > 1 && (
+                  <div className="flex justify-center gap-1.5 mt-3">
+                      {Array.from({ length: carouselCount }).map((_, i) => (
+                          <button
+                              key={i}
+                              aria-label={`Ir a la tarjeta ${i + 1}`}
+                              onClick={() => scrollToSlide(i)}
+                              className={`h-1.5 rounded-full transition-all ${i === slideIndex ? 'w-5 bg-brand-primary' : 'w-1.5 bg-[rgb(var(--fg-rgb))]/20'}`}
+                          />
+                      ))}
+                  </div>
+                )}
             </motion.div>
           )}
 
@@ -928,66 +1172,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   </button>
                 ))}
 
-              </div>
-            </div>
-          )}
-
-          {/* Tasa de cambio */}
-          {widgets.showExchangeRate && (
-            <div className="bg-surface-1 border border-border-subtle rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
-              <div className="w-9 h-9 rounded-lg bg-[rgb(var(--fg-rgb))]/5 text-text-muted flex items-center justify-center shrink-0">
-                <RefreshCw size={16} />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-tiny font-black text-text-disabled uppercase tracking-wider mb-0.5">
-                  Tasa de cambio
-                </p>
-
-                {isEditingRate ? (
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      autoFocus
-                      type="number"
-                      inputMode="decimal"
-                      value={rateInput}
-                      onChange={(e) => setRateInput(e.target.value)}
-                      className="w-24 h-7 px-2 rounded-md bg-surface-sunken border border-brand-primary/30 text-label text-text-primary outline-none focus:ring-2 focus:ring-brand-primary/40"
-                    />
-
-                    <span className="text-caption text-text-muted">
-                      {settings.subCurrency || 'Bs'}
-                    </span>
-
-                    <button aria-label="Confirmar"
-                      onClick={handleSaveRate}
-                      className="tap-44 w-6 h-6 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90"
-                    >
-                      <Check size={12} />
-                    </button>
-
-                    <button aria-label="Cerrar"
-                      onClick={() => setIsEditingRate(false)}
-                      className="tap-44 w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
-                    >
-                      <X size={12} />
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setRateInput(String(settings.exchangeRate || ''));
-                      setIsEditingRate(true);
-                    }}
-                    className="flex items-center gap-1.5"
-                  >
-                    <span className="text-sm font-bold text-text-primary">
-                      1 {settings.currency || 'USD'} = {(settings.exchangeRate || 0).toLocaleString()} {settings.subCurrency || 'Bs'}
-                    </span>
-
-                    <Pencil size={11} className="text-brand-primary" />
-                  </button>
-                )}
               </div>
             </div>
           )}
