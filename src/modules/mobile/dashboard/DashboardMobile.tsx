@@ -723,7 +723,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                   />
               </h1>
 
-              <div className="flex items-center justify-end -mr-2">
+              <div className="flex items-center justify-end -mr-[7px]">
                   <AnimatePresence>
                       <SyncIconButton />
                   </AnimatePresence>
@@ -734,7 +734,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                       onClick={() => setIsNotifOpen(true)}
                       className="tap-44 w-9 h-9 flex items-center justify-center text-text-muted relative transition-all hover:text-text-primary"
                   >
-                      <Bell size={20} />
+                      <Bell size={22} />
 
                       {expiringCount > 0 && (
                           <span className="absolute top-0.5 right-0 min-w-[14px] h-[14px] px-1 rounded-full bg-brand-accent text-white text-nano font-black leading-[14px] text-center">
@@ -748,7 +748,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                       onClick={() => { haptic(); setIsMenuOpen(true); }}
                       className="tap-44 w-9 h-9 flex items-center justify-center text-text-muted transition-all hover:text-text-primary active:scale-95"
                   >
-                      <Menu size={20} />
+                      <Menu size={22} />
                   </button>
               </div>
           </div>
