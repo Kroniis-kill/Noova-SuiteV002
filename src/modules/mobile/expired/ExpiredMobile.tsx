@@ -98,7 +98,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
   };
 
   return (
-    <div className="pb-32 pt-2 px-4 font-sans text-text-primary min-h-dvh">
+    <div className="pb-32 pt-2 px-1 font-sans text-text-primary min-h-dvh">
 
       {/* Header */}
       <div className="mb-5">
@@ -140,7 +140,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
       )}
 
       {/* Tabs + búsqueda */}
-      <div className="relative pb-4 pt-1 -mx-4 px-4 border-b border-border-subtle mb-4">
+      <div className="relative pb-4 pt-1 -mx-1 px-1 border-b border-border-subtle mb-4">
         <div className="flex gap-2 items-center">
           <div className={`flex bg-surface-sunken p-1 rounded-md border border-border-subtle transition-all duration-300 ${isSearchOpen ? 'w-0 opacity-0 overflow-hidden p-0 border-0' : 'flex-1'}`}>
             <button onClick={() => setActiveTab('sales')} className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-sm text-caption font-semibold transition-all ${activeTab === 'sales' ? 'bg-surface-1 text-text-primary shadow-md' : 'text-text-disabled'}`}>
