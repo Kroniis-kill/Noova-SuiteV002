@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, Layers, ShoppingCart, Users, Menu } from 'lucide-react';
+import { LayoutDashboard, Layers, ShoppingCart, Users } from 'lucide-react';
 import { ViewState } from '../../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useHaptic } from '../../hooks/useHaptic';
@@ -8,9 +8,7 @@ import { useUIStore } from '../../store/uiStore';
 interface BottomNavProps {
   currentView: ViewState;
   setView: (view: ViewState) => void;
-  onMenuClick: () => void;
   isVisible?: boolean;
-  isMenuOpen?: boolean;
 }
 
 interface NavItem {
@@ -31,9 +29,7 @@ const NAV_ITEMS: NavItem[] = [
 const BottomNav: React.FC<BottomNavProps> = ({
   currentView,
   setView,
-  onMenuClick,
   isVisible = true,
-  isMenuOpen = false,
 }) => {
   const haptic = useHaptic();
   const storeCurrentView = useUIStore((s) => s.currentView);
@@ -54,10 +50,10 @@ const BottomNav: React.FC<BottomNavProps> = ({
           className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-0 right-0 flex justify-center pointer-events-none px-[var(--mobile-side-pad)] md:hidden gpu-accelerated"
           style={{ zIndex: 'var(--z-nav)' }}
         >
-          <div className="w-full max-w-[420px] flex items-center gap-2.5">
+          <div className="w-full max-w-[320px] flex items-center">
             {/* Píldora con las secciones principales */}
             <div
-              className={`${surface} flex-1 min-w-0 h-[68px] rounded-pill flex items-center justify-between p-2 pointer-events-auto gpu-accelerated`}
+              className={`${surface} flex-1 min-w-0 h-[60px] rounded-pill flex items-center justify-between p-2 pointer-events-auto gpu-accelerated`}
             >
               {NAV_ITEMS.map((item) => {
                 const isActive =
@@ -78,13 +74,13 @@ const BottomNav: React.FC<BottomNavProps> = ({
                       <motion.div
                         layoutId="nav-pill-active"
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        className="w-[52px] h-[52px] rounded-full bg-brand-gradient shadow-glow-primary flex items-center justify-center text-white"
+                        className="w-[46px] h-[46px] rounded-full bg-brand-gradient shadow-glow-primary flex items-center justify-center text-white"
                       >
-                        <Icon size={24} strokeWidth={2.25} aria-hidden="true" />
+                        <Icon size={22} strokeWidth={2.25} aria-hidden="true" />
                       </motion.div>
                     ) : (
                       <>
-                        <Icon size={22} strokeWidth={2} aria-hidden="true" className="text-text-disabled" />
+                        <Icon size={20} strokeWidth={2} aria-hidden="true" className="text-text-disabled" />
                         <span className="text-caption font-medium leading-none text-text-disabled tracking-tight">
                           {item.label}
                         </span>
@@ -94,21 +90,6 @@ const BottomNav: React.FC<BottomNavProps> = ({
                 );
               })}
             </div>
-
-            {/* Botón circular de menú (abre el modal) */}
-            <button
-              type="button"
-              aria-label="Menú"
-              aria-haspopup="dialog"
-              aria-expanded={isMenuOpen}
-              onClick={() => { haptic('nav'); onMenuClick(); }}
-              className={`${surface} w-[68px] h-[68px] shrink-0 rounded-full flex items-center justify-center pointer-events-auto active:scale-95 transition-all duration-150 ease-out-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60 gpu-accelerated ${
-                isMenuOpen ? 'text-brand-primary-hi' : 'text-text-secondary'
-              }`}
-              style={{ touchAction: 'manipulation' }}
-            >
-              <Menu size={26} strokeWidth={2.25} aria-hidden="true" />
-            </button>
           </div>
         </motion.nav>
       )}
