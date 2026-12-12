@@ -197,7 +197,7 @@ const ClientsMobile: React.FC<ClientsMobileProps> = ({ onBack }) => {
 
   return (
     <div className="min-h-dvh pb-32 pt-2 font-sans text-text-primary relative">
-       <div className="relative z-20 pt-safe mt-4 px-4">
+       <div className="relative z-20 pt-safe mt-4 px-1">
              <div className="flex justify-between items-center mb-4">
                  <div className="flex flex-col">
                     <h1 className="text-2xl font-black text-text-primary tracking-tight leading-none mb-1">Clientes</h1>
@@ -246,7 +246,7 @@ const ClientsMobile: React.FC<ClientsMobileProps> = ({ onBack }) => {
                 />
              </div>
        </div>
-       <div className="grid grid-cols-3 gap-2.5 relative z-10 pb-24 px-4">
+       <div className="grid grid-cols-3 gap-2.5 relative z-10 pb-24 px-1">
           {filteredList.length === 0 && (
             <div className="col-span-3">
               {clients.length === 0 ? (
