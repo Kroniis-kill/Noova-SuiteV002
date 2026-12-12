@@ -175,7 +175,7 @@ const SettingsMobile: React.FC = () => {
   const activeItem = MENU_GROUPS.flatMap(g => g.items).find(i => i.id === activeTab);
 
   return (
-    <div className="w-full min-h-dvh pb-10 font-sans relative text-text-primary px-4 pt-safe mt-4">
+    <div className="w-full min-h-dvh pb-10 font-sans relative text-text-primary px-1 pt-safe mt-4">
       <div className="fixed inset-0 bg-surface-sunken z-0" />
       <AnimatePresence mode="wait">
         {!activeTab && (
