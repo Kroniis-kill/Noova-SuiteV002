@@ -295,7 +295,7 @@ const MainLayout: React.FC = () => {
           <Suspense fallback={<div className="w-full h-full flex items-center justify-center"><div className="w-8 h-8 border-2 border-border-subtle border-t-brand-primary rounded-full animate-spin" /></div>}>
             {(() => {
               switch (currentView) {
-                case 'dashboard': return <DashboardPage setView={setGlobalView} />;
+                case 'dashboard': return <DashboardPage setView={setGlobalView} onOpenMenu={() => setIsMobileOpen(true)} />;
                 case 'inventory': return <InventoryPage onBack={() => setGlobalView('dashboard')} />;
                 case 'trash': return <InventoryPage onBack={() => setGlobalView('dashboard')} initialView="trash" />;
                 case 'expired': return <ExpiredPage onBack={() => setGlobalView('dashboard')} />;
@@ -308,11 +308,11 @@ const MainLayout: React.FC = () => {
                 case 'accounts': return <CuentasPage onBack={() => setGlobalView('dashboard')} />;
                 case 'services': return <ServicesPage onBack={() => setGlobalView('dashboard')} />; 
                 case 'reports': return <ReportsPage />;
-                case 'admin': return isAdmin ? <AdminPage /> : <DashboardPage setView={setGlobalView} />;
+                case 'admin': return isAdmin ? <AdminPage /> : <DashboardPage setView={setGlobalView} onOpenMenu={() => setIsMobileOpen(true)} />;
                 case 'my_plan': return <MyPlanPage />;
                 case 'refund': return <RefundPage onBack={() => setGlobalView('dashboard')} />;
                 case 'personalize_home': return <PersonalizeHomePage onBack={() => setGlobalView('dashboard')} />;
-                default: return <DashboardPage setView={setGlobalView} />;
+                default: return <DashboardPage setView={setGlobalView} onOpenMenu={() => setIsMobileOpen(true)} />;
               }
             })()}
           </Suspense>
