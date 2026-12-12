@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Bell, ChevronLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useData } from '../../context/DataContext';
-import { useSubscription } from '../../context/SubscriptionContext';
 import NotificationCenter from './NotificationCenter';
 import SyncIconButton from '../dashboard/SyncIconButton';
 
@@ -16,23 +15,7 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ title, showBack, onBack }) => {
   const { notifications } = useData();
   const unreadCount = notifications.filter(n => !n.read).length;
-  const { subscription, isAdmin } = useSubscription();
   const [isNotifOpen, setIsNotifOpen] = useState(false);
-
-  const getSuiteColor = () => {
-    if (isAdmin) return 'text-status-warning-soft';
-    if (!subscription) return 'text-text-disabled';
-
-    switch (subscription.plan) {
-      case 'monthly':    return 'text-status-info-soft';
-      case 'quarterly':  return 'text-indigo-400';
-      case 'semiannual': return 'text-purple-400';
-      case 'annual':     return 'text-status-success-soft';
-      case 'lifetime':   return 'text-status-warning-soft';
-      case 'free':
-      default:           return 'text-text-disabled';
-    }
-  };
 
   const iconButton =
     'w-11 h-11 rounded-md flex items-center justify-center bg-surface-3 hover:bg-surface-4 border border-hairline text-text-primary shadow-elev-sm transition-all duration-150 ease-out-soft active:scale-95 focus-visible:ring-2 focus-visible:ring-brand-primary/50 outline-none';
@@ -57,12 +40,14 @@ const Header: React.FC<HeaderProps> = ({ title, showBack, onBack }) => {
           </div>
 
           <div className="flex-[2] flex justify-center items-center">
-            <span className="text-[17px] font-black tracking-premium text-text-primary font-sans whitespace-nowrap drop-shadow-md uppercase">
-              NOOVA{' '}
-              <span className={`lowercase font-medium transition-colors duration-500 ${getSuiteColor()}`}>
-                suite
-              </span>
-            </span>
+            <img
+              src="/noova_logo_header.png"
+              alt="Noova Suite"
+              width={95}
+              height={30}
+              draggable={false}
+              className="h-[30px] w-auto select-none"
+            />
           </div>
 
           <div className="flex-1 flex justify-end items-center gap-2 min-w-0">
