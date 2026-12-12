@@ -289,7 +289,7 @@ const AccountsMobile: React.FC<AccountsMobileProps> = ({ onBack, initialView = '
   };
 
   return (
-    <div className="min-h-dvh pb-32 pt-4 px-4 font-sans text-text-primary relative flex flex-col">
+    <div className="min-h-dvh pb-32 pt-4 px-1 font-sans text-text-primary relative flex flex-col">
         
         <div className="relative z-20 flex items-center justify-between mb-4">
             <div>
