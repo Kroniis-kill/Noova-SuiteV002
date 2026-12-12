@@ -11,9 +11,10 @@ import { ViewState } from '../../types';
 
 interface DashboardProps {
   setView: (view: ViewState) => void;
+  onOpenMenu?: () => void;
 }
 
-const DashboardPage: React.FC<DashboardProps> = ({ setView }) => {
+const DashboardPage: React.FC<DashboardProps> = ({ setView, onOpenMenu }) => {
   const isMob = isMobile();
 
   return (
@@ -25,7 +26,7 @@ const DashboardPage: React.FC<DashboardProps> = ({ setView }) => {
         className="w-full h-full"
       >
         {isMob ? (
-          <DashboardMobile setView={setView} />
+          <DashboardMobile setView={setView} onOpenMenu={onOpenMenu} />
         ) : (
           <DashboardDesktop />
         )}
