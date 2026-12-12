@@ -23,7 +23,7 @@ const Header: React.FC<HeaderProps> = ({ title, showBack, onBack }) => {
   return (
     <>
       <div
-        className="w-full bg-transparent sticky top-0 px-[var(--mobile-side-pad)] h-[64px] flex items-center"
+        className="w-full bg-transparent sticky top-0 px-4 h-[64px] flex items-center"
         style={{ zIndex: 'var(--z-header)' }}
       >
         <motion.header
