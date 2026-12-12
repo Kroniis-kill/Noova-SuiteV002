@@ -74,9 +74,7 @@ const MobileLayout: React.FC<MobileLayoutProps> = ({
       <BottomNav 
         currentView={currentView} 
         setView={setView}
-        onMenuClick={() => setIsMobileOpen(true)}
         isVisible={isBottomNavVisible && currentView !== 'settings'}
-        isMenuOpen={isMobileOpen}
       />
     </div>
   );
