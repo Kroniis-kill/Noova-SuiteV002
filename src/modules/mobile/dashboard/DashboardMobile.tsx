@@ -243,29 +243,6 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
     [sales, warningDays]
   );
 
-  // Tarjeta "Ventas del mes": cantidad de ventas del mes y barras de los últimos 12 días
-  const salesCountMonth = useMemo(() => {
-    const now = new Date();
-    return sales.filter(s => {
-      const d = new Date(s.date);
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-    }).length;
-  }, [sales]);
-
-  const salesLast12Days = useMemo(() => {
-    const DAY = 24 * 60 * 60 * 1000;
-    const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const today = startOfDay(new Date());
-    const buckets = Array.from({ length: 12 }, () => 0);
-
-    sales.forEach(s => {
-      const diff = Math.round((today - startOfDay(new Date(s.date))) / DAY);
-      if (diff >= 0 && diff < 12) buckets[11 - diff] += s.amount;
-    });
-
-    return buckets;
-  }, [sales]);
-
   const expiringSalesGroups = useMemo(() => {
     const filtered = sales.filter(s => getDaysRemaining(s.expiryDate) <= warningDays);
     const groups = groupSalesByClientAndDate(filtered, clients, resellers);
@@ -422,10 +399,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
       return config[id];
   }).filter(Boolean);
 
-  // Carrusel de tarjetas (Balance, Ventas, Ganancia real, Tasa)
+  // Carrusel de tarjetas (Balance, Ganancia real, Tasa)
   const carouselCount =
     (widgets.showSales ? 1 : 0) +
-    (widgets.showProfit ? 2 : 0) +
+    (widgets.showProfit ? 1 : 0) +
     (widgets.showExchangeRate ? 1 : 0);
 
   const handleCarouselScroll = () => {
@@ -874,52 +851,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                       </div>
                     )}
 
-                    {/* 2 · Ventas del mes */}
-                    {widgets.showProfit && (
-                      <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br from-emerald-600 to-emerald-800 shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between">
-                          <div className="flex flex-col relative z-20">
-                              <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
-                                  <TrendingUp size={12} className="text-white" />
-                                  Ventas del mes
-                              </span>
-
-                              <div className="flex items-baseline gap-1.5">
-                                  <span className="text-lg font-bold text-white/60">
-                                    {settings.currency}
-                                  </span>
-
-                                  <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
-                                      {splitMoney(salesThisMonth).int}
-
-                                      <span className="text-[26px] text-white/50">
-                                        .{splitMoney(salesThisMonth).dec}
-                                      </span>
-                                  </h2>
-                              </div>
-
-                              <p className="text-white/70 text-tiny font-semibold mt-1">
-                                  {salesCountMonth} {salesCountMonth === 1 ? 'venta' : 'ventas'} este mes
-                              </p>
-                          </div>
-
-                          <div className="flex items-end gap-1 h-[30px] mt-3 relative z-20" aria-hidden="true">
-                              {salesLast12Days.map((v, i) => {
-                                  const max = Math.max(...salesLast12Days, 1);
-                                  const h = Math.max(12, Math.round((v / max) * 100));
-
-                                  return (
-                                      <div
-                                          key={i}
-                                          style={{ height: `${h}%` }}
-                                          className={`flex-1 rounded-sm ${i === 11 ? 'bg-white' : 'bg-white/40'}`}
-                                      />
-                                  );
-                              })}
-                          </div>
-                      </div>
-                    )}
-
-                    {/* 3 · Ganancia real */}
+                    {/* 2 · Ganancia real */}
                     {widgets.showProfit && (() => {
                       const marginPct = profitBreakdown.revenue > 0
                         ? Math.max(0, Math.min(100, Math.round((realMonthlyProfit / profitBreakdown.revenue) * 100)))
@@ -979,7 +911,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView }) => {
                       );
                     })()}
 
-                    {/* 4 · Tasa de cambio */}
+                    {/* 3 · Tasa de cambio */}
                     {widgets.showExchangeRate && (
                       <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-surface-1 border border-border-subtle shadow-sm p-[18px] min-h-[160px] flex flex-col justify-between">
                           <div className="flex justify-between items-start">
