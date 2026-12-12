@@ -164,7 +164,7 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
   return (
     <div className="min-h-dvh pb-32 pt-0 font-sans text-text-primary relative bg-bg flex flex-col overflow-x-hidden">
 
-      <div className="relative z-20 pt-safe px-4 mt-4">
+      <div className="relative z-20 pt-safe px-1 mt-4">
          <div className="relative z-20 flex items-center justify-between mb-6">
             <div>
                <h1 className="text-2xl font-black text-text-primary tracking-tight">{viewFails ? 'Agenda de Fallas' : 'Ventas'}</h1>
