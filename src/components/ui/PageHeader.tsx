@@ -15,7 +15,7 @@ import { cx } from '../../utils/cx';
  * Márgenes: 16px laterales, safe-area superior + 16px, y 128px abajo para que
  * el contenido no quede bajo la barra de navegación inferior.
  */
-export const PAGE_SHELL = 'min-h-dvh pb-32 px-4 font-sans text-text-primary relative';
+export const PAGE_SHELL = 'min-h-dvh pb-32 px-1 font-sans text-text-primary relative';
 
 interface PageHeaderProps {
   title: string;
