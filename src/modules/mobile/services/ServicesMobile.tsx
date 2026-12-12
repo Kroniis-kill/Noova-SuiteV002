@@ -253,7 +253,7 @@ const ServicesMobile: React.FC<ServicesMobileProps> = ({ onBack }) => {
     <div className="min-h-dvh pb-40">
       <PageHeader
         compact
-        className="px-2"
+        className="px-1"
         title="Catálogo"
         subtitle="Plataformas y precios"
         actions={
@@ -286,7 +286,7 @@ const ServicesMobile: React.FC<ServicesMobileProps> = ({ onBack }) => {
           </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-1">
         {filteredServices.length === 0 && (
           <div className="lg:col-span-2">
             {services.length === 0 ? (
