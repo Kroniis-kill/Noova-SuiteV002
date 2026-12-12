@@ -205,7 +205,7 @@ const ResellersMobile: React.FC<ResellersMobileProps> = ({ onBack }) => {
   const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
 
   return (
-    <div className="min-h-dvh pb-32 pt-2 px-4 font-sans text-text-primary relative">
+    <div className="min-h-dvh pb-32 pt-2 px-1 font-sans text-text-primary relative">
        <div className={`relative z-10 pt-safe ${isNative ? 'mt-2' : 'mt-4'}`}>
           <div className="flex justify-between items-center mb-4">
               <div>
