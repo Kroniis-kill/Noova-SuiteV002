@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno (NUNCA commitear valores reales; usa .env.example como plantilla)
+.env*
+!.env.example

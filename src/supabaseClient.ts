@@ -43,16 +43,32 @@ async function inMemoryLock<R>(
   }
 }
 
-// Prefer env vars when available; fall back to known publishable values so dev/prod can be split
-// without breaking existing deployments. The anon key is a publishable JWT — safe in the bundle.
-export const supabaseUrl =
-  (import.meta.env.VITE_SUPABASE_URL as string | undefined) ||
-  'https://mqvwphfgvcqoolxogjqu.supabase.co';
-
-export const supabaseAnonKey =
+// ---------------------------------------------------------------------------
+// CONFIGURACIÓN (solo variables de entorno, sin valores de respaldo en código)
+// ---------------------------------------------------------------------------
+// Vite inlinea estas variables en el build. Si faltan, fallamos de inmediato con
+// un mensaje claro en vez de conectar silenciosamente a un proyecto equivocado.
+// Ver `.env.example`.
+const rawSupabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
+const rawSupabaseAnonKey = (
   (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ||
-  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1xdndwaGZndmNxb29seG9nanF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM3NDI3NjAsImV4cCI6MjA3OTMxODc2MH0.cAXiN0KhchTb9MhSFJDyIz5H7d9Yk6UnJ1RijRJuAyY';
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)
+)?.trim();
+
+const missingEnvVars: string[] = [];
+if (!rawSupabaseUrl) missingEnvVars.push('VITE_SUPABASE_URL');
+if (!rawSupabaseAnonKey) missingEnvVars.push('VITE_SUPABASE_ANON_KEY (o VITE_SUPABASE_PUBLISHABLE_KEY)');
+
+if (missingEnvVars.length > 0) {
+  throw new Error(
+    `[Noova] Falta configurar Supabase. Variables de entorno no definidas: ${missingEnvVars.join(', ')}. ` +
+      'Copia `.env.example` a `.env`, rellena los valores y vuelve a compilar ' +
+      '(en Vercel/Capacitor deben existir también en el entorno de build).'
+  );
+}
+
+export const supabaseUrl: string = rawSupabaseUrl as string;
+export const supabaseAnonKey: string = rawSupabaseAnonKey as string;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
