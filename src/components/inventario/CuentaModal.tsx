@@ -184,7 +184,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({ isOpen, onClose, onSubmit, in
   };
 
   const styles = {
-    sectionLabel: "text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-2 pl-[2px] block",
+    sectionLabel: "text-micro font-bold text-text-faint uppercase tracking-widest mb-2 pl-[2px] block",
     inputContainer: "relative flex items-center bg-surface-sunken rounded-md h-[46px] transition-all",
     input: "w-full h-full bg-transparent text-body-sm text-text-primary placeholder:text-text-disabled px-3 outline-none border-none appearance-none font-semibold [color-scheme:dark] [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0",
     cardDark: "bg-surface-3 border border-hairline rounded-xl p-[14px]",
@@ -205,7 +205,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({ isOpen, onClose, onSubmit, in
         <AnimatePresence>
           {isOpen && (
             <>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-scrim/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
               <motion.div
                 variants={modalVariants}
                 initial="hidden"
@@ -217,8 +217,8 @@ const CuentaModal: React.FC<CuentaModalProps> = ({ isOpen, onClose, onSubmit, in
                 {/* Header */}
                 <div className="px-5 pt-[18px] pb-[14px] flex items-center justify-between border-b border-hairline shrink-0">
                   <div className="min-w-0">
-                    <h3 className="text-[17px] font-bold text-text-primary leading-tight">{initialData ? 'Editar cuenta' : 'Nueva cuenta'}</h3>
-                    <p className="text-micro text-text-faint font-bold uppercase tracking-[0.15em] mt-1 truncate">{selectedService?.name || 'Agregar al inventario'}</p>
+                    <h3 className="text-title-sm font-bold text-text-primary leading-tight">{initialData ? 'Editar cuenta' : 'Nueva cuenta'}</h3>
+                    <p className="text-micro text-text-faint font-bold uppercase tracking-loose mt-1 truncate">{selectedService?.name || 'Agregar al inventario'}</p>
                   </div>
                   <button aria-label="Cerrar" onClick={onClose} className="tap-44 w-8 h-8 flex items-center justify-center rounded-full bg-surface-2 text-text-muted hover:text-text-primary transition-all active:scale-90 shrink-0">
                     <X size={16} />
@@ -271,7 +271,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({ isOpen, onClose, onSubmit, in
                         <input aria-label="correo@ejemplo.com" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} placeholder="correo@ejemplo.com" className="w-full h-full bg-transparent text-body-sm text-text-primary placeholder:text-text-disabled outline-none border-none font-medium" required />
                       </div>
                     </div>
-                    <div className="h-px bg-[rgb(var(--fg-rgb))]/5 my-3" />
+                    <div className="h-px bg-tint/5 my-3" />
                     <div className="flex flex-col gap-1.5">
                       <div className="flex items-center gap-2 bg-surface-sunken border border-hairline rounded-md h-10 px-3">
                         <Key size={15} className="text-text-faint shrink-0" />
@@ -328,7 +328,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({ isOpen, onClose, onSubmit, in
                       onClick={() => setFormData(prev => ({ ...prev, autoRenewal: !prev.autoRenewal }))}
                       className={`${styles.toggleBtn} ${formData.autoRenewal ? 'bg-brand-primary' : 'bg-surface-4'}`}
                     >
-                      <div className={`w-4 h-4 bg-white rounded-full shadow-md absolute top-[3px] transition-transform duration-300 ${formData.autoRenewal ? 'translate-x-[19px]' : 'translate-x-[3px]'}`} />
+                      <div className={`w-4 h-4 bg-switch-thumb rounded-full shadow-md absolute top-[3px] transition-transform duration-300 ${formData.autoRenewal ? 'translate-x-[19px]' : 'translate-x-[3px]'}`} />
                     </button>
                   </div>
 

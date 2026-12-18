@@ -58,7 +58,7 @@ const FailureAgendaModal: React.FC<FailureAgendaModalProps> = ({ isOpen, onClose
         <div className="flex flex-col gap-3">
           <button 
             onClick={() => onConfirm(true)} 
-            className="w-full p-4 rounded-lg bg-brand-primary text-white font-bold text-sm flex justify-between items-center transition-all active:scale-95 shadow-glow-sm"
+            className="w-full p-4 rounded-lg bg-brand-primary text-on-brand font-bold text-sm flex justify-between items-center transition-all active:scale-95 shadow-glow-sm"
           >
             <div className="flex items-center gap-3">
               <ClipboardList size={18} />
@@ -69,7 +69,7 @@ const FailureAgendaModal: React.FC<FailureAgendaModalProps> = ({ isOpen, onClose
           
           <button 
             onClick={() => onConfirm(false)} 
-            className="w-full p-4 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle hover:bg-[rgb(var(--fg-rgb))]/10 text-text-secondary font-bold text-sm flex justify-between items-center transition-all active:scale-95"
+            className="w-full p-4 rounded-lg bg-tint/5 border border-border-subtle hover:bg-tint/10 text-text-secondary font-bold text-sm flex justify-between items-center transition-all active:scale-95"
           >
             <div className="flex items-center gap-3">
               <X size={18} />

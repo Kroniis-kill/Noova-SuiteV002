@@ -28,24 +28,24 @@ const SecurityHub = () => (
 
     <div className="bg-surface-3 border border-border-subtle rounded-xl overflow-hidden">
       <div className="p-4 border-b border-hairline">
-        <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Protocolos de Privacidad</h3>
+        <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Protocolos de Privacidad</h3>
       </div>
       <div className="p-2 space-y-1">
-        <div className="flex items-center justify-between p-3 rounded-xl bg-[rgb(var(--fg-rgb))]/5">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-tint/5">
           <div className="flex items-center gap-3">
             <Lock size={16} className="text-brand-primary" />
             <span className="text-sm text-text-secondary">Encriptación en Reposo</span>
           </div>
           <span className="text-tiny font-semibold text-status-success-soft uppercase">AES-256</span>
         </div>
-        <div className="flex items-center justify-between p-3 rounded-xl bg-[rgb(var(--fg-rgb))]/5">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-tint/5">
           <div className="flex items-center gap-3">
             <Smartphone size={16} className="text-brand-primary" />
             <span className="text-sm text-text-secondary">Acceso al Portal</span>
           </div>
           <span className="text-tiny font-semibold text-status-success-soft uppercase">Protegido por PIN</span>
         </div>
-        <div className="flex items-center justify-between p-3 rounded-xl bg-[rgb(var(--fg-rgb))]/5">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-tint/5">
           <div className="flex items-center gap-3">
             <Database size={16} className="text-brand-primary" />
             <span className="text-sm text-text-secondary">Sincronización Segura</span>
@@ -183,7 +183,7 @@ const SettingsMobile: React.FC = () => {
             {/* Título */}
             <div className="px-1">
               <h1 className="text-2xl font-black text-text-primary tracking-tight leading-none">Ajustes</h1>
-              <p className="text-tiny font-semibold text-text-muted uppercase tracking-[0.15em] mt-2">Personaliza tu Noova</p>
+              <p className="text-tiny font-semibold text-text-muted uppercase tracking-loose mt-2">Personaliza tu Noova</p>
             </div>
 
             {/* Buscador */}
@@ -193,7 +193,7 @@ const SettingsMobile: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar ajustes"
-                className="w-full h-12 bg-surface-1 border border-border-subtle rounded-pill pl-[46px] pr-4 text-[14px] font-medium text-text-primary outline-none focus:border-brand-primary/40 placeholder:text-text-disabled transition-all"
+                className="w-full h-12 bg-surface-1 border border-border-subtle rounded-pill pl-[46px] pr-4 text-body font-medium text-text-primary outline-none focus:border-brand-primary/40 placeholder:text-text-disabled transition-all"
               />
             </div>
 
@@ -204,7 +204,7 @@ const SettingsMobile: React.FC = () => {
               )}
               {filteredGroups.map((group) => (
                 <div key={group.title} className="space-y-2">
-                  <h3 className="text-caption font-black text-text-faint uppercase tracking-[0.1em] px-1">{group.title}</h3>
+                  <h3 className="text-caption font-black text-text-faint uppercase tracking-widest px-1">{group.title}</h3>
                   <div className="rounded-xl bg-surface-1 border border-border-subtle overflow-hidden">
                     {group.items.map((item, idx) => {
                       const Icon = item.icon;
@@ -218,7 +218,7 @@ const SettingsMobile: React.FC = () => {
                             <Icon size={18} strokeWidth={2.25} />
                           </div>
                           <div className="flex-1 text-left min-w-0">
-                            <span className="block text-[14px] font-bold text-text-primary leading-tight truncate tracking-tight">{item.label}</span>
+                            <span className="block text-body font-bold text-text-primary leading-tight truncate tracking-tight">{item.label}</span>
                             <span className="block text-caption text-text-muted mt-1 truncate">{item.desc}</span>
                           </div>
                           <ChevronRight size={18} className="text-text-faint shrink-0 mr-1" />
@@ -233,7 +233,7 @@ const SettingsMobile: React.FC = () => {
             {/* Pie */}
             <div className="pt-6 pb-10 flex flex-col items-center gap-4">
               <img src="/icon-192.png" alt="Noova" className="w-[50px] h-[50px] rounded-md" />
-              <p className="text-tiny text-text-faint font-black tracking-[0.2em] uppercase">Noova Suite v{APP_VERSION}</p>
+              <p className="text-tiny text-text-faint font-black tracking-eyebrow uppercase">Noova Suite v{APP_VERSION}</p>
             </div>
           </motion.div>
         )}

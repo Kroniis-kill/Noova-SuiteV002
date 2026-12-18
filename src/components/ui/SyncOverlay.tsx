@@ -84,7 +84,7 @@ const SyncOverlay: React.FC = () => {
                 onClick={() => processSyncQueue()}
                 disabled={!isOnline}
                 aria-label="Subir cambios ahora"
-                className="ml-1 px-2.5 py-1 rounded-sm bg-brand-primary hover:bg-brand-primary-hi disabled:opacity-40 transition-colors duration-150 ease-out-soft text-tiny font-semibold uppercase tracking-eyebrow text-white focus-visible:ring-2 focus-visible:ring-brand-primary/60 outline-none"
+                className="ml-1 px-2.5 py-1 rounded-sm bg-brand-primary hover:bg-brand-primary-hi disabled:opacity-40 transition-colors duration-150 ease-out-soft text-tiny font-semibold uppercase tracking-eyebrow text-on-brand focus-visible:ring-2 focus-visible:ring-brand-primary/60 outline-none"
               >
                 Subir
               </button>

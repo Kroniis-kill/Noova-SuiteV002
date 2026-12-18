@@ -92,7 +92,7 @@ const AdminUserModal: React.FC<AdminUserModalProps> = ({ isOpen, onClose, onSubm
       className={`relative flex flex-col items-center justify-center p-3 rounded-md border transition-all active:scale-95 ${
         plan === type 
           ? `bg-${color}-500/20 border-${color}-500 text-text-primary shadow-lg` 
-          : 'bg-surface-zinc border-border-subtle text-text-disabled hover:bg-[rgb(var(--fg-rgb))]/5 hover:text-text-secondary'
+          : 'bg-surface-zinc border-border-subtle text-text-disabled hover:bg-tint/5 hover:text-text-secondary'
       }`}
     >
       {plan === type && (
@@ -219,10 +219,10 @@ const AdminUserModal: React.FC<AdminUserModalProps> = ({ isOpen, onClose, onSubm
                   </div>
               </div>
               <div className="flex gap-3">
-                  <button onClick={() => setIsRevokeModalOpen(false)} className="flex-1 py-3 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-muted text-xs font-semibold hover:bg-[rgb(var(--fg-rgb))]/10 transition-colors">
+                  <button onClick={() => setIsRevokeModalOpen(false)} className="flex-1 py-3 rounded-md bg-tint/5 text-text-muted text-xs font-semibold hover:bg-tint/10 transition-colors">
                       Cancelar
                   </button>
-                  <button onClick={confirmRevoke} className="flex-1 py-3 rounded-md bg-status-danger text-white text-xs font-semibold hover:bg-red-600 shadow-glow transition-colors">
+                  <button onClick={confirmRevoke} className="flex-1 py-3 rounded-md bg-status-danger text-on-brand text-xs font-semibold hover:brightness-110 shadow-glow transition-colors">
                       Sí, Revocar Plan
                   </button>
               </div>

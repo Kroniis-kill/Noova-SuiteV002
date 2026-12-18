@@ -74,7 +74,7 @@ const WhatsAppSelector: React.FC = () => {
             }`}
           >
             {selectedApp === 'personal' && (
-              <div className="absolute top-3 right-3 w-5 h-5 bg-brand-whatsapp rounded-full flex items-center justify-center text-black">
+              <div className="absolute top-3 right-3 w-5 h-5 bg-brand-whatsapp rounded-full flex items-center justify-center text-on-bright">
                 <Check size={12} strokeWidth={3} />
               </div>
             )}
@@ -96,7 +96,7 @@ const WhatsAppSelector: React.FC = () => {
             }`}
           >
             {selectedApp === 'business' && (
-              <div className="absolute top-3 right-3 w-5 h-5 bg-brand-whatsapp rounded-full flex items-center justify-center text-black">
+              <div className="absolute top-3 right-3 w-5 h-5 bg-brand-whatsapp rounded-full flex items-center justify-center text-on-bright">
                 <Check size={12} strokeWidth={3} />
               </div>
             )}
@@ -112,14 +112,14 @@ const WhatsAppSelector: React.FC = () => {
         <div className="grid grid-cols-2 gap-3">
           <button
             onClick={handleJustOnce}
-            className="h-[50px] rounded-md bg-surface-3 border border-border-subtle hover:bg-[rgb(var(--fg-rgb))]/5 text-text-secondary font-semibold text-xs transition-all flex items-center justify-center gap-2 active:scale-95"
+            className="h-[50px] rounded-md bg-surface-3 border border-border-subtle hover:bg-tint/5 text-text-secondary font-semibold text-xs transition-all flex items-center justify-center gap-2 active:scale-95"
           >
             <Zap size={16} className="text-text-disabled" /> Solo una vez
           </button>
           
           <button
             onClick={handleAlways}
-            className="h-12 rounded-md bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-xs shadow-glow transition-all flex items-center justify-center gap-2 active:scale-95 hover:brightness-110"
+            className="h-12 rounded-md bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-semibold text-xs shadow-glow transition-all flex items-center justify-center gap-2 active:scale-95 hover:brightness-110"
           >
             <Repeat size={16} /> Siempre
           </button>

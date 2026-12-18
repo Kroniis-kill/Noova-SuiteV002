@@ -27,7 +27,7 @@ const COLUMNS: KanbanColumn[] = [
   { id: 'nuevo', title: 'Nuevos', icon: User, color: 'text-status-info-soft', bg: 'bg-status-info/5', borderColor: 'border-status-info/20' },
   { id: 'activo', title: 'Activos', icon: Zap, color: 'text-status-success-soft', bg: 'bg-status-success/5', borderColor: 'border-status-success/20' },
   { id: 'riesgo', title: 'En Riesgo', icon: AlertTriangle, color: 'text-status-warning-soft', bg: 'bg-status-warning/5', borderColor: 'border-status-warning/20' },
-  { id: 'inactivo', title: 'Inactivos', icon: Moon, color: 'text-text-muted', bg: 'bg-zinc-500/5', borderColor: 'border-zinc-500/20' },
+  { id: 'inactivo', title: 'Inactivos', icon: Moon, color: 'text-text-muted', bg: 'bg-status-neutral/5', borderColor: 'border-status-neutral/20' },
 ];
 
 const ClientKanban: React.FC<ClientKanbanProps> = ({ clients, sales, onClientClick }) => {
@@ -86,12 +86,12 @@ const ClientKanban: React.FC<ClientKanbanProps> = ({ clients, sales, onClientCli
             {/* Header */}
             <div className={`p-4 border-b border-hairline flex items-center justify-between ${col.bg}`}>
                <div className="flex items-center gap-2">
-                  <div className={`p-1.5 rounded-lg bg-black/20 ${col.color}`}>
+                  <div className={`p-1.5 rounded-lg bg-scrim/20 ${col.color}`}>
                      <Icon size={16} />
                   </div>
                   <span className={`text-sm font-bold ${col.color}`}>{col.title}</span>
                </div>
-               <span className="text-xs font-semibold text-text-disabled bg-black/20 px-2 py-0.5 rounded-full">
+               <span className="text-xs font-semibold text-text-disabled bg-scrim/20 px-2 py-0.5 rounded-full">
                   {items.length}
                </span>
             </div>
@@ -117,7 +117,7 @@ const ClientKanban: React.FC<ClientKanbanProps> = ({ clients, sales, onClientCli
                     
                     {client.activeServices > 0 && (
                        <div className="mt-3 flex items-center justify-between pt-2 border-t border-hairline">
-                          <span className="text-tiny font-semibold text-text-muted bg-[rgb(var(--fg-rgb))]/5 px-2 py-0.5 rounded border border-hairline flex items-center gap-1">
+                          <span className="text-tiny font-semibold text-text-muted bg-tint/5 px-2 py-0.5 rounded border border-hairline flex items-center gap-1">
                              <Layers size={10} /> {client.activeServices} Servicios
                           </span>
                        </div>

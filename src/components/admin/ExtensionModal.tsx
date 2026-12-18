@@ -41,11 +41,11 @@ const ExtensionModal: React.FC<ExtensionModalProps> = ({ isOpen, onClose, user }
             <div>
                 <label className="text-xs font-semibold text-text-disabled uppercase mb-2 block">Días a agregar</label>
                 <div className="flex items-center gap-3">
-                    <button onClick={() => setDays(Math.max(1, days - 1))} className="w-10 h-10 rounded-sm bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 text-text-primary font-bold border border-border-subtle flex items-center justify-center">-</button>
+                    <button onClick={() => setDays(Math.max(1, days - 1))} className="w-10 h-10 rounded-sm bg-tint/5 hover:bg-tint/10 text-text-primary font-bold border border-border-subtle flex items-center justify-center">-</button>
                     <div className="flex-1 h-10 bg-surface-sunken border border-border-subtle rounded-sm flex items-center justify-center text-text-primary font-bold text-lg">
                         {days}
                     </div>
-                    <button onClick={() => setDays(days + 1)} className="w-10 h-10 rounded-sm bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 text-text-primary font-bold border border-border-subtle flex items-center justify-center">+</button>
+                    <button onClick={() => setDays(days + 1)} className="w-10 h-10 rounded-sm bg-tint/5 hover:bg-tint/10 text-text-primary font-bold border border-border-subtle flex items-center justify-center">+</button>
                 </div>
             </div>
             
@@ -54,7 +54,7 @@ const ExtensionModal: React.FC<ExtensionModalProps> = ({ isOpen, onClose, user }
                     <button 
                         key={d}
                         onClick={() => setDays(d)}
-                        className={`px-3 py-1.5 rounded-sm text-tiny font-semibold border transition-all ${days === d ? 'bg-brand-primary border-brand-primary text-white' : 'bg-[rgb(var(--fg-rgb))]/5 border-hairline text-text-muted hover:text-text-primary'}`}
+                        className={`px-3 py-1.5 rounded-sm text-tiny font-semibold border transition-all ${days === d ? 'bg-brand-primary border-brand-primary text-on-brand' : 'bg-tint/5 border-hairline text-text-muted hover:text-text-primary'}`}
                     >
                         +{d}d
                     </button>
@@ -63,7 +63,7 @@ const ExtensionModal: React.FC<ExtensionModalProps> = ({ isOpen, onClose, user }
 
             <button 
                 onClick={handleExtend}
-                className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md font-bold shadow-glow flex items-center justify-center gap-2 active:scale-95 transition-all"
+                className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md font-bold shadow-glow flex items-center justify-center gap-2 active:scale-95 transition-all"
             >
                 <Plus size={18} /> Confirmar Extensión
             </button>

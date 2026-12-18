@@ -80,7 +80,7 @@ const MovementsModal: React.FC<MovementsModalProps> = ({ isOpen, onClose, accoun
 
             {accountMovements.length === 0 ? (
                <div className="flex flex-col items-center justify-center py-12 text-text-disabled space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-tint/5 flex items-center justify-center">
                      <Calendar size={20} />
                   </div>
                   <p className="text-xs">No hay movimientos registrados.</p>
@@ -88,7 +88,7 @@ const MovementsModal: React.FC<MovementsModalProps> = ({ isOpen, onClose, accoun
             ) : (
                <div className="space-y-2 flex-1 overflow-y-auto max-h-[60vh] custom-scrollbar pr-1">
                   {accountMovements.map(mov => (
-                     <div key={mov.id} className="bg-surface-3 border border-hairline p-3 rounded-2xl flex items-center justify-between active:bg-[rgb(var(--fg-rgb))]/5 transition-colors group">
+                     <div key={mov.id} className="bg-surface-3 border border-hairline p-3 rounded-2xl flex items-center justify-between active:bg-tint/5 transition-colors group">
                         <div className="flex items-center gap-3">
                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${getStyle(mov.type)}`}>
                               {getIcon(mov.type)}
@@ -100,7 +100,7 @@ const MovementsModal: React.FC<MovementsModalProps> = ({ isOpen, onClose, accoun
                               <div className="flex items-center gap-2 text-tiny text-text-disabled mt-0.5">
                                  <span>{new Date(mov.date).toLocaleDateString()}</span>
                                  {mov.paymentMethod && (
-                                    <span className="bg-[rgb(var(--fg-rgb))]/5 px-1.5 py-0.5 rounded border border-hairline">{mov.paymentMethod}</span>
+                                    <span className="bg-tint/5 px-1.5 py-0.5 rounded border border-hairline">{mov.paymentMethod}</span>
                                  )}
                               </div>
                            </div>
@@ -118,7 +118,7 @@ const MovementsModal: React.FC<MovementsModalProps> = ({ isOpen, onClose, accoun
                            </div>
                            <button aria-label="Eliminar" 
                              onClick={() => handleDeleteClick(mov.id)}
-                             className="tap-44 w-8 h-8 flex items-center justify-center text-text-faint hover:text-status-danger-soft bg-[rgb(var(--fg-rgb))]/5 hover:bg-status-danger/10 rounded-lg transition-colors"
+                             className="tap-44 w-8 h-8 flex items-center justify-center text-text-faint hover:text-status-danger-soft bg-tint/5 hover:bg-status-danger/10 rounded-lg transition-colors"
                            >
                               <Trash2 size={14} />
                            </button>

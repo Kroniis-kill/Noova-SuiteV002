@@ -33,7 +33,7 @@ const InstallBanner: React.FC = () => {
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         className="fixed bottom-[80px] left-4 right-4 z-40 md:hidden"
       >
-        <div className="bg-surface-zinc/95 backdrop-blur-xl border border-border-subtle rounded-xl p-4 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)] relative overflow-hidden">
+        <div className="bg-surface-zinc/95 backdrop-blur-xl border border-border-subtle rounded-xl p-4 shadow-[0_20px_50px_-10px_rgb(var(--shadow-rgb)/0.9)] relative overflow-hidden">
           
 
           <div className="flex items-center gap-4 relative z-10">
@@ -42,7 +42,7 @@ const InstallBanner: React.FC = () => {
             </div>
 
             <div className="flex-1 min-w-0">
-              <h4 className="text-text-primary font-bold text-[15px] leading-tight">Instala Noova Suite</h4>
+              <h4 className="text-text-primary font-bold text-body-lg leading-tight">Instala Noova Suite</h4>
               <p className="text-text-muted text-caption leading-snug mt-0.5">
                 {isIOS 
                   ? "Acceso directo desde tu pantalla de inicio." 
@@ -60,13 +60,13 @@ const InstallBanner: React.FC = () => {
 
           <div className="mt-4">
             {isIOS ? (
-              <div className="bg-[rgb(var(--fg-rgb))]/5 rounded-xl p-3 flex flex-col gap-2">
+              <div className="bg-tint/5 rounded-xl p-3 flex flex-col gap-2">
                  <div className="flex items-center gap-2 text-xs text-text-secondary font-medium">
-                   <div className="w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/10 flex items-center justify-center"><Share size={14} className="text-status-info-soft" /></div>
+                   <div className="w-6 h-6 rounded-md bg-tint/10 flex items-center justify-center"><Share size={14} className="text-status-info-soft" /></div>
                    <span>1. Toca el botón <strong>Compartir</strong> en Safari.</span>
                  </div>
                  <div className="flex items-center gap-2 text-xs text-text-secondary font-medium">
-                   <div className="w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/10 flex items-center justify-center text-text-primary">+</div>
+                   <div className="w-6 h-6 rounded-md bg-tint/10 flex items-center justify-center text-text-primary">+</div>
                    <span>2. Selecciona <strong>Añadir a pantalla de inicio</strong>.</span>
                  </div>
               </div>
@@ -74,14 +74,14 @@ const InstallBanner: React.FC = () => {
               <div className="flex gap-3">
                 <button 
                   onClick={install}
-                  className="flex-1 h-11 bg-white text-black rounded-md text-sm font-bold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform"
+                  className="flex-1 h-11 bg-inverse text-on-inverse rounded-md text-sm font-bold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform"
                 >
                   <Download size={16} />
                   Instalar ahora
                 </button>
                 <button 
                   onClick={() => setIsDismissed(true)}
-                  className="h-11 px-6 bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary rounded-md text-xs font-semibold border border-hairline active:scale-95 transition-all"
+                  className="h-11 px-6 bg-tint/5 text-text-muted hover:text-text-primary rounded-md text-xs font-semibold border border-hairline active:scale-95 transition-all"
                 >
                   Luego
                 </button>

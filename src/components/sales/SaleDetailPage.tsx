@@ -62,7 +62,7 @@ const CopyRow: React.FC<CopyRowProps> = ({ icon, iconClass, label, labelClass = 
   </div>
 );
 
-const ROW_DIVIDER = "w-full h-px bg-[rgb(var(--fg-rgb))]/5";
+const ROW_DIVIDER = "w-full h-px bg-tint/5";
 
 interface SaleDetailPageProps {
   isOpen: boolean;
@@ -255,14 +255,14 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                               <h2 className="text-2xl lg:text-3xl font-black text-text-primary truncate leading-tight tracking-tight">{group.clientName}</h2>
                               <button 
                                 onClick={handleSmartReminderClick}
-                                className="tap-44 w-9 h-9 rounded-full bg-brand-whatsapp flex items-center justify-center text-black shadow-[0_0_15px_rgba(37,211,102,0.4)] active:scale-90 transition-all shrink-0"
+                                className="tap-44 w-9 h-9 rounded-full bg-brand-whatsapp flex items-center justify-center text-on-bright shadow-[0_0_15px_rgb(var(--brand-whatsapp)/0.4)] active:scale-90 transition-all shrink-0"
                                 title="Enviar recordatorio de vencimiento" aria-label="Enviar recordatorio de vencimiento"
                               >
                                   <BellRing size={16} fill="currentColor" />
                               </button>
                                <button 
                                  onClick={() => { haptic('nav'); setIsClientModalOpen(true); }}
-                                 className="tap-44 w-9 h-9 rounded-full bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all shrink-0 shadow-sm"
+                                 className="tap-44 w-9 h-9 rounded-full bg-tint/5 border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all shrink-0 shadow-sm"
                                  title="Ver historial del cliente" aria-label="Ver historial del cliente"
                                >
                                    <HistoryIcon size={16} />
@@ -315,17 +315,17 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                           {isGroupFrozen ? 'Tiempo en pausa' : isExpired ? `Vencido hace ${Math.abs(days)} ${Math.abs(days) === 1 ? 'día' : 'días'}` : days === 0 ? 'Vence hoy' : `Vence en ${days} ${days === 1 ? 'día' : 'días'}`}
                                       </span>
                                   </div>
-                                  <div className="h-px bg-[rgb(var(--fg-rgb))]/5 flex-1 min-w-0" />
+                                  <div className="h-px bg-tint/5 flex-1 min-w-0" />
                                   <div className="flex items-center gap-1.5 shrink-0">
                                       {salesInGroup.length > 1 && (
                                           <button onClick={() => handleGroupMessage(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-status-success/10 text-status-success flex items-center justify-center border border-status-success/20 active:scale-90 transition-all hover:bg-status-success/20" title="Enviar mensaje consolidado" aria-label="Enviar mensaje consolidado"><WhatsAppIcon size={17} /></button>
                                       )}
-                                      <button onClick={() => handleGroupRenew(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-brand-primary border border-hairline active:scale-90 transition-all hover:bg-[rgb(var(--fg-rgb))]/10" title="Renovar grupo" aria-label="Renovar grupo"><CalendarClock size={17} /></button>
+                                      <button onClick={() => handleGroupRenew(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-tint/5 flex items-center justify-center text-brand-primary border border-hairline active:scale-90 transition-all hover:bg-tint/10" title="Renovar grupo" aria-label="Renovar grupo"><CalendarClock size={17} /></button>
                                       {salesInGroup.length > 1 && (
-                                        <button onClick={() => handleSendAccessData(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-status-info-soft border border-hairline active:scale-90 transition-all hover:bg-[rgb(var(--fg-rgb))]/10" title="Enviar datos de acceso" aria-label="Enviar datos de acceso"><Unlock size={17} /></button>
+                                        <button onClick={() => handleSendAccessData(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-tint/5 flex items-center justify-center text-status-info-soft border border-hairline active:scale-90 transition-all hover:bg-tint/10" title="Enviar datos de acceso" aria-label="Enviar datos de acceso"><Unlock size={17} /></button>
                                       )}
-                                      <button onClick={() => handleReceiptClick(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted border border-hairline active:scale-90 transition-all hover:bg-[rgb(var(--fg-rgb))]/10" title="Ver comprobante" aria-label="Ver comprobante"><Receipt size={17} /></button>
-                                      <button onClick={() => handleReportFailClick(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-status-warning border border-hairline active:scale-90 transition-all hover:bg-[rgb(var(--fg-rgb))]/10" title="Reportar falla" aria-label="Reportar falla"><AlertOctagon size={17} /></button>
+                                      <button onClick={() => handleReceiptClick(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-tint/5 flex items-center justify-center text-text-muted border border-hairline active:scale-90 transition-all hover:bg-tint/10" title="Ver comprobante" aria-label="Ver comprobante"><Receipt size={17} /></button>
+                                      <button onClick={() => handleReportFailClick(salesInGroup)} className="tap-44 w-8 h-8 rounded-lg bg-tint/5 flex items-center justify-center text-status-warning border border-hairline active:scale-90 transition-all hover:bg-tint/10" title="Reportar falla" aria-label="Reportar falla"><AlertOctagon size={17} /></button>
                                   </div>
                               </div>
 
@@ -341,8 +341,8 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                       const profit = calculateProfit(sale, serviceObj);
 
                                       return (
-                                          <div key={sale.id} className={`bg-surface-1 border transition-all duration-300 rounded-md overflow-hidden h-fit ${isFailing ? 'border-status-info/40 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'border-border-subtle'}`}>
-                                              <div onClick={() => { haptic('nav'); setExpandedSaleId(isExpanded ? null : sale.id); }} className="p-4 flex items-center justify-between gap-3 cursor-pointer active:bg-[rgb(var(--fg-rgb))]/5">
+                                          <div key={sale.id} className={`bg-surface-1 border transition-all duration-300 rounded-md overflow-hidden h-fit ${isFailing ? 'border-status-info/40 shadow-[0_0_15px_rgb(var(--status-info)/0.1)]' : 'border-border-subtle'}`}>
+                                              <div onClick={() => { haptic('nav'); setExpandedSaleId(isExpanded ? null : sale.id); }} className="p-4 flex items-center justify-between gap-3 cursor-pointer active:bg-tint/5">
                                                   <div className="flex items-center gap-3 min-w-0">
                                                       <div className="w-10 h-10 rounded-md bg-bg flex items-center justify-center shrink-0 overflow-hidden border border-hairline">
                                                           {serviceObj?.image_url ? <img alt="" src={serviceObj.image_url} className="w-full h-full object-cover" /> : <Tv size={18} className="text-text-faint" />}
@@ -376,7 +376,7 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                                                         <>
                                                                           <CopyRow
                                                                             icon={<Mail size={14} />}
-                                                                            iconClass="bg-[rgb(var(--fg-rgb))]/5 text-text-disabled"
+                                                                            iconClass="bg-tint/5 text-text-disabled"
                                                                             label={isFull ? 'Usuario dueño' : 'Cuenta maestra'}
                                                                             value={account?.email || ''}
                                                                             onCopy={() => handleCopy(account?.email || '', 'Usuario')}
@@ -384,7 +384,7 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                                                           <div className={ROW_DIVIDER} />
                                                                           <CopyRow
                                                                             icon={<Lock size={14} />}
-                                                                            iconClass="bg-[rgb(var(--fg-rgb))]/5 text-text-disabled"
+                                                                            iconClass="bg-tint/5 text-text-disabled"
                                                                             label="Contraseña"
                                                                             value={account?.password || ''}
                                                                             mono
@@ -415,7 +415,7 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                                                           <div className={ROW_DIVIDER} />
                                                                           <CopyRow
                                                                             icon={<Link2 size={14} />}
-                                                                            iconClass="bg-[rgb(var(--fg-rgb))]/5 text-text-faint"
+                                                                            iconClass="bg-tint/5 text-text-faint"
                                                                             label="Maestra a la que se unió"
                                                                             value={account?.email || ''}
                                                                             muted
@@ -427,11 +427,11 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                                                           <div className="pt-2 space-y-2">
                                                                               {sale.assignedProfiles.map((profile, pIdx) => (
                                                                                   <div key={pIdx} className="flex gap-2">
-                                                                                      <div className="flex-1 min-w-0 bg-[rgb(var(--fg-rgb))]/[0.02] rounded-md p-2 border border-hairline cursor-pointer active:scale-[0.98] transition-transform" onClick={() => handleCopy(profile.name, 'Perfil')}>
+                                                                                      <div className="flex-1 min-w-0 bg-tint/[0.02] rounded-md p-2 border border-hairline cursor-pointer active:scale-[0.98] transition-transform" onClick={() => handleCopy(profile.name, 'Perfil')}>
                                                                                           <span className="text-tiny font-semibold text-text-faint flex items-center gap-1 mb-0.5"><UserCircle size={12} /> Perfil {sale.assignedProfiles!.length > 1 ? pIdx + 1 : ''}</span>
                                                                                           <span className="text-body-sm font-semibold text-text-secondary truncate block">{profile.name}</span>
                                                                                       </div>
-                                                                                      <div className="w-[72px] shrink-0 bg-[rgb(var(--fg-rgb))]/[0.02] rounded-md p-2 border border-hairline text-center cursor-pointer active:scale-[0.98] transition-transform" onClick={() => handleCopy(profile.pin, 'PIN')}>
+                                                                                      <div className="w-[72px] shrink-0 bg-tint/[0.02] rounded-md p-2 border border-hairline text-center cursor-pointer active:scale-[0.98] transition-transform" onClick={() => handleCopy(profile.pin, 'PIN')}>
                                                                                           <span className="text-tiny font-semibold text-text-faint block mb-0.5">PIN</span>
                                                                                           <span className="text-body-sm font-semibold text-text-secondary font-mono">{profile.pin || '0000'}</span>
                                                                                       </div>
@@ -444,8 +444,8 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                                               <div className="grid grid-cols-5 gap-2">
                                                                   <button onClick={() => handleIndividualRenew(sale)} className="h-10 rounded-md bg-surface-3 text-brand-primary flex items-center justify-center border border-hairline active:scale-95 transition-all hover:bg-brand-primary/10" title="Renovar" aria-label="Renovar"><CalendarClock size={18} /></button>
                                                                   <button onClick={() => handleIndividualMessage(sale)} className="h-10 rounded-md bg-surface-3 text-status-success flex items-center justify-center border border-hairline active:scale-95 transition-all hover:bg-status-success/10" title="Enviar mensaje" aria-label="Enviar mensaje"><WhatsAppIcon size={18} /></button>
-                                                                  <button onClick={() => handleWarrantyClick(sale)} className="h-10 rounded-md bg-surface-3 text-purple-400 flex items-center justify-center border border-hairline active:scale-95 transition-all hover:bg-purple-400/10" title="Garantía" aria-label="Garantía"><ShieldCheck size={18} /></button>
-                                                                  <button onClick={() => { haptic('nav'); onEdit(sale); }} className="h-10 rounded-md bg-surface-3 text-text-disabled flex items-center justify-center border border-hairline active:scale-95 transition-all hover:bg-[rgb(var(--fg-rgb))]/10" title="Editar" aria-label="Editar"><Pencil size={18} /></button>
+                                                                  <button onClick={() => handleWarrantyClick(sale)} className="h-10 rounded-md bg-surface-3 text-accent-purple-soft flex items-center justify-center border border-hairline active:scale-95 transition-all hover:bg-accent-purple/10" title="Garantía" aria-label="Garantía"><ShieldCheck size={18} /></button>
+                                                                  <button onClick={() => { haptic('nav'); onEdit(sale); }} className="h-10 rounded-md bg-surface-3 text-text-disabled flex items-center justify-center border border-hairline active:scale-95 transition-all hover:bg-tint/10" title="Editar" aria-label="Editar"><Pencil size={18} /></button>
                                                                   <button onClick={() => handleDeleteRequest(sale.id)} className="h-10 rounded-md bg-status-danger/10 text-status-danger-soft flex items-center justify-center border border-status-danger/10 active:scale-95 transition-all hover:bg-status-danger/20" title="Eliminar" aria-label="Eliminar"><Trash2 size={18} /></button>
                                                               </div>
                                                           </div>
@@ -501,7 +501,7 @@ const SaleDetailPage: React.FC<SaleDetailPageProps> = ({ isOpen, group, onClose,
                                     />
                                 </div>
                             </div>
-                            <button onClick={submitFailReport} disabled={!failNote.trim() || !failingSale} className="w-full h-[52px] bg-status-warning text-black rounded-md font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition-all">
+                            <button onClick={submitFailReport} disabled={!failNote.trim() || !failingSale} className="w-full h-[52px] bg-status-warning text-on-bright rounded-md font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition-all">
                                 <AlertOctagon size={18} /> Confirmar reporte
                             </button>
                         </motion.div>

@@ -10,7 +10,12 @@
     "preview": "vite preview",
     "android:sync": "vite build && cap sync android",
     "android:open": "cap open android",
-    "android:run": "vite build && cap sync android && cap run android"
+    "android:run": "vite build && cap sync android && cap run android",
+    "audit:design": "node scripts/audit-design-tokens.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "brand:sync": "node scripts/brand-sync.mjs",
+    "design:lab": "vite --open /design-system.html",
+    "verify:design": "npm run audit:design && npm run check:contrast && node scripts/brand-sync.mjs --check"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.2",

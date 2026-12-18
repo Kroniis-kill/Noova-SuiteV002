@@ -262,7 +262,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
                 className={`bg-surface-zinc rounded-xl p-3 border flex flex-col justify-between gap-3 min-h-[92px] min-w-0 text-left active:scale-[0.99] transition-all group ${clientChanged ? 'border-brand-primary/40' : 'border-hairline'}`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white text-caption font-bold shrink-0 border border-border-subtle">
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-on-brand text-caption font-bold shrink-0 border border-border-subtle">
                     {(selectedClient?.name || '?').substring(0, 2).toUpperCase()}
                   </div>
                   <ChevronDown size={16} className="text-text-faint group-hover:text-text-primary shrink-0 mt-2" />
@@ -414,7 +414,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
                     if (!e.target.value) return;
                     setFormData({ ...formData, date: new Date(e.target.value).toISOString() });
                   }}
-                  className={`${CLEAN_INPUT} h-6 text-left !text-[13px] font-semibold text-text-secondary [&::-webkit-date-and-time-value]:text-left`}
+                  className={`${CLEAN_INPUT} h-6 text-left !text-body-sm font-semibold text-text-secondary [&::-webkit-date-and-time-value]:text-left`}
                 />
               </div>
               <ArrowRight size={14} className="text-text-faint shrink-0" />
@@ -425,7 +425,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
                   aria-label="Fecha de vencimiento"
                   value={endDate}
                   onChange={e => setFormData({ ...formData, expiryDate: e.target.value })}
-                  className={`${CLEAN_INPUT} h-6 text-right !text-[13px] font-semibold text-brand-primary-hi [&::-webkit-date-and-time-value]:text-right`}
+                  className={`${CLEAN_INPUT} h-6 text-right !text-body-sm font-semibold text-brand-primary-hi [&::-webkit-date-and-time-value]:text-right`}
                 />
               </div>
             </div>
@@ -450,7 +450,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
                 <span className="block text-tiny text-text-disabled">El cliente ya pagó. Yo renuevo la cuenta.</span>
               </div>
               <span className={`relative w-10 h-6 rounded-full shrink-0 transition-colors ${isPrepaid ? 'bg-brand-primary' : 'bg-surface-4'}`}>
-                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all ${isPrepaid ? 'left-[18px]' : 'left-0.5'}`} />
+                <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-switch-thumb transition-all ${isPrepaid ? 'left-[18px]' : 'left-0.5'}`} />
               </span>
             </button>
 
@@ -478,7 +478,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
                     aria-label="Próxima renovación de la cuenta"
                     value={dateOnly(formData.renewalDate)}
                     onChange={e => { if (e.target.value) setFormData({ ...formData, renewalDate: e.target.value }); }}
-                    className={`${CLEAN_INPUT} h-7 text-left !text-[14px] font-semibold text-brand-primary-hi [&::-webkit-date-and-time-value]:text-left`}
+                    className={`${CLEAN_INPUT} h-7 text-left !text-body font-semibold text-brand-primary-hi [&::-webkit-date-and-time-value]:text-left`}
                   />
                 </div>
                 <div className="flex items-start gap-2 px-1">
@@ -525,7 +525,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
           return (
             <div className={`p-4 rounded-xl border mb-2 flex items-center justify-between transition-all ${c.isBlocked ? 'bg-status-danger/10 border-status-danger/20 opacity-50' : isCurrent ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-surface-1 border-hairline hover:bg-surface-zinc active:scale-[0.98]'}`}>
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white text-sm font-bold shadow-lg border border-border-subtle shrink-0">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-on-brand text-sm font-bold shadow-lg border border-border-subtle shrink-0">
                   {c.name.substring(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0">
@@ -545,7 +545,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
 
       {/* SELECTOR DE CUENTA */}
       {isAccountSearchOpen && createPortal(
-        <div ref={accountSearchRef} role="dialog" aria-modal="true" aria-label="Cambiar cuenta" tabIndex={-1} style={{ zIndex: accountSearchZ }} className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-end md:items-center justify-center p-4 outline-none" onClick={closeAccountSearch}>
+        <div ref={accountSearchRef} role="dialog" aria-modal="true" aria-label="Cambiar cuenta" tabIndex={-1} style={{ zIndex: accountSearchZ }} className="fixed inset-0 bg-scrim/80 backdrop-blur-md flex items-end md:items-center justify-center p-4 outline-none" onClick={closeAccountSearch}>
           <motion.div 
             initial={{ opacity: 0, scale: 0.95, y: 20 }} 
             animate={{ opacity: 1, scale: 1, y: 0 }} 
@@ -581,7 +581,7 @@ const EditSaleModal: React.FC<EditSaleModalProps> = ({ isOpen, onClose, sale, zI
                       setFormData({ ...formData, accountId: acc.id });
                       closeAccountSearch();
                     }}
-                    className={`w-full p-3 rounded-xl flex items-center gap-3 border transition-all ${isSelected ? 'bg-brand-primary/10 border-brand-primary/30' : 'border-transparent hover:bg-[rgb(var(--fg-rgb))]/5'}`}
+                    className={`w-full p-3 rounded-xl flex items-center gap-3 border transition-all ${isSelected ? 'bg-brand-primary/10 border-brand-primary/30' : 'border-transparent hover:bg-tint/5'}`}
                   >
                     <div className={`w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-status-success' : 'bg-status-danger'}`} />
                     <div className="text-left min-w-0 flex-1">

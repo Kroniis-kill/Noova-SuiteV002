@@ -3,11 +3,12 @@ import React from 'react';
 import { AdminAnalyticsData } from '../../../types/adminTypes';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
+import { cssColor } from '../../../theme/tokens';
 interface AnalyticsDashboardProps {
   data: AdminAnalyticsData;
 }
 
-const COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b'];
+const COLORS = [cssColor('accent-indigo'), cssColor('accent-violet'), cssColor('accent-pink'), cssColor('status-success'), cssColor('status-warning')];
 
 export const AnalyticsCharts: React.FC<AnalyticsDashboardProps> = ({ data }) => {
   const planData = Object.entries(data.byPlan).map(([name, value]) => ({ name, value }));
@@ -26,7 +27,7 @@ export const AnalyticsCharts: React.FC<AnalyticsDashboardProps> = ({ data }) => 
                       cy="50%"
                       innerRadius={60}
                       outerRadius={80}
-                      fill="#8884d8"
+                      fill={cssColor('brand-primary')}
                       paddingAngle={5}
                       dataKey="value"
                    >
@@ -36,7 +37,7 @@ export const AnalyticsCharts: React.FC<AnalyticsDashboardProps> = ({ data }) => 
                    </Pie>
                    <Tooltip 
                       contentStyle={{ backgroundColor: 'rgb(var(--surface-2))', borderColor: 'rgb(var(--fg-rgb) / 0.1)', borderRadius: '12px' }}
-                      itemStyle={{ color: '#fff' }}
+                      itemStyle={{ color: cssColor('tooltip-text') }}
                    />
                 </PieChart>
              </ResponsiveContainer>
@@ -57,12 +58,12 @@ export const AnalyticsCharts: React.FC<AnalyticsDashboardProps> = ({ data }) => 
           <div className="h-[250px] w-full relative">
              <ResponsiveContainer width="99%" height="100%">
                 <BarChart data={data.registrationsByMonth}>
-                   <XAxis dataKey="name" stroke="#52525b" fontSize={10} tickLine={false} axisLine={false} />
+                   <XAxis dataKey="name" stroke={cssColor('chart-axis')} fontSize={10} tickLine={false} axisLine={false} />
                    <Tooltip 
                       cursor={{fill: 'rgb(var(--fg-rgb) / 0.06)'}}
                       contentStyle={{ backgroundColor: 'rgb(var(--surface-2))', borderColor: 'rgb(var(--fg-rgb) / 0.1)', borderRadius: '12px' }}
                    />
-                   <Bar dataKey="count" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                   <Bar dataKey="count" fill={cssColor('accent-indigo')} radius={[4, 4, 0, 0]} />
                 </BarChart>
              </ResponsiveContainer>
           </div>

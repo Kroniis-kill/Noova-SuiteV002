@@ -57,13 +57,13 @@ export const calculateOccupancy = (account: Account): number => {
 export const getStatusColor = (status: string | undefined) => {
   const s = status || 'activa';
   switch (s) {
-    case 'activa': return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20';
-    case 'por_vencer': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
-    case 'vencida': return 'text-red-400 bg-red-400/10 border-red-400/20';
-    case 'inactiva': return 'text-text-muted bg-zinc-500/10 border-zinc-500/20';
-    case 'fallando': return 'text-orange-400 bg-orange-500/20 border-orange-500/40 shadow-[0_0_10px_rgba(249,115,22,0.1)]';
-    case 'trash': return 'text-text-disabled bg-zinc-800/50 border-zinc-700';
-    default: return 'text-text-muted bg-zinc-500/10 border-zinc-500/20';
+    case 'activa': return 'text-status-success-soft bg-status-success/10 border-status-success/20';
+    case 'por_vencer': return 'text-status-warning-soft bg-status-warning/10 border-status-warning/20';
+    case 'vencida': return 'text-status-danger-soft bg-status-danger/10 border-status-danger/20';
+    case 'inactiva': return 'text-text-muted bg-status-neutral/10 border-status-neutral/20';
+    case 'fallando': return 'text-status-expiring-soft bg-status-expiring/20 border-status-expiring/40 shadow-[0_0_10px_rgb(var(--status-expiring)/0.1)]';
+    case 'trash': return 'text-text-disabled bg-surface-4/50 border-border-strong';
+    default: return 'text-text-muted bg-status-neutral/10 border-status-neutral/20';
   }
 };
 

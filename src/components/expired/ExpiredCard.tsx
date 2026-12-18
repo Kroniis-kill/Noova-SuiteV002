@@ -22,7 +22,7 @@ const ExpiredCard: React.FC<ExpiredCardProps> = ({ sales, client, settings, onRe
   const firstSale = sales[0];
   const daysRemaining = getDaysRemaining(firstSale.expiryDate);
   
-  let statusConfig = { label: `${daysRemaining}d`, color: 'text-text-muted', border: 'border-border-subtle', bg: 'bg-[rgb(var(--fg-rgb))]/5' };
+  let statusConfig = { label: `${daysRemaining}d`, color: 'text-text-muted', border: 'border-border-subtle', bg: 'bg-tint/5' };
   
   if (daysRemaining < 0) {
      statusConfig = { label: 'Vencido', color: 'text-status-danger-soft', border: 'border-status-danger/30', bg: 'bg-status-danger/10' };
@@ -59,7 +59,7 @@ const ExpiredCard: React.FC<ExpiredCardProps> = ({ sales, client, settings, onRe
         <div className={`absolute left-0 top-0 bottom-0 w-0.5 ${gridStatus.indicator}`} />
 
         <div className="flex justify-between items-center w-full px-0.5">
-          <div className="flex items-center gap-1 text-micro text-text-disabled font-medium bg-[rgb(var(--fg-rgb))]/[0.03] px-1.5 py-0.5 rounded-md">
+          <div className="flex items-center gap-1 text-micro text-text-disabled font-medium bg-tint/[0.03] px-1.5 py-0.5 rounded-md">
             <Layers size={10} strokeWidth={3} />
             <span>{sales.length}</span>
           </div>
@@ -92,7 +92,7 @@ const ExpiredCard: React.FC<ExpiredCardProps> = ({ sales, client, settings, onRe
             <button
               aria-label="Enviar recordatorio por WhatsApp"
               onClick={handleWhatsApp}
-              className="tap-44 w-8 h-8 rounded-full border bg-brand-whatsapp border-brand-whatsapp text-black shadow-glow-sm flex items-center justify-center transition-all active:scale-90"
+              className="tap-44 w-8 h-8 rounded-full border bg-brand-whatsapp border-brand-whatsapp text-on-bright shadow-glow-sm flex items-center justify-center transition-all active:scale-90"
             >
               <BellRing size={12} fill="currentColor" />
             </button>
@@ -121,7 +121,7 @@ const ExpiredCard: React.FC<ExpiredCardProps> = ({ sales, client, settings, onRe
           <div className="relative shrink-0">
              <Avatar name={client.name} size={40} className="rounded-sm shadow-sm border border-hairline" />
              {sales.length > 1 && (
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-brand-primary rounded-full border-2 border-surface-1 flex items-center justify-center text-nano font-bold text-white">
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-brand-primary rounded-full border-2 border-surface-1 flex items-center justify-center text-nano font-bold text-on-brand">
                    {sales.length}
                 </div>
              )}

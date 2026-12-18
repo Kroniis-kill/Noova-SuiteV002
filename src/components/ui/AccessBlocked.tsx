@@ -19,8 +19,8 @@ const AccessBlocked: React.FC = () => {
     <div className="fixed inset-0 z-lockout bg-bg flex flex-col items-center justify-center p-6 text-center font-sans overflow-hidden">
         
         {/* Background Effects */}
-        <div className="absolute top-[-20%] left-[-20%] w-[600px] h-[600px] bg-red-600/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-[-20%] right-[-20%] w-[600px] h-[600px] bg-orange-600/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-[-20%] left-[-20%] w-[600px] h-[600px] bg-status-danger/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-[-20%] right-[-20%] w-[600px] h-[600px] bg-status-expiring/10 rounded-full blur-[120px] pointer-events-none" />
 
         <motion.div 
            initial={{ opacity: 0, scale: 0.9 }}
@@ -30,7 +30,7 @@ const AccessBlocked: React.FC = () => {
         >
             <div className="mb-6 relative">
                  <div className="absolute inset-0 bg-status-danger/20 blur-[40px] rounded-full" />
-                 <div className="w-24 h-24 rounded-xl bg-gradient-to-br from-surface-3 to-black border border-border-subtle flex items-center justify-center shadow-2xl relative z-10">
+                 <div className="w-24 h-24 rounded-xl bg-gradient-to-br from-surface-3 to-surface-sunken border border-border-subtle flex items-center justify-center shadow-2xl relative z-10">
                      <Lock size={40} className="text-status-danger" />
                  </div>
                  <div className="absolute -top-2 -right-2 w-10 h-10 bg-status-danger rounded-full flex items-center justify-center border-4 border-surface-1 z-20">
@@ -46,14 +46,14 @@ const AccessBlocked: React.FC = () => {
             <div className="w-full space-y-3">
                 <button 
                   onClick={handleSupport}
-                  className="w-full h-[56px] rounded-md bg-gradient-to-r from-status-danger to-status-expiring text-white font-bold text-sm shadow-[0_0_30px_-10px_rgba(239,68,68,0.5)] flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all"
+                  className="w-full h-[56px] rounded-md bg-gradient-to-r from-status-danger to-status-expiring text-on-brand font-bold text-sm shadow-[0_0_30px_-10px_rgb(var(--status-danger)/0.5)] flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all"
                 >
                     <MessageCircle size={18} /> Solicitar Activación
                 </button>
                 
                 <button 
                   onClick={logout}
-                  className="w-full h-[48px] rounded-md bg-[rgb(var(--fg-rgb))]/5 border border-hairline text-text-muted font-semibold text-xs hover:text-text-primary hover:bg-[rgb(var(--fg-rgb))]/10 transition-all"
+                  className="w-full h-[48px] rounded-md bg-tint/5 border border-hairline text-text-muted font-semibold text-xs hover:text-text-primary hover:bg-tint/10 transition-all"
                 >
                     Cerrar Sesión
                 </button>

@@ -6,6 +6,7 @@ import { User, Send, Phone, Check, Palette, Star } from 'lucide-react';
 import { generateUUID } from '../../utils/uuid';
 import { getLocalDateISO } from '../../utils/contactosUtils';
 
+import { ENTITY_COLORS, DEFAULT_ENTITY_COLOR } from '../../theme/palette';
 interface ProviderModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -17,7 +18,7 @@ const ProviderModal: React.FC<ProviderModalProps> = ({ isOpen, onClose, onSubmit
   const [name, setName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [telegram, setTelegram] = useState('');
-  const [color, setColor] = useState('#6366f1');
+  const [color, setColor] = useState<string>(DEFAULT_ENTITY_COLOR);
   const [qualityScore, setQualityScore] = useState(5);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ const ProviderModal: React.FC<ProviderModalProps> = ({ isOpen, onClose, onSubmit
         setName('');
         setWhatsapp('');
         setTelegram('');
-        setColor('#6366f1');
+        setColor(DEFAULT_ENTITY_COLOR);
         setQualityScore(5);
       }
     }
@@ -55,7 +56,7 @@ const ProviderModal: React.FC<ProviderModalProps> = ({ isOpen, onClose, onSubmit
   const styles = {
     label: "text-tiny font-semibold text-text-disabled uppercase tracking-wider mb-2 block ml-1",
     inputContainer: "relative flex items-center bg-surface-sunken border border-border-subtle rounded-md h-[52px] transition-all focus-within:border-brand-primary/60 focus-within:ring-1 focus-within:ring-brand-primary/30",
-    input: "w-full h-full bg-transparent text-[14px] text-text-primary placeholder:text-text-disabled px-4 outline-none font-medium rounded-md",
+    input: "w-full h-full bg-transparent text-body text-text-primary placeholder:text-text-disabled px-4 outline-none font-medium rounded-md",
     iconLeft: "pl-12",
     iconElement: "absolute left-4 text-text-disabled pointer-events-none",
   };
@@ -127,12 +128,12 @@ const ProviderModal: React.FC<ProviderModalProps> = ({ isOpen, onClose, onSubmit
           <div>
              <label className={styles.label}><Palette size={12} className="inline mr-1 mb-0.5"/> Color Identificador</label>
              <div className="bg-surface-sunken rounded-xl p-4 flex gap-4 overflow-x-auto no-scrollbar border border-border-subtle">
-                {['#6366f1', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#3b82f6', '#f43f5e', '#06b6d4'].map(c => (
+                {ENTITY_COLORS.map(c => (
                    <button
                      key={c}
                      type="button"
                      onClick={() => setColor(c)}
-                     className={`w-10 h-10 rounded-full border-2 transition-all shrink-0 ${color === c ? 'border-white scale-110 shadow-lg' : 'border-transparent opacity-60 hover:opacity-100'}`}
+                     className={`w-10 h-10 rounded-full border-2 transition-all shrink-0 ${color === c ? 'border-text-primary scale-110 shadow-lg' : 'border-transparent opacity-60 hover:opacity-100'}`}
                      style={{ backgroundColor: c }}
                    />
                 ))}

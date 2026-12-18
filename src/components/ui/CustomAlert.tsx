@@ -36,7 +36,7 @@ const CustomAlert: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/10 backdrop-blur-[2px] z-alert-overlay lg:hidden"
+            className="fixed inset-0 bg-scrim/10 backdrop-blur-[2px] z-alert-overlay lg:hidden"
             onClick={closeAlert}
           />
           
@@ -54,7 +54,7 @@ const CustomAlert: React.FC = () => {
             >
               <div className="relative z-10 flex flex-col">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="p-2.5 bg-[rgb(var(--fg-rgb))]/5 rounded-2xl border border-hairline shadow-inner shrink-0">
+                  <div className="p-2.5 bg-tint/5 rounded-2xl border border-hairline shadow-inner shrink-0">
                     {getIcon()}
                   </div>
                   <h3 id="custom-alert-title" className={`text-lg font-bold tracking-tight leading-tight ${getTitleColor()}`}>

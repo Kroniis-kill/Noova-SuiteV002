@@ -146,16 +146,16 @@ const MovementDetailModal: React.FC<{ isOpen: boolean; onClose: () => void; move
                     <div className="grid grid-cols-2 gap-4 pt-2">
                         <div>
                             <span className="text-text-disabled text-xs font-semibold uppercase block mb-1">Fecha</span>
-                            <span className="text-text-primary text-sm font-mono bg-[rgb(var(--fg-rgb))]/5 px-2 py-1 rounded-md">{date.toLocaleDateString()}</span>
+                            <span className="text-text-primary text-sm font-mono bg-tint/5 px-2 py-1 rounded-md">{date.toLocaleDateString()}</span>
                         </div>
                         <div>
                             <span className="text-text-disabled text-xs font-semibold uppercase block mb-1">Hora</span>
-                            <span className="text-text-primary text-sm font-mono bg-[rgb(var(--fg-rgb))]/5 px-2 py-1 rounded-md">{date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
+                            <span className="text-text-primary text-sm font-mono bg-tint/5 px-2 py-1 rounded-md">{date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
                         </div>
                     </div>
                     <div className="flex justify-between items-center pt-2">
                         <span className="text-text-disabled text-xs font-semibold uppercase">Método</span>
-                        <span className="text-text-primary text-xs font-semibold bg-[rgb(var(--fg-rgb))]/10 px-3 py-1 rounded-full capitalize">{movement.paymentMethod || 'Manual'}</span>
+                        <span className="text-text-primary text-xs font-semibold bg-tint/10 px-3 py-1 rounded-full capitalize">{movement.paymentMethod || 'Manual'}</span>
                     </div>
                 </div>
                 <button onClick={onClose} className="w-full py-3.5 bg-surface-1 border border-border-subtle rounded-md text-text-muted font-semibold text-xs hover:text-text-primary transition-colors active:scale-95 shadow-sm">
@@ -411,14 +411,14 @@ const DashboardDesktop: React.FC = () => {
     stock: { label: 'Stock', icon: Search, color: 'text-status-success', onClick: openStockFinder },
     services: { label: 'Servicios', icon: Layers, color: 'text-status-info-soft', onClick: () => setIsServiceModalOpen(true) },
     expired: { label: 'Vencidas', icon: AlertOctagon, color: 'text-status-danger-soft', onClick: () => setView('expired') },
-    add_client: { label: 'Cliente', icon: UserPlus, color: 'text-indigo-400', onClick: () => setIsClientModalOpen(true) },
+    add_client: { label: 'Cliente', icon: UserPlus, color: 'text-accent-indigo-soft', onClick: () => setIsClientModalOpen(true) },
     add_reseller: { label: 'Revendedor', icon: Briefcase, color: 'text-status-warning-soft', onClick: () => setIsResellerModalOpen(true) },
-    add_provider: { label: 'Proveedor', icon: Truck, color: 'text-cyan-400', onClick: () => setIsProviderModalOpen(true) },
+    add_provider: { label: 'Proveedor', icon: Truck, color: 'text-accent-cyan-soft', onClick: () => setIsProviderModalOpen(true) },
     agenda: { label: 'Agenda', icon: ClipboardList, color: 'text-status-danger-soft', onClick: () => setView('agenda') },
     trash: { label: 'Papelera', icon: Trash2, color: 'text-text-disabled', onClick: () => setView('trash') },
-    reports: { label: 'Reportes', icon: BarChart3, color: 'text-purple-400', onClick: () => setView('reports') },
+    reports: { label: 'Reportes', icon: BarChart3, color: 'text-accent-purple-soft', onClick: () => setView('reports') },
     refund: { label: 'Reembolso', icon: Calculator, color: 'text-status-warning-soft', onClick: () => setView('refund') },
-    inventory: { label: 'Inventario', icon: Package, color: 'text-indigo-400', onClick: () => setView('inventory') },
+    inventory: { label: 'Inventario', icon: Package, color: 'text-accent-indigo-soft', onClick: () => setView('inventory') },
     sales: { label: 'Ventas', icon: Store, color: 'text-status-success', onClick: () => setView('sales') },
     contacts: { label: 'Contactos', icon: Users, color: 'text-status-info-soft', onClick: () => setView('contacts') },
     settings: { label: 'Ajustes', icon: Settings, color: 'text-text-disabled', onClick: () => setView('settings') },
@@ -492,7 +492,7 @@ const DashboardDesktop: React.FC = () => {
                   <p className={`${SECTION_LABEL} flex items-center gap-1.5`}><PiggyBank size={12} className="text-brand-primary" /> Balance total</p>
                   <div className="flex items-baseline gap-1.5 mt-2">
                     <span className="text-xs font-bold text-text-faint">{settings.currency}</span>
-                    <h2 className="text-[26px] font-black tracking-tight leading-none">
+                    <h2 className="text-display-sm font-black tracking-tight leading-none">
                       {showBalance ? formatMoney(walletStats.totalMain).split('.')[0] : '•••••'}
                       <span className="text-sm text-text-disabled opacity-60">.{showBalance ? formatMoney(walletStats.totalMain).split('.')[1] : '••'}</span>
                     </h2>
@@ -507,7 +507,7 @@ const DashboardDesktop: React.FC = () => {
                 <button
                   onClick={toggleBalance}
                   aria-label={showBalance ? 'Ocultar balance' : 'Mostrar balance'}
-                  className="tap-44 w-7 h-7 rounded-full bg-[rgb(var(--fg-rgb))]/[0.04] border border-border-subtle flex items-center justify-center text-text-disabled hover:text-text-primary transition-colors"
+                  className="tap-44 w-7 h-7 rounded-full bg-tint/[0.04] border border-border-subtle flex items-center justify-center text-text-disabled hover:text-text-primary transition-colors"
                 >
                   {showBalance ? <Eye size={14} /> : <EyeOff size={14} />}
                 </button>
@@ -532,7 +532,7 @@ const DashboardDesktop: React.FC = () => {
                     <div className="w-6 h-6 rounded-md bg-status-success/10 text-status-success-soft flex items-center justify-center"><TrendingUp size={12} strokeWidth={2.5} /></div>
                     <span className="text-xs text-text-muted font-medium">Ventas</span>
                   </div>
-                  <span className="text-micro font-semibold px-1.5 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-disabled">Este mes</span>
+                  <span className="text-micro font-semibold px-1.5 py-0.5 rounded-full bg-tint/5 text-text-disabled">Este mes</span>
                 </div>
                 <div className="mt-2">
                   <p className="text-lg font-black tracking-tight leading-none"><span className="text-micro text-text-disabled font-bold mr-1">{settings.currency}</span>{formatMoney(salesThisMonth)}</p>
@@ -544,16 +544,16 @@ const DashboardDesktop: React.FC = () => {
               <div className={`${CARD} p-3.5 flex flex-col justify-between`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-6 h-6 rounded-md bg-rose-500/10 text-rose-400 flex items-center justify-center"><TrendingDown size={12} strokeWidth={2.5} /></div>
+                    <div className="w-6 h-6 rounded-md bg-accent-rose/10 text-accent-rose-soft flex items-center justify-center"><TrendingDown size={12} strokeWidth={2.5} /></div>
                     <span className="text-xs text-text-muted font-medium">Gastos</span>
                   </div>
-                  <span className="text-micro font-semibold px-1.5 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-disabled">Este mes</span>
+                  <span className="text-micro font-semibold px-1.5 py-0.5 rounded-full bg-tint/5 text-text-disabled">Este mes</span>
                 </div>
                 <div className="mt-2">
                   <p className="text-lg font-black tracking-tight leading-none"><span className="text-micro text-text-disabled font-bold mr-1">{settings.currency}</span>{formatMoney(financeStats.expense)}</p>
                   <p className="text-tiny text-text-disabled mt-1">{financeStats.expenseCount} {financeStats.expenseCount === 1 ? 'movimiento' : 'movimientos'}</p>
                 </div>
-                <MiniBars data={expenseSeries} className="text-rose-400 mt-1.5" />
+                <MiniBars data={expenseSeries} className="text-accent-rose-soft mt-1.5" />
               </div>
 
               <div className={`${CARD} p-3.5 flex flex-col justify-between`}>
@@ -569,7 +569,7 @@ const DashboardDesktop: React.FC = () => {
                   <p className="text-tiny text-text-disabled mt-1">Ingresos − costos − retiros</p>
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5">
-                  <div className="flex-1 h-1 rounded-full bg-[rgb(var(--fg-rgb))]/[0.06] overflow-hidden"><div className={`h-full rounded-full ${profitUi.bar}`} style={{ width: `${profitMargin}%` }} /></div>
+                  <div className="flex-1 h-1 rounded-full bg-tint/[0.06] overflow-hidden"><div className={`h-full rounded-full ${profitUi.bar}`} style={{ width: `${profitMargin}%` }} /></div>
                   <span className="text-micro text-text-disabled font-semibold shrink-0">Margen {profitMargin}%</span>
                 </div>
               </div>
@@ -600,7 +600,7 @@ const DashboardDesktop: React.FC = () => {
                       onClick={() => { haptic('nav'); action.onClick(); }}
                       className="h-[60px] rounded-lg bg-surface-sunken border border-hairline flex flex-col items-center justify-center gap-1 text-text-disabled hover:text-text-primary hover:border-border-strong active:scale-95 transition-all group"
                     >
-                      <div className={`w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/[0.04] flex items-center justify-center transition-transform group-hover:scale-105 ${action.color}`}>
+                      <div className={`w-6 h-6 rounded-md bg-tint/[0.04] flex items-center justify-center transition-transform group-hover:scale-105 ${action.color}`}>
                         <action.icon size={13} strokeWidth={2.5} />
                       </div>
                       <span className="text-tiny font-semibold">{action.label}</span>
@@ -639,14 +639,14 @@ const DashboardDesktop: React.FC = () => {
                     <button
                       key={mov.id}
                       onClick={() => setSelectedMovement(mov)}
-                      className="w-full grid grid-cols-[32px_minmax(0,1fr)_88px_92px_88px] gap-2 items-center px-3.5 py-2 border-t border-hairline text-left hover:bg-[rgb(var(--fg-rgb))]/[0.02] transition-colors"
+                      className="w-full grid grid-cols-[32px_minmax(0,1fr)_88px_92px_88px] gap-2 items-center px-3.5 py-2 border-t border-hairline text-left hover:bg-tint/[0.02] transition-colors"
                     >
                       <div className={`w-6 h-6 rounded-full flex items-center justify-center ${isIncome ? 'bg-status-success/10 text-status-success-soft' : 'bg-status-danger/10 text-status-danger-soft'}`}>
                         {isIncome ? <ArrowUpRight size={11} /> : <ArrowDownRight size={11} />}
                       </div>
                       <span className="text-xs font-semibold truncate">{mov.description || 'Movimiento'}</span>
                       <span className="text-tiny text-text-disabled">{new Date(mov.date).toLocaleDateString()}</span>
-                      <span><span className="text-micro font-semibold px-1.5 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-muted capitalize">{mov.paymentMethod || 'Manual'}</span></span>
+                      <span><span className="text-micro font-semibold px-1.5 py-0.5 rounded-full bg-tint/5 text-text-muted capitalize">{mov.paymentMethod || 'Manual'}</span></span>
                       <span className="text-right">
                         <span className={`block text-xs font-bold ${isIncome ? 'text-status-success-soft' : 'text-status-danger-soft'}`}>{isIncome ? '+' : '-'}{formatMoney(mov.amount)}</span>
                         <span className="block text-micro text-text-faint font-semibold">{mov.currency}</span>
@@ -703,7 +703,7 @@ const DashboardDesktop: React.FC = () => {
                           <p className="text-tiny text-text-disabled truncate mt-0.5">{sale.serviceName}</p>
                         </div>
                         <span className={`text-micro font-bold px-1.5 py-0.5 rounded-full shrink-0 ${pill.cls}`}>{pill.label}</span>
-                        <button onClick={() => openRenew(sale)} aria-label={`Renovar ${sale.serviceName}`} className="tap-44 w-6 h-6 rounded-lg bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 text-brand-primary-hi flex items-center justify-center transition-all active:scale-90 shrink-0">
+                        <button onClick={() => openRenew(sale)} aria-label={`Renovar ${sale.serviceName}`} className="tap-44 w-6 h-6 rounded-lg bg-tint/5 hover:bg-tint/10 text-brand-primary-hi flex items-center justify-center transition-all active:scale-90 shrink-0">
                           <CalendarClock size={12} />
                         </button>
                       </div>
@@ -734,7 +734,7 @@ const DashboardDesktop: React.FC = () => {
                           <span className="font-medium group-hover:text-text-primary transition-colors truncate pr-2">{s.name}</span>
                           <span className="font-bold text-status-success-soft shrink-0">{s.totalFree} {s.totalFree === 1 ? 'cupo' : 'cupos'}</span>
                         </div>
-                        <div className="h-1 rounded-full bg-[rgb(var(--fg-rgb))]/[0.06] overflow-hidden">
+                        <div className="h-1 rounded-full bg-tint/[0.06] overflow-hidden">
                           <div className="h-full rounded-full bg-status-success" style={{ width: `${(s.totalFree / stockData[0].totalFree) * 100}%` }} />
                         </div>
                       </button>
@@ -829,7 +829,7 @@ const DashboardDesktop: React.FC = () => {
                 <button
                   onClick={() => { navigator.clipboard.writeText(`📧 ${acc.email}\n🔑 ${acc.password}`); showToast('Credenciales copiadas', 'success'); }}
                   aria-label="Copiar credenciales"
-                  className="tap-44 w-9 h-9 flex items-center justify-center bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 rounded-lg text-text-disabled hover:text-text-primary transition-all active:scale-90 shrink-0"
+                  className="tap-44 w-9 h-9 flex items-center justify-center bg-tint/5 hover:bg-tint/10 rounded-lg text-text-disabled hover:text-text-primary transition-all active:scale-90 shrink-0"
                 >
                   <Copy size={15} />
                 </button>

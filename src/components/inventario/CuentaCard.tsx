@@ -32,9 +32,9 @@ const CuentaCard: React.FC<CuentaCardProps> = React.memo(({ account, onClick, is
   let statusBorder = 'bg-status-success'; 
 
   if (isPaused) { 
-      statusColor = 'bg-zinc-500/10 text-text-muted border-zinc-500/20'; 
+      statusColor = 'bg-status-neutral/10 text-text-muted border-status-neutral/20'; 
       statusText = 'Pausada'; 
-      statusBorder = 'bg-zinc-500';
+      statusBorder = 'bg-status-neutral';
   }
   else if (isFailing) {
       statusColor = 'bg-status-expiring/10 text-status-expiring-soft border-status-expiring/20';
@@ -49,7 +49,7 @@ const CuentaCard: React.FC<CuentaCardProps> = React.memo(({ account, onClick, is
   else if (isToday) {
       statusColor = 'bg-status-danger/20 text-status-danger border-status-danger/40 animate-pulse';
       statusText = 'Vence Hoy';
-      statusBorder = 'bg-red-600';
+      statusBorder = 'bg-status-danger';
   }
   else if (isWarning) { 
       statusColor = 'bg-status-warning/10 text-status-warning-soft border-status-warning/20'; 

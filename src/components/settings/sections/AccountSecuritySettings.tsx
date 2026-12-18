@@ -102,7 +102,7 @@ export const AccountSecuritySettings = () => {
                      <div className={`w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-brand-primary to-brand-accent shadow-glow`}>
                          <Avatar name={name} image={previewAvatar} size="100%" className="rounded-full w-full h-full border-4 border-surface-1" />
                      </div>
-                     {isAdmin && <div className="absolute bottom-0 right-0 bg-status-warning-soft text-black text-micro font-bold px-2 py-0.5 rounded-pill border-2 border-surface-1">ADMIN</div>}
+                     {isAdmin && <div className="absolute bottom-0 right-0 bg-status-warning-soft text-on-bright text-micro font-bold px-2 py-0.5 rounded-pill border-2 border-surface-1">ADMIN</div>}
                  </div>
 
                  <div className="space-y-4 text-left mt-2">
@@ -140,7 +140,7 @@ export const AccountSecuritySettings = () => {
                          <input aria-label="Correo Electrónico" value={user?.email} disabled className={`${styles.input} opacity-50 cursor-not-allowed`} />
                      </div>
 
-                     <button onClick={handleProfileUpdate} className="w-full h-[48px] bg-surface-sunken border border-border-subtle hover:bg-[rgb(var(--fg-rgb))]/10 text-text-primary rounded-md font-semibold text-xs transition-all active:scale-[0.98]">
+                     <button onClick={handleProfileUpdate} className="w-full h-[48px] bg-surface-sunken border border-border-subtle hover:bg-tint/10 text-text-primary rounded-md font-semibold text-xs transition-all active:scale-[0.98]">
                          Actualizar Perfil
                      </button>
                  </div>
@@ -166,17 +166,17 @@ export const AccountSecuritySettings = () => {
              <div className={styles.card}>
                  <SectionHeading icon={ImagePlus} title="Apariencia" colorClass="text-status-info-soft" />
                  <div className="grid grid-cols-3 gap-3 mt-4">
-                     {/* Estas 3 vistas previas usan colores fijos a propósito (no tokens):
+                     {/* Estas 3 vistas previas usan tokens --preview-* (fijos a propósito):
                         deben verse siempre como "una tarjeta oscura", "una tarjeta clara" y
                         "mitad y mitad", sin importar qué tema esté activo en ese momento. */}
-                     <button onClick={() => toggleTheme('dark')} className={`h-[80px] rounded-xl border flex flex-col items-center justify-center gap-2 transition-all active:scale-[0.98] bg-[#0a0a0a] text-white ${settings.theme === 'dark' ? 'border-brand-primary shadow-glow-sm' : 'border-[rgba(255,255,255,0.1)] opacity-70'}`}>
+                     <button onClick={() => toggleTheme('dark')} className={`h-[80px] rounded-xl border flex flex-col items-center justify-center gap-2 transition-all active:scale-[0.98] bg-preview-dark text-preview-dark-fg ${settings.theme === 'dark' ? 'border-brand-primary shadow-glow-sm' : 'border-preview-dark-fg/10 opacity-70'}`}>
                          <motion.div whileHover={{ scale: 1.1 }}><Moon size={20} /></motion.div> <span className="text-tiny font-semibold uppercase">Oscuro</span>
                      </button>
-                     <button onClick={() => toggleTheme('light')} className={`h-[80px] rounded-xl border flex flex-col items-center justify-center gap-2 transition-all active:scale-[0.98] bg-white text-black ${settings.theme === 'light' ? 'border-brand-primary shadow-glow-sm' : 'border-zinc-200 opacity-70'}`}>
+                     <button onClick={() => toggleTheme('light')} className={`h-[80px] rounded-xl border flex flex-col items-center justify-center gap-2 transition-all active:scale-[0.98] bg-preview-light text-preview-light-fg ${settings.theme === 'light' ? 'border-brand-primary shadow-glow-sm' : 'border-preview-light-fg/15 opacity-70'}`}>
                          <motion.div whileHover={{ scale: 1.1 }}><Sun size={20} /></motion.div> <span className="text-tiny font-semibold uppercase">Claro</span>
                      </button>
-                     <button onClick={() => toggleTheme('system')} className={`h-[80px] rounded-xl border flex flex-col items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-br from-[#0a0a0a] from-50% to-white to-50% text-white ${settings.theme === 'system' ? 'border-brand-primary shadow-glow-sm' : 'border-[rgba(255,255,255,0.1)] opacity-70'}`}>
-                         <motion.div whileHover={{ scale: 1.1 }}><Monitor size={20} className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" /></motion.div> <span className="text-tiny font-semibold uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">Sistema</span>
+                     <button onClick={() => toggleTheme('system')} className={`h-[80px] rounded-xl border flex flex-col items-center justify-center gap-2 transition-all active:scale-[0.98] bg-gradient-to-br from-preview-dark from-50% to-preview-light to-50% text-on-brand ${settings.theme === 'system' ? 'border-brand-primary shadow-glow-sm' : 'border-preview-dark-fg/10 opacity-70'}`}>
+                         <motion.div whileHover={{ scale: 1.1 }}><Monitor size={20} className="drop-shadow-[0_1px_2px_rgb(var(--shadow-rgb)/0.8)]" /></motion.div> <span className="text-tiny font-semibold uppercase drop-shadow-[0_1px_2px_rgb(var(--shadow-rgb)/0.8)]">Sistema</span>
                      </button>
                  </div>
              </div>

@@ -107,12 +107,12 @@ const OnboardingWidget: React.FC<{ onNavigate?: (view: ViewState) => void }> = (
         <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-gradient-to-r from-brand-primary to-brand-accent rounded-lg p-6 text-white relative overflow-hidden shadow-glow mb-6"
+            className="bg-gradient-to-r from-brand-primary to-brand-accent rounded-lg p-6 text-on-brand relative overflow-hidden shadow-glow mb-6"
         >
             <div className="relative z-10 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-[rgb(var(--fg-rgb))]/20 rounded-full flex items-center justify-center backdrop-blur-sm shadow-lg">
-                        <Trophy size={24} className="text-yellow-300 drop-shadow-sm" fill="currentColor" />
+                    <div className="w-12 h-12 bg-tint/20 rounded-full flex items-center justify-center backdrop-blur-sm shadow-lg">
+                        <Trophy size={24} className="text-status-warning-soft drop-shadow-sm" fill="currentColor" />
                     </div>
                     <div>
                         <h3 className="text-lg font-bold">¡Imperio Iniciado!</h3>
@@ -121,7 +121,7 @@ const OnboardingWidget: React.FC<{ onNavigate?: (view: ViewState) => void }> = (
                 </div>
                 <button 
                     onClick={handleDismiss} 
-                    className="bg-[rgb(var(--fg-rgb))]/20 hover:bg-[rgb(var(--fg-rgb))]/30 text-text-primary px-4 py-2 rounded-md text-xs font-semibold transition-colors backdrop-blur-md"
+                    className="bg-tint/20 hover:bg-tint/30 text-text-primary px-4 py-2 rounded-md text-xs font-semibold transition-colors backdrop-blur-md"
                 >
                     Continuar
                 </button>
@@ -169,10 +169,10 @@ const OnboardingWidget: React.FC<{ onNavigate?: (view: ViewState) => void }> = (
                return (
                    <div 
                      key={step.id} 
-                     className={`flex items-center justify-between p-3 rounded-md transition-all ${step.done ? 'opacity-50' : 'hover:bg-[rgb(var(--fg-rgb))]/5'}`}
+                     className={`flex items-center justify-between p-3 rounded-md transition-all ${step.done ? 'opacity-50' : 'hover:bg-tint/5'}`}
                    >
                        <div className="flex items-center gap-3.5">
-                           <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${step.done ? 'bg-status-success/20 text-status-success' : 'bg-zinc-800 text-text-disabled border border-zinc-700'}`}>
+                           <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${step.done ? 'bg-status-success/20 text-status-success' : 'bg-surface-4 text-text-disabled border border-border-strong'}`}>
                                {step.done ? <CheckCircle2 size={14} /> : <span className="text-tiny font-semibold">{idx + 1}</span>}
                            </div>
                            <div>

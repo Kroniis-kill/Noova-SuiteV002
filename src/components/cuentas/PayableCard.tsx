@@ -12,7 +12,7 @@ interface PayableCardProps {
 const PayableCard: React.FC<PayableCardProps> = ({ item, onPay, onDelete, onEdit }) => {
   
   let urgencyColor = 'text-text-disabled';
-  let urgencyBg = 'bg-zinc-500/5 border-zinc-500/10';
+  let urgencyBg = 'bg-status-neutral/5 border-status-neutral/10';
   let iconColor = 'text-status-info';
   let statusText = `${item.daysRemaining}d`;
   
@@ -34,7 +34,7 @@ const PayableCard: React.FC<PayableCardProps> = ({ item, onPay, onDelete, onEdit
 
        <div className="flex justify-between items-start pl-2">
           <div className="flex items-start gap-3 min-w-0">
-             <div className={`w-9 h-9 rounded-sm flex items-center justify-center shrink-0 border border-hairline bg-[rgb(var(--fg-rgb))]/[0.02] ${iconColor}`}>
+             <div className={`w-9 h-9 rounded-sm flex items-center justify-center shrink-0 border border-hairline bg-tint/[0.02] ${iconColor}`}>
                 {item.type === 'inventory' ? <Tag size={16} /> : <Calendar size={16} />}
              </div>
              <div className="min-w-0">
@@ -49,7 +49,7 @@ const PayableCard: React.FC<PayableCardProps> = ({ item, onPay, onDelete, onEdit
           </div>
           
           <div className="flex flex-col items-end">
-             <span className="text-[15px] font-bold text-text-primary tracking-tighter font-mono">
+             <span className="text-body-lg font-bold text-text-primary tracking-tighter font-mono">
                 {item.amount.toLocaleString()} 
              </span>
              <span className="text-nano font-black text-text-faint uppercase tracking-widest">{item.currency}</span>
@@ -57,10 +57,10 @@ const PayableCard: React.FC<PayableCardProps> = ({ item, onPay, onDelete, onEdit
        </div>
 
        <div className="flex items-center justify-end gap-2 pt-2 border-t border-hairline pl-2">
-          <button aria-label="Eliminar" onClick={() => onDelete(item.id)} className="tap-44 w-7 h-7 rounded-full bg-[rgb(var(--fg-rgb))]/[0.01] text-text-faint hover:text-status-danger-soft flex items-center justify-center transition-colors">
+          <button aria-label="Eliminar" onClick={() => onDelete(item.id)} className="tap-44 w-7 h-7 rounded-full bg-tint/[0.01] text-text-faint hover:text-status-danger-soft flex items-center justify-center transition-colors">
              <Trash2 size={13} />
           </button>
-          <button aria-label="Editar" onClick={() => onEdit(item)} className="tap-44 w-7 h-7 rounded-full bg-[rgb(var(--fg-rgb))]/[0.01] text-text-faint hover:text-text-primary flex items-center justify-center transition-colors">
+          <button aria-label="Editar" onClick={() => onEdit(item)} className="tap-44 w-7 h-7 rounded-full bg-tint/[0.01] text-text-faint hover:text-text-primary flex items-center justify-center transition-colors">
              <Edit2 size={13} />
           </button>
           <button 

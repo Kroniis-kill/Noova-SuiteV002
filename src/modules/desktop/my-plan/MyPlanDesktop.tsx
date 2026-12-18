@@ -91,13 +91,13 @@ const MyPlanDesktop: React.FC = () => {
                 
                 <div className="flex flex-col gap-6 relative z-10">
                    <div className="flex items-center gap-5">
-                      <div className={`w-20 h-20 rounded-xl flex items-center justify-center text-3xl shadow-lg border border-border-subtle ${isLifetime ? 'bg-gradient-to-br from-status-warning to-yellow-600 text-white' : isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent text-white' : 'bg-surface-4 text-text-muted'}`}>
+                      <div className={`w-20 h-20 rounded-xl flex items-center justify-center text-3xl shadow-lg border border-border-subtle ${isLifetime ? 'bg-gradient-to-br from-status-warning to-status-warning text-on-brand' : isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent text-on-brand' : 'bg-surface-4 text-text-muted'}`}>
                          {isLifetime ? <Crown size={32} fill="currentColor" /> : isPro ? <Star size={32} fill="currentColor" /> : <Zap size={32} />}
                       </div>
                       <div>
                          <div className="flex items-center gap-2 mb-1">
                             <h2 className="text-2xl font-bold text-text-primary tracking-tight">{PLAN_LABELS[currentPlan]}</h2>
-                            {isPro && <span className={`text-white text-tiny font-semibold px-2 py-0.5 rounded shadow-sm ${isLifetime ? 'bg-status-warning' : 'bg-brand-accent'}`}>{isLifetime ? 'VITALICIO' : 'PRO'}</span>}
+                            {isPro && <span className={`text-on-brand text-tiny font-semibold px-2 py-0.5 rounded shadow-sm ${isLifetime ? 'bg-status-warning' : 'bg-brand-accent'}`}>{isLifetime ? 'VITALICIO' : 'PRO'}</span>}
                          </div>
                          <div className="flex items-center gap-2 text-text-muted text-xs font-medium">
                             <span className={`w-2 h-2 rounded-full ${displaySub.is_active ? 'bg-status-success-soft shadow-dot-success' : 'bg-status-danger-soft'}`} />
@@ -122,7 +122,7 @@ const MyPlanDesktop: React.FC = () => {
                          <span className="text-text-primary font-bold text-sm">{usageClients} <span className="text-text-disabled font-normal">/ {isPro ? '∞' : limitClients}</span></span>
                       </div>
                       <div className="w-full h-2.5 bg-surface-3 rounded-full overflow-hidden border border-hairline">
-                          <div className={`h-full rounded-full transition-all duration-1000 ${isLifetime ? 'bg-gradient-to-r from-status-warning to-yellow-500' : 'bg-gradient-to-r from-brand-primary to-brand-primary-hi'}`} style={{ width: `${pctClients}%` }} />
+                          <div className={`h-full rounded-full transition-all duration-1000 ${isLifetime ? 'bg-gradient-to-r from-status-warning to-status-warning' : 'bg-gradient-to-r from-brand-primary to-brand-primary-hi'}`} style={{ width: `${pctClients}%` }} />
                       </div>
                    </div>
                 </div>
@@ -177,7 +177,7 @@ const MyPlanDesktop: React.FC = () => {
                 ) : (
                     <div className="space-y-3">
                        {invoices.map((inv) => (
-                          <div key={inv.id} className="flex justify-between items-center p-4 rounded-lg bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline hover:bg-[rgb(var(--fg-rgb))]/[0.05] transition-colors group">
+                          <div key={inv.id} className="flex justify-between items-center p-4 rounded-lg bg-tint/[0.02] border border-hairline hover:bg-tint/[0.05] transition-colors group">
                              <div>
                                 <p className="text-sm font-bold text-text-primary">{inv.plan_name}</p>
                                 <p className="text-xs text-text-disabled font-mono">{new Date(inv.created_at).toLocaleDateString()}</p>
@@ -186,7 +186,7 @@ const MyPlanDesktop: React.FC = () => {
                                 <p className="text-sm font-bold text-text-primary">${inv.amount}</p>
                                 <span className={`text-tiny uppercase font-semibold ${inv.status === 'paid' ? 'text-status-success-soft' : 'text-status-warning-soft'}`}>{inv.status}</span>
                              </div>
-                             <button aria-label="Descargar" className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-disabled hover:text-text-primary transition-colors opacity-0 group-hover:opacity-100">
+                             <button aria-label="Descargar" className="tap-44 w-8 h-8 rounded-full bg-tint/5 flex items-center justify-center text-text-disabled hover:text-text-primary transition-colors opacity-0 group-hover:opacity-100">
                                 <Download size={14} />
                              </button>
                           </div>

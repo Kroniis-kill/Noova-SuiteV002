@@ -48,9 +48,9 @@ const NotificationPermissionModal: React.FC = () => {
           {/* Icon */}
           <div className="relative mb-6">
              <div className="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-status-info to-brand-primary-hi flex items-center justify-center shadow-glow border border-border-subtle">
-                <Bell size={40} className="text-text-primary fill-white/20" />
+                <Bell size={40} className="text-text-primary fill-tint/20" />
              </div>
-             <div className="absolute -top-2 -right-2 w-8 h-8 bg-status-danger rounded-full border-[4px] border-surface-zinc flex items-center justify-center text-white font-semibold text-xs">
+             <div className="absolute -top-2 -right-2 w-8 h-8 bg-status-danger rounded-full border-[4px] border-surface-zinc flex items-center justify-center text-on-brand font-semibold text-xs">
                 1
              </div>
           </div>
@@ -66,14 +66,14 @@ const NotificationPermissionModal: React.FC = () => {
           <div className="flex flex-col gap-3 w-full">
              <button 
                onClick={handleAllow}
-               className="w-full h-[48px] rounded-md bg-gradient-to-r from-status-info to-brand-primary-hi text-white font-bold text-body-sm shadow-glow hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+               className="w-full h-[48px] rounded-md bg-gradient-to-r from-status-info to-brand-primary-hi text-on-brand font-bold text-body-sm shadow-glow hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
              >
                 Activar Ahora
              </button>
              
              <button 
                onClick={handleDismiss}
-               className="w-full h-[48px] rounded-md bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle text-text-muted font-bold text-body-sm hover:text-text-primary hover:bg-[rgb(var(--fg-rgb))]/10 transition-all"
+               className="w-full h-[48px] rounded-md bg-tint/5 border border-border-subtle text-text-muted font-bold text-body-sm hover:text-text-primary hover:bg-tint/10 transition-all"
              >
                 Quizás más tarde
              </button>

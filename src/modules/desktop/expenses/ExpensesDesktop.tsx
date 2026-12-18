@@ -34,7 +34,7 @@ const ExpensesDesktop: React.FC = () => {
        <div className="flex justify-end">
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-gradient-to-r from-brand-primary to-brand-accent text-white px-6 py-3 rounded-md font-bold text-sm shadow-glow hover:brightness-110 transition-all flex items-center gap-2 active:scale-95"
+            className="bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand px-6 py-3 rounded-md font-bold text-sm shadow-glow hover:brightness-110 transition-all flex items-center gap-2 active:scale-95"
           >
              <Plus size={18} /> Registrar Movimiento
           </button>
@@ -46,7 +46,7 @@ const ExpensesDesktop: React.FC = () => {
           </div>
           <div className="overflow-x-auto"><table className="w-full text-left min-w-[40rem]">
              <thead>
-                <tr className="bg-[rgb(var(--fg-rgb))]/[0.02] border-b border-hairline text-xs font-semibold text-text-disabled uppercase tracking-wider">
+                <tr className="bg-tint/[0.02] border-b border-hairline text-xs font-semibold text-text-disabled uppercase tracking-wider">
                    <th className="p-6 pl-8">Tipo</th>
                    <th className="p-6">Descripción</th>
                    <th className="p-6">Fecha</th>
@@ -55,9 +55,9 @@ const ExpensesDesktop: React.FC = () => {
                    <th className="p-6 text-right pr-8">Acciones</th>
                 </tr>
              </thead>
-             <tbody className="divide-y divide-[rgb(var(--fg-rgb))]/5">
+             <tbody className="divide-y divide-tint/5">
                 {allItems.map((item: any, idx) => (
-                   <tr key={idx} className="hover:bg-[rgb(var(--fg-rgb))]/[0.02] transition-colors group">
+                   <tr key={idx} className="hover:bg-tint/[0.02] transition-colors group">
                       <td className="p-6 pl-8">
                          <span className={`flex items-center gap-2 px-3 py-1 rounded-xs w-fit text-caption font-semibold uppercase border ${item.type === 'expense' ? 'bg-status-danger/10 text-status-danger-soft border-status-danger/20' : 'bg-status-expiring/10 text-status-expiring-soft border-status-expiring/20'}`}>
                             {item.type === 'expense' ? <FileText size={12} /> : <ShoppingBag size={12} />}

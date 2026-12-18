@@ -31,8 +31,8 @@ const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({ deniedMessage }) =>
     <div className="min-h-[100dvh] w-full bg-bg flex items-center justify-center p-6">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-status-warning-soft to-orange-600 flex items-center justify-center shadow-glow-sm mb-4">
-            <ShieldCheck size={26} className="text-black" />
+          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-status-warning-soft to-status-expiring flex items-center justify-center shadow-glow-sm mb-4">
+            <ShieldCheck size={26} className="text-on-bright" />
           </div>
           <h1 className="text-2xl font-black text-text-primary tracking-tight">Panel de Plataforma</h1>
           <p className="text-sm text-text-muted mt-1">Acceso exclusivo para administradores de Noova</p>
@@ -77,7 +77,7 @@ const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({ deniedMessage }) =>
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full h-[52px] rounded-md bg-gradient-to-r from-status-warning-soft to-orange-600 text-black font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity mt-2"
+            className="w-full h-[52px] rounded-md bg-gradient-to-r from-status-warning-soft to-status-expiring text-on-bright font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60 transition-opacity mt-2"
           >
             {isLoading ? <Loader2 size={18} className="animate-spin" /> : 'Ingresar al panel'}
           </button>

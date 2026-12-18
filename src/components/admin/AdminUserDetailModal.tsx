@@ -27,8 +27,8 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
   const isBanned = user.status === 'banned';
 
   const DetailItem = ({ label, value, icon: Icon }: any) => (
-    <div className="flex items-center gap-3 p-3 rounded-md bg-[rgb(var(--fg-rgb))]/5 border border-hairline">
-      <div className="w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted">
+    <div className="flex items-center gap-3 p-3 rounded-md bg-tint/5 border border-hairline">
+      <div className="w-8 h-8 rounded-full bg-tint/5 flex items-center justify-center text-text-muted">
         <Icon size={16} />
       </div>
       <div>
@@ -43,7 +43,7 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
       <div className="space-y-6 pt-2">
         {/* Header Profile */}
         <div className="flex flex-col items-center text-center space-y-3">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white text-2xl font-black shadow-lg">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-on-brand text-2xl font-black shadow-lg">
             {user.user_email?.substring(0, 2).toUpperCase() || 'U'}
           </div>
           <div>
@@ -54,7 +54,7 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
             <span className={`px-3 py-1 rounded-full text-tiny font-semibold uppercase tracking-widest border ${isExpired ? 'bg-status-danger/10 text-status-danger-soft border-status-danger/20' : 'bg-status-success/10 text-status-success-soft border-status-success/20'}`}>
               {isExpired ? 'Expirado' : 'Vigente'}
             </span>
-            <span className={`px-3 py-1 rounded-full text-tiny font-semibold uppercase tracking-widest border ${user.is_active ? 'bg-status-info/10 text-status-info-soft border-status-info/20' : 'bg-zinc-500/10 text-text-muted border-zinc-500/20'}`}>
+            <span className={`px-3 py-1 rounded-full text-tiny font-semibold uppercase tracking-widest border ${user.is_active ? 'bg-status-info/10 text-status-info-soft border-status-info/20' : 'bg-status-neutral/10 text-text-muted border-status-neutral/20'}`}>
               {user.is_active ? 'Activo' : 'Inactivo'}
             </span>
           </div>
@@ -72,28 +72,28 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
         <div className="grid grid-cols-2 gap-3 pt-2">
           <button 
             onClick={() => onEdit(user)}
-            className="flex flex-col items-center justify-center p-4 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle text-text-secondary hover:bg-[rgb(var(--fg-rgb))]/10 transition-all active:scale-95"
+            className="flex flex-col items-center justify-center p-4 rounded-lg bg-tint/5 border border-border-subtle text-text-secondary hover:bg-tint/10 transition-all active:scale-95"
           >
             <Edit2 size={20} className="mb-2 text-status-info-soft" />
             <span className="text-tiny font-semibold uppercase">Editar</span>
           </button>
           <button 
             onClick={() => onExtend(user)}
-            className="flex flex-col items-center justify-center p-4 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle text-text-secondary hover:bg-[rgb(var(--fg-rgb))]/10 transition-all active:scale-95"
+            className="flex flex-col items-center justify-center p-4 rounded-lg bg-tint/5 border border-border-subtle text-text-secondary hover:bg-tint/10 transition-all active:scale-95"
           >
             <History size={20} className="mb-2 text-status-success-soft" />
             <span className="text-tiny font-semibold uppercase">Extender</span>
           </button>
           <button 
             onClick={() => onBlock(user)}
-            className="flex flex-col items-center justify-center p-4 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle text-text-secondary hover:bg-[rgb(var(--fg-rgb))]/10 transition-all active:scale-95"
+            className="flex flex-col items-center justify-center p-4 rounded-lg bg-tint/5 border border-border-subtle text-text-secondary hover:bg-tint/10 transition-all active:scale-95"
           >
             {isBanned ? <CheckCircle2 size={20} className="mb-2 text-status-success-soft" /> : <Ban size={20} className="mb-2 text-status-warning-soft" />}
             <span className="text-tiny font-semibold uppercase">{isBanned ? 'Desbloquear' : 'Bloquear'}</span>
           </button>
           <button 
             onClick={() => onDelete(user)}
-            className="flex flex-col items-center justify-center p-4 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle text-text-secondary hover:bg-[rgb(var(--fg-rgb))]/10 transition-all active:scale-95"
+            className="flex flex-col items-center justify-center p-4 rounded-lg bg-tint/5 border border-border-subtle text-text-secondary hover:bg-tint/10 transition-all active:scale-95"
           >
             <ShieldAlert size={20} className="mb-2 text-status-danger-soft" />
             <span className="text-tiny font-semibold uppercase">Eliminar</span>

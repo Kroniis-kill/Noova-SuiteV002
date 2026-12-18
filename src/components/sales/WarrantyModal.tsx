@@ -65,7 +65,7 @@ interface StepperControlProps {
 // Fuera del modal para no remontarse en cada render (si no, el input pierde el foco al escribir)
 const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label }) => (
   <div className="bg-surface-sunken rounded-md border border-border-subtle p-1 flex items-center justify-between h-[52px] w-full focus-within:border-border-strong transition-colors">
-    <button type="button" aria-label="Menos días" onClick={() => onChange(value - 1)} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
+    <button type="button" aria-label="Menos días" onClick={() => onChange(value - 1)} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
     <div className="flex-1 min-w-0 flex flex-col items-center justify-center h-full gap-0.5">
       <input
         type="number"
@@ -77,7 +77,7 @@ const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label 
       />
       <span className="text-micro font-bold text-text-faint uppercase tracking-wide leading-none">{label}</span>
     </div>
-    <button type="button" aria-label="Más días" onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
+    <button type="button" aria-label="Más días" onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
   </div>
 );
 
@@ -420,7 +420,7 @@ const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, sale, zI
                             <div className="space-y-3">
                                 <label className={SECTION_LABEL}>Origen</label>
                                 <div className="bg-surface-zinc rounded-xl border border-hairline overflow-hidden">
-                                    <button type="button" onClick={() => setModalSearch('service')} className="w-full h-[60px] px-3 flex items-center gap-3 text-left border-b border-hairline active:bg-[rgb(var(--fg-rgb))]/[0.03] transition-colors group">
+                                    <button type="button" onClick={() => setModalSearch('service')} className="w-full h-[60px] px-3 flex items-center gap-3 text-left border-b border-hairline active:bg-tint/[0.03] transition-colors group">
                                         <div className="w-9 h-9 rounded-md bg-surface-sunken flex items-center justify-center text-brand-primary shrink-0"><Monitor size={18} /></div>
                                         <div className="flex-1 min-w-0">
                                             <span className="block text-tiny font-semibold text-text-disabled uppercase">Plataforma destino</span>
@@ -429,7 +429,7 @@ const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, sale, zI
                                         {serviceChanged && <span className="text-tiny font-bold px-2 py-0.5 rounded-full bg-status-warning/10 text-status-warning-soft border border-status-warning/20 shrink-0">Cambio</span>}
                                         <ChevronDown size={16} className="text-text-faint group-hover:text-text-primary shrink-0" />
                                     </button>
-                                    <button type="button" onClick={() => setModalSearch('account')} className="w-full h-[60px] px-3 flex items-center gap-3 text-left active:bg-[rgb(var(--fg-rgb))]/[0.03] transition-colors group">
+                                    <button type="button" onClick={() => setModalSearch('account')} className="w-full h-[60px] px-3 flex items-center gap-3 text-left active:bg-tint/[0.03] transition-colors group">
                                         <div className="w-9 h-9 rounded-md bg-surface-sunken flex items-center justify-center text-status-success shrink-0"><Mail size={18} /></div>
                                         <div className="flex-1 min-w-0">
                                             <span className="block text-tiny font-semibold text-text-disabled uppercase">Cuenta de reemplazo</span>
@@ -459,7 +459,7 @@ const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, sale, zI
                                     <StepperControl value={daysToAdd} onChange={setDaysToAdd} label="DÍAS MANUALES" />
                                     <div className="bg-surface-zinc rounded-md border border-hairline h-[52px] px-4 flex flex-col justify-center min-w-0">
                                         <span className="text-micro font-bold text-text-faint uppercase tracking-wide leading-none">Nuevo vencimiento</span>
-                                        <span className={`text-[15px] font-bold leading-tight mt-1 ${totalAdj > 0 ? 'text-status-success-soft' : 'text-text-primary'}`}>{formatLongDate(newExpiryDate)}</span>
+                                        <span className={`text-body-lg font-bold leading-tight mt-1 ${totalAdj > 0 ? 'text-status-success-soft' : 'text-text-primary'}`}>{formatLongDate(newExpiryDate)}</span>
                                     </div>
                                 </div>
                                 {prorataAdjustment !== 0 && (

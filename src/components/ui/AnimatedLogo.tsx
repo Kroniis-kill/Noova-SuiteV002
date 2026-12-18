@@ -68,8 +68,8 @@ const AnimatedLogo: React.FC<AnimatedLogoProps> = ({
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#6A2CFF" />
-            <stop offset="1" stopColor="#FF1493" />
+            <stop style={{ stopColor: 'rgb(var(--brand-primary))' }} />
+            <stop offset="1" style={{ stopColor: 'rgb(var(--brand-accent))' }} />
           </linearGradient>
         </defs>
 

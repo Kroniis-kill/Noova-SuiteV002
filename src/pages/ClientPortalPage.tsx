@@ -97,7 +97,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
               <Copy size={14} className="text-text-faint group-hover:text-text-primary transition-colors shrink-0" />
             </div>
             
-            <div className="w-full h-px bg-[rgb(var(--fg-rgb))]/5" />
+            <div className="w-full h-px bg-tint/5" />
             
             <div className="flex justify-between items-center group cursor-pointer" onClick={() => copyToClipboard(pass || '')}>
               <div className="flex flex-col min-w-0 pr-2">
@@ -109,7 +109,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
             
             {(pName || pPin) && (
                 <>
-                  <div className="w-full h-px bg-[rgb(var(--fg-rgb))]/5" />
+                  <div className="w-full h-px bg-tint/5" />
                   <div className="flex gap-4 pt-1">
                     {pName && (
                         <div className="flex-1 bg-surface-1 rounded-md p-3 border border-hairline">
@@ -133,7 +133,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
               <Calendar size={12} />
               <span>Vence: <span className="text-text-secondary font-mono">{formatDate(service.expiry_date)}</span></span>
             </div>
-            <button onClick={() => onReport(service)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 text-text-secondary font-semibold text-tiny transition-colors border border-hairline">
+            <button onClick={() => onReport(service)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-tint/5 hover:bg-tint/10 text-text-secondary font-semibold text-tiny transition-colors border border-hairline">
                 <MessageSquareWarning size={12} /> Reportar
             </button>
         </div>
@@ -365,12 +365,12 @@ const PortalPage: React.FC = () => {
   if (view === 'error') {
     return (
       <div className="min-h-dvh bg-bg flex flex-col items-center justify-center p-6 text-center">
-         <div className="w-20 h-20 bg-status-danger/10 rounded-xl flex items-center justify-center mb-6 border border-status-danger/20 shadow-[0_0_40px_rgba(239,68,68,0.2)]">
+         <div className="w-20 h-20 bg-status-danger/10 rounded-xl flex items-center justify-center mb-6 border border-status-danger/20 shadow-[0_0_40px_rgb(var(--status-danger)/0.2)]">
             <ShieldAlert size={32} className="text-status-danger" />
          </div>
          <h1 className="text-2xl font-bold text-text-primary mb-2">Acceso Denegado</h1>
          <p className="text-text-muted text-sm max-w-xs leading-relaxed">{errorMessage}</p>
-         <button onClick={() => window.location.reload()} className="mt-8 px-6 py-3 bg-[rgb(var(--fg-rgb))]/10 rounded-full text-text-primary font-semibold text-xs hover:bg-[rgb(var(--fg-rgb))]/20 transition-colors border border-hairline flex items-center gap-2">
+         <button onClick={() => window.location.reload()} className="mt-8 px-6 py-3 bg-tint/10 rounded-full text-text-primary font-semibold text-xs hover:bg-tint/20 transition-colors border border-hairline flex items-center gap-2">
             <RefreshCw size={14} /> Reintentar
          </button>
       </div>
@@ -399,7 +399,7 @@ const PortalPage: React.FC = () => {
                     
                     <div className="flex gap-3 justify-center mt-6 h-4">
                         {[...Array(isSetup && confirmPin ? confirmPin.length : Math.max(4, pin.length))].map((_, i) => (
-                            <div key={i} className={`w-3 h-3 rounded-full transition-all duration-300 ${i < (isSetup && confirmPin ? confirmPin.length : pin.length) ? 'bg-brand-primary scale-125 shadow-[0_0_10px_#6A2CFF]' : 'bg-zinc-800'}`} />
+                            <div key={i} className={`w-3 h-3 rounded-full transition-all duration-300 ${i < (isSetup && confirmPin ? confirmPin.length : pin.length) ? 'bg-brand-primary scale-125 shadow-glow-primary-sm' : 'bg-surface-4'}`} />
                         ))}
                     </div>
 
@@ -408,17 +408,17 @@ const PortalPage: React.FC = () => {
                 
                 <div className="grid grid-cols-3 gap-3 w-full mb-6 select-none">
                     {[1,2,3,4,5,6,7,8,9].map(n => (
-                        <button key={n} onClick={() => handleNum(n.toString())} className="h-16 rounded-xl bg-surface-3 text-2xl font-medium text-text-primary hover:bg-[rgb(var(--fg-rgb))]/10 active:scale-90 transition-all border border-hairline shadow-sm">{n}</button>
+                        <button key={n} onClick={() => handleNum(n.toString())} className="h-16 rounded-xl bg-surface-3 text-2xl font-medium text-text-primary hover:bg-tint/10 active:scale-90 transition-all border border-hairline shadow-sm">{n}</button>
                     ))}
                     <div />
-                    <button onClick={() => handleNum('0')} className="h-16 rounded-xl bg-surface-3 text-2xl font-medium text-text-primary hover:bg-[rgb(var(--fg-rgb))]/10 active:scale-90 transition-all border border-hairline shadow-sm">0</button>
+                    <button onClick={() => handleNum('0')} className="h-16 rounded-xl bg-surface-3 text-2xl font-medium text-text-primary hover:bg-tint/10 active:scale-90 transition-all border border-hairline shadow-sm">0</button>
                     <button aria-label="Ver detalle" onClick={handleBackspace} className="h-16 rounded-xl flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all"><ChevronRight className="rotate-180" size={28} /></button>
                 </div>
                 
                 <button 
                     onClick={handleNextStep} 
                     disabled={loadingAction || (isSetup ? (!confirmPin ? pin.length < 4 : confirmPin.length < 4) : pin.length < 4)}
-                    className="w-full h-14 bg-white text-black rounded-lg font-bold text-sm shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:scale-100"
+                    className="w-full h-14 bg-inverse text-on-inverse rounded-lg font-bold text-sm shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:scale-100"
                 >
                     {loadingAction ? <RefreshCw className="animate-spin" /> : (isSetup && !confirmPin ? 'Siguiente' : 'Continuar')}
                     {!loadingAction && <ArrowRight size={18} />}
@@ -445,7 +445,7 @@ const PortalPage: React.FC = () => {
                      )}
                      <span className="text-sm font-bold text-text-primary tracking-widest uppercase">{branding?.name || 'Portal'}</span>
                   </div>
-                  <button aria-label="Cerrar sesión" onClick={handleLogout} className="w-10 h-10 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-hairline">
+                  <button aria-label="Cerrar sesión" onClick={handleLogout} className="w-10 h-10 rounded-full bg-tint/5 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-hairline">
                       <LogOut size={18} />
                   </button>
               </div>

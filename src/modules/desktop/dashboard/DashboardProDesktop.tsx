@@ -19,6 +19,7 @@ import { calculateOccupancy } from '../../../utils/inventarioUtils';
 import AnimatedLogo from '../../../components/ui/AnimatedLogo';
 import OnboardingWidget from '../../../components/dashboard/OnboardingWidget';
 
+import { cssColor, CHART_COLORS, CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from '../../../theme/tokens';
 const DashboardProDesktop: React.FC = () => {
   const { sales, clients, accounts, services, movements, settings, expenses } = useData();
   const { user } = useAuth();
@@ -71,7 +72,7 @@ const DashboardProDesktop: React.FC = () => {
       .slice(0, 5);
   }, [sales]);
 
-  const COLORS = ['#6A2CFF', '#FF1493', '#10b981', '#f59e0b', '#3b82f6'];
+  const COLORS = CHART_COLORS.slice(0, 5);
 
   return (
     <div className="space-y-8 pb-10">
@@ -93,12 +94,12 @@ const DashboardProDesktop: React.FC = () => {
           <div className="flex items-center gap-3">
              <button 
                 onClick={() => setDashboardMode('lite')} 
-                className="flex items-center gap-2 px-4 py-2 bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle rounded-md text-xs font-semibold text-text-muted hover:text-brand-primary transition-all group"
+                className="flex items-center gap-2 px-4 py-2 bg-tint/5 border border-border-subtle rounded-md text-xs font-semibold text-text-muted hover:text-brand-primary transition-all group"
              >
                 <LayoutGrid size={16} className="group-hover:rotate-12 transition-transform" />
                 Modo Esencial
              </button>
-             <div className="w-[1px] h-8 bg-[rgb(var(--fg-rgb))]/10 mx-2" />
+             <div className="w-[1px] h-8 bg-tint/10 mx-2" />
              <div className="flex items-center gap-2 px-4 py-2 bg-brand-primary/10 border border-brand-primary/20 rounded-md text-brand-primary text-xs font-semibold">
                 <Zap size={14} fill="currentColor" />
                 Centro de Inteligencia Pro
@@ -124,15 +125,15 @@ const DashboardProDesktop: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                  <AreaChart data={chartData}>
                     <defs>
-                       <linearGradient id="proInc" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#10b981" stopOpacity={0.2}/><stop offset="95%" stopColor="#10b981" stopOpacity={0}/></linearGradient>
-                       <linearGradient id="proExp" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#ef4444" stopOpacity={0.1}/><stop offset="95%" stopColor="#ef4444" stopOpacity={0}/></linearGradient>
+                       <linearGradient id="proInc" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor={cssColor('status-success')} stopOpacity={0.2}/><stop offset="95%" stopColor={cssColor('status-success')} stopOpacity={0}/></linearGradient>
+                       <linearGradient id="proExp" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor={cssColor('status-danger')} stopOpacity={0.1}/><stop offset="95%" stopColor={cssColor('status-danger')} stopOpacity={0}/></linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.06)" vertical={false} />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#52525b', fontSize: 11, fontWeight: 600}} dy={10} />
-                    <YAxis axisLine={false} tickLine={false} tick={{fill: '#52525b', fontSize: 11}} />
+                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{...CHART_AXIS_TICK, fontSize: 11, fontWeight: 600}} dy={10} />
+                    <YAxis axisLine={false} tickLine={false} tick={{...CHART_AXIS_TICK, fontSize: 11}} />
                     <Tooltip contentStyle={{ backgroundColor: 'rgb(var(--surface-2))', borderColor: 'rgb(var(--fg-rgb) / 0.1)', borderRadius: '16px', fontSize: '12px' }} />
-                    <Area type="monotone" dataKey="ingresos" stroke="#10b981" strokeWidth={3} fill="url(#proInc)" />
-                    <Area type="monotone" dataKey="egresos" stroke="#ef4444" strokeWidth={3} fill="url(#proExp)" />
+                    <Area type="monotone" dataKey="ingresos" stroke={cssColor('status-success')} strokeWidth={3} fill="url(#proInc)" />
+                    <Area type="monotone" dataKey="egresos" stroke={cssColor('status-danger')} strokeWidth={3} fill="url(#proExp)" />
                  </AreaChart>
               </ResponsiveContainer>
            </div>
@@ -146,7 +147,7 @@ const DashboardProDesktop: React.FC = () => {
                     <Pie data={serviceDistribution} innerRadius={60} outerRadius={90} paddingAngle={5} dataKey="value">
                       {serviceDistribution.map((entry, index) => (<Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />))}
                     </Pie>
-                    <Tooltip contentStyle={{ backgroundColor: '#09090b', border: 'none', borderRadius: '8px' }} />
+                    <Tooltip contentStyle={{ ...CHART_TOOLTIP_STYLE, borderRadius: '8px' }} />
                  </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"><span className="text-2xl font-bold text-text-primary">{sales.length}</span><span className="text-tiny text-text-disabled uppercase font-semibold tracking-widest">Total</span></div>
@@ -161,8 +162,8 @@ const KPICard = ({ title, value, icon: Icon, color, trend, desc }: any) => {
     const colorStyles: Record<string, string> = {
         blue: "text-status-info-soft bg-status-info/10 border-status-info/20",
         emerald: "text-status-success-soft bg-status-success/10 border-status-success/20",
-        indigo: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-        purple: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+        indigo: "text-accent-indigo-soft bg-accent-indigo/10 border-accent-indigo/20",
+        purple: "text-accent-purple-soft bg-accent-purple/10 border-accent-purple/20",
     };
     return (
         <div className="bg-surface-3 border border-border-subtle rounded-2xl p-6 shadow-sm group hover:border-brand-primary/30 transition-all">

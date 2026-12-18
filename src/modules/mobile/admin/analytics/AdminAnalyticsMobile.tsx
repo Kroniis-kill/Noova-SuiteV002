@@ -16,7 +16,7 @@ const AdminAnalyticsMobile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
   const StatBox = ({ label, value, icon: Icon, color }: any) => (
      <div className="bg-surface-zinc/60 border border-border-subtle rounded-xl p-4 flex flex-col justify-between h-[100px]">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${color} bg-[rgb(var(--fg-rgb))]/5`}>
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${color} bg-tint/5`}>
            <Icon size={16} />
         </div>
         <div>
@@ -29,7 +29,7 @@ const AdminAnalyticsMobile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   return (
     <div className="pb-32 pt-2 px-4 space-y-6">
        <div className="flex items-center gap-4">
-          <button aria-label="Volver" onClick={onBack} className="w-10 h-10 rounded-md bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-secondary">
+          <button aria-label="Volver" onClick={onBack} className="w-10 h-10 rounded-md bg-tint/5 flex items-center justify-center text-text-secondary">
              <ArrowLeft size={20} />
           </button>
           <h1 className="text-2xl font-black text-text-primary tracking-tight">Estadísticas</h1>
@@ -45,7 +45,7 @@ const AdminAnalyticsMobile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
        <AnalyticsCharts data={data} />
 
        <div className="bg-surface-zinc/60 border border-border-subtle rounded-xl p-5 space-y-4">
-          <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Detalles Críticos</h3>
+          <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Detalles Críticos</h3>
           <div className="flex justify-between items-center py-2 border-b border-hairline">
              <span className="text-xs text-text-muted">Próximo a expirar</span>
              <span className="text-xs font-semibold text-status-warning-soft text-right">
@@ -54,7 +54,7 @@ const AdminAnalyticsMobile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           </div>
           <div className="flex justify-between items-center py-2">
              <span className="text-xs text-text-muted">Usuario más antiguo</span>
-             <span className="text-xs font-semibold text-indigo-400 text-right">
+             <span className="text-xs font-semibold text-accent-indigo-soft text-right">
                 {data.oldestUser ? `${data.oldestUser.email}` : 'N/A'}
              </span>
           </div>

@@ -299,7 +299,7 @@ const AccountsMobile: React.FC<AccountsMobileProps> = ({ onBack, initialView = '
                     viewLevel === 'all_accounts' ? 'Todas las Cuentas' :
                     services.find(s => s.id === selectedServiceId)?.name}
                </h1>
-               <p className="text-text-muted text-tiny font-semibold uppercase tracking-[0.15em] mt-1">
+               <p className="text-text-muted text-tiny font-semibold uppercase tracking-loose mt-1">
                    {viewLevel === 'trash'
                        ? `${trashAccounts.length} ${trashAccounts.length === 1 ? 'cuenta archivada' : 'cuentas archivadas'}`
                        : 'Control de suministros'}
@@ -314,7 +314,7 @@ const AccountsMobile: React.FC<AccountsMobileProps> = ({ onBack, initialView = '
                 )}
                 {viewLevel !== 'trash' && <>
                 <button aria-label="Importar" onClick={() => setIsImportOpen(true)} className="w-10 h-10 rounded-md bg-surface-1 border border-border-subtle flex items-center justify-center text-text-muted active:scale-95 shadow-sm"><Upload size={18} /></button>
-                <button aria-label="Agregar" onClick={handleAddNew} className={`w-10 h-10 rounded-md bg-gradient-to-tr from-brand-primary to-brand-accent border border-border-subtle flex items-center justify-center text-white active:scale-95 shadow-glow ${isHighlighted ? 'ring-4 ring-white animate-pulse' : ''}`}><Plus size={22} strokeWidth={2.5} /></button>
+                <button aria-label="Agregar" onClick={handleAddNew} className={`w-10 h-10 rounded-md bg-gradient-to-tr from-brand-primary to-brand-accent border border-border-subtle flex items-center justify-center text-on-brand active:scale-95 shadow-glow ${isHighlighted ? 'ring-4 ring-text-primary animate-pulse' : ''}`}><Plus size={22} strokeWidth={2.5} /></button>
                 </>}
             </div>
         </div>
@@ -511,7 +511,7 @@ const AccountsMobile: React.FC<AccountsMobileProps> = ({ onBack, initialView = '
               </div>
               <div className="flex flex-col gap-3">
                 {viewLevel !== 'trash' && (
-                  <button onClick={handleMoveToTrash} className="w-full p-4 rounded-xl bg-surface-1 border border-border-subtle hover:bg-[rgb(var(--fg-rgb))]/5 text-left flex justify-between items-center transition-all group">
+                  <button onClick={handleMoveToTrash} className="w-full p-4 rounded-xl bg-surface-1 border border-border-subtle hover:bg-tint/5 text-left flex justify-between items-center transition-all group">
                     <div>
                       <span className="block text-text-primary font-bold text-sm">Archivar en Papelera</span>
                       <span className="block text-text-disabled text-tiny">Podrás recuperarla más tarde si la necesitas.</span>

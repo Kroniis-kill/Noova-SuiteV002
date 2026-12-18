@@ -73,7 +73,7 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
         statusText: `${minD}D`, 
         timeColor: 'text-text-disabled', 
         cardStyle: baseStyle,
-        indicatorColor: 'bg-zinc-700',
+        indicatorColor: 'bg-border-strong',
         minD, isUrgent
     };
   }, [allSales, warningThreshold]);
@@ -138,7 +138,7 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
             
             {/* Header Indicators */}
             <div className="flex justify-between items-center w-full z-10 px-0.5">
-                <div className="flex items-center gap-1 text-micro text-text-disabled font-medium bg-[rgb(var(--fg-rgb))]/[0.03] px-1.5 py-0.5 rounded-md">
+                <div className="flex items-center gap-1 text-micro text-text-disabled font-medium bg-tint/[0.03] px-1.5 py-0.5 rounded-md">
                     <Layers size={10} strokeWidth={3} />
                     <span>{totalScreens}</span>
                 </div>
@@ -164,7 +164,7 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                             onClick={handleOpenRenew}
                             aria-label="Renovar"
                             title="Renovar"
-                            className="relative w-5 h-5 -my-0.5 flex items-center justify-center text-[rgb(var(--fg-rgb))]/50 hover:text-[rgb(var(--fg-rgb))]/80 active:text-[rgb(var(--fg-rgb))]/90 transition-all active:scale-90 before:absolute before:-inset-2 before:content-['']"
+                            className="relative w-5 h-5 -my-0.5 flex items-center justify-center text-tint/50 hover:text-tint/80 active:text-tint/90 transition-all active:scale-90 before:absolute before:-inset-2 before:content-['']"
                         >
                             <RefreshCw size={14} strokeWidth={2} />
                         </button>
@@ -194,13 +194,13 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                 <button 
                   aria-label="Enviar recordatorio por WhatsApp"
                   onClick={handleSmartWhatsApp} 
-                  className={`tap-44 w-8 h-8 rounded-full border flex items-center justify-center transition-all active:scale-90 ${isUrgent ? 'bg-brand-whatsapp border-brand-whatsapp text-black shadow-glow-sm' : 'bg-[rgb(var(--fg-rgb))]/5 border-hairline text-text-disabled hover:text-text-primary'}`}
+                  className={`tap-44 w-8 h-8 rounded-full border flex items-center justify-center transition-all active:scale-90 ${isUrgent ? 'bg-brand-whatsapp border-brand-whatsapp text-on-bright shadow-glow-sm' : 'bg-tint/5 border-hairline text-text-disabled hover:text-text-primary'}`}
                 >
                    {isUrgent ? <BellRing size={12} fill="currentColor" /> : <MessageCircle size={12} />}
                 </button>
                 <button aria-label="Eliminar" 
                   onClick={(e) => { e.stopPropagation(); onDelete(group); }} 
-                  className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-faint border border-hairline flex items-center justify-center hover:text-status-danger-soft transition-all active:scale-90"
+                  className="tap-44 w-8 h-8 rounded-full bg-tint/5 text-text-faint border border-hairline flex items-center justify-center hover:text-status-danger-soft transition-all active:scale-90"
                 >
                    <Trash2 size={12} />
                 </button>
@@ -219,11 +219,11 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                                     key={s.id}
                                     onClick={() => toggleSale(s.id)}
                                     className={`w-full p-3 rounded-md border flex items-center justify-between transition-all ${
-                                        selectedIds.includes(s.id) ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-[rgb(var(--fg-rgb))]/5 border-hairline opacity-60'
+                                        selectedIds.includes(s.id) ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-tint/5 border-hairline opacity-60'
                                     }`}
                                 >
                                     <span className={`text-xs font-semibold ${selectedIds.includes(s.id) ? 'text-text-primary' : 'text-text-muted'}`}>{s.serviceName}</span>
-                                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${selectedIds.includes(s.id) ? 'bg-brand-primary border-brand-primary text-white' : 'border-zinc-600'}`}>
+                                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${selectedIds.includes(s.id) ? 'bg-brand-primary border-brand-primary text-on-brand' : 'border-border-strong'}`}>
                                         {selectedIds.includes(s.id) && <Check size={12} strokeWidth={3} />}
                                     </div>
                                 </button>
@@ -235,8 +235,8 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                 <div className="bg-surface-1 border border-border-subtle rounded-xl p-4 text-center">
                     <p className="text-sm text-text-secondary font-medium mb-4">Selecciona la moneda</p>
                     <div className="grid grid-cols-2 gap-3">
-                      <button onClick={() => handleConfirmCurrency(false)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><DollarSign size={20} className="text-brand-primary mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.currency}</span></button>
-                      <button onClick={() => handleConfirmCurrency(true)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><RefreshCw size={20} className="text-status-success-soft mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.subCurrency}</span></button>
+                      <button onClick={() => handleConfirmCurrency(false)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-tint/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><DollarSign size={20} className="text-brand-primary mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.currency}</span></button>
+                      <button onClick={() => handleConfirmCurrency(true)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-tint/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><RefreshCw size={20} className="text-status-success-soft mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.subCurrency}</span></button>
                     </div>
                 </div>
                 <button onClick={() => setShowCurrencyModal(false)} className="w-full py-3 text-text-disabled text-xs font-semibold">Cancelar</button>
@@ -262,12 +262,12 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                   <Avatar name={group.clientName} size={48} className="rounded-full shadow-lg border border-border-subtle" />
                   <div className="absolute -top-1 -right-1 flex gap-1">
                       {hasFailingAccount && (
-                          <div className="bg-status-expiring text-black p-1 rounded-full border-2 border-surface-1 animate-pulse">
+                          <div className="bg-status-expiring text-on-bright p-1 rounded-full border-2 border-surface-1 animate-pulse">
                               <AlertTriangle size={10} strokeWidth={3} />
                           </div>
                       )}
                       {hasPendingFailInAgenda && (
-                          <div className="bg-status-danger text-white p-1 rounded-full border-2 border-surface-1">
+                          <div className="bg-status-danger text-on-brand p-1 rounded-full border-2 border-surface-1">
                               <AlertCircle size={10} strokeWidth={3} />
                           </div>
                       )}
@@ -289,12 +289,12 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                   onClick={handleOpenRenew}
                   aria-label="Renovar"
                   title="Renovar"
-                  className="tap-44 w-8 h-8 flex items-center justify-center shrink-0 text-[rgb(var(--fg-rgb))]/50 hover:text-[rgb(var(--fg-rgb))]/80 active:text-[rgb(var(--fg-rgb))]/90 transition-all active:scale-90"
+                  className="tap-44 w-8 h-8 flex items-center justify-center shrink-0 text-tint/50 hover:text-tint/80 active:text-tint/90 transition-all active:scale-90"
                 >
                   <RefreshCw size={18} strokeWidth={2} />
                 </button>
               )}
-              <div className="w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-disabled group-hover:text-text-primary group-hover:bg-[rgb(var(--fg-rgb))]/10 transition-colors"><ChevronRight size={16} /></div>
+              <div className="w-8 h-8 rounded-full bg-tint/5 flex items-center justify-center text-text-disabled group-hover:text-text-primary group-hover:bg-tint/10 transition-colors"><ChevronRight size={16} /></div>
             </div>
             <div className="flex items-center justify-between pt-3 border-t border-border-subtle">
               <div className="flex flex-col">
@@ -302,7 +302,7 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                   <span className="text-sm font-medium text-text-primary">${allSales.reduce((a,c)=>a+c.amount,0).toLocaleString()}</span>
               </div>
               <div className="flex gap-2">
-                  <button onClick={handleSmartWhatsApp} className={`h-9 px-4 rounded-full border flex items-center gap-2 transition-colors active:scale-95 text-caption font-semibold ${isUrgent ? 'bg-brand-whatsapp text-black border-brand-whatsapp hover:brightness-110 shadow-glow' : 'bg-brand-whatsapp/10 text-brand-whatsapp border-brand-whatsapp/20 hover:bg-brand-whatsapp/20'}`}>
+                  <button onClick={handleSmartWhatsApp} className={`h-9 px-4 rounded-full border flex items-center gap-2 transition-colors active:scale-95 text-caption font-semibold ${isUrgent ? 'bg-brand-whatsapp text-on-bright border-brand-whatsapp hover:brightness-110 shadow-glow' : 'bg-brand-whatsapp/10 text-brand-whatsapp border-brand-whatsapp/20 hover:bg-brand-whatsapp/20'}`}>
                     {isUrgent ? <BellRing size={14} fill="currentColor" /> : <MessageCircle size={14} />}
                     {isUrgent ? 'Recordar' : 'WhatsApp'}
                   </button>
@@ -323,11 +323,11 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
                                 key={s.id}
                                 onClick={() => toggleSale(s.id)}
                                 className={`w-full p-3 rounded-md border flex items-center justify-between transition-all ${
-                                    selectedIds.includes(s.id) ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-[rgb(var(--fg-rgb))]/5 border-hairline opacity-60'
+                                    selectedIds.includes(s.id) ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-tint/5 border-hairline opacity-60'
                                 }`}
                             >
                                 <span className={`text-xs font-semibold ${selectedIds.includes(s.id) ? 'text-text-primary' : 'text-text-muted'}`}>{s.serviceName}</span>
-                                <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${selectedIds.includes(s.id) ? 'bg-brand-primary border-brand-primary text-white' : 'border-zinc-600'}`}>
+                                <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${selectedIds.includes(s.id) ? 'bg-brand-primary border-brand-primary text-on-brand' : 'border-border-strong'}`}>
                                     {selectedIds.includes(s.id) && <Check size={12} strokeWidth={3} />}
                                 </div>
                             </button>
@@ -339,8 +339,8 @@ const SaleCard: React.FC<SaleCardProps> = React.memo(({ group, onClick, onWhatsA
             <div className="bg-surface-1 border border-border-subtle rounded-xl p-4 text-center">
                 <p className="text-sm text-text-secondary font-medium mb-4">Selecciona la moneda</p>
                 <div className="grid grid-cols-2 gap-3">
-                  <button onClick={() => handleConfirmCurrency(false)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><DollarSign size={20} className="text-brand-primary mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.currency}</span></button>
-                  <button onClick={() => handleConfirmCurrency(true)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><RefreshCw size={20} className="text-status-success-soft mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.subCurrency}</span></button>
+                  <button onClick={() => handleConfirmCurrency(false)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-tint/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><DollarSign size={20} className="text-brand-primary mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.currency}</span></button>
+                  <button onClick={() => handleConfirmCurrency(true)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-3 hover:bg-tint/5 border border-border-subtle transition-all active:scale-95 disabled:opacity-30"><RefreshCw size={20} className="text-status-success-soft mb-2" /><span className="text-xs font-semibold text-text-primary uppercase">{settings.subCurrency}</span></button>
                 </div>
             </div>
             <button onClick={() => setShowCurrencyModal(false)} className="w-full py-3 text-text-disabled text-xs font-semibold">Cancelar</button>

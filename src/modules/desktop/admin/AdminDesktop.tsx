@@ -21,6 +21,7 @@ import AdminHistoryMobile from '../../mobile/admin/history/AdminHistoryMobile';
 import AdminAnalyticsMobile from '../../mobile/admin/analytics/AdminAnalyticsMobile';
 import { motion } from 'framer-motion';
 
+import { cssColor, CHART_AXIS_TICK } from '../../../theme/tokens';
 type AdminTab = 'main' | 'discounts' | 'feedback' | 'announcements' | 'history' | 'analytics';
 
 const TAB_LABELS: Record<AdminTab, string> = {
@@ -147,7 +148,7 @@ const AdminDesktop: React.FC = () => {
       {/* HEADER */}
       <div className="flex items-end justify-between flex-wrap gap-6">
         <div className="flex items-center gap-5">
-          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-glow">
+          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-on-brand shadow-glow">
             <Shield size={26} />
           </div>
           <div>
@@ -164,7 +165,7 @@ const AdminDesktop: React.FC = () => {
           </button>
           <button
             onClick={() => { setEditingSub(null); setIsModalOpen(true); }}
-            className="bg-gradient-to-r from-brand-primary to-brand-accent text-white px-5 py-2.5 rounded-md text-sm font-semibold shadow-glow hover:opacity-90 transition-all flex items-center gap-2"
+            className="bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand px-5 py-2.5 rounded-md text-sm font-semibold shadow-glow hover:opacity-90 transition-all flex items-center gap-2"
           >
             <UserPlus size={16} /> Nuevo usuario
           </button>
@@ -181,7 +182,7 @@ const AdminDesktop: React.FC = () => {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 ${
-                active ? 'bg-brand-primary text-white shadow-sm' : 'text-text-muted hover:text-text-primary'
+                active ? 'bg-brand-primary text-on-brand shadow-sm' : 'text-text-muted hover:text-text-primary'
               }`}
             >
               <Icon size={14} /> {TAB_LABELS[tab]}
@@ -207,7 +208,7 @@ const AdminDesktop: React.FC = () => {
             <div className="p-5 border-b border-hairline flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <h3 className="text-base font-semibold text-text-primary">Suscripciones</h3>
-                <span className="px-2 py-0.5 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-muted text-tiny font-semibold">{filteredSubs.length}</span>
+                <span className="px-2 py-0.5 rounded-md bg-tint/5 text-text-muted text-tiny font-semibold">{filteredSubs.length}</span>
               </div>
               <div className="flex gap-2 items-center">
                 <select
@@ -251,7 +252,7 @@ const AdminDesktop: React.FC = () => {
                       <th className="px-5 py-3 text-right">Acciones</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.04]">
+                  <tbody className="divide-y divide-tint/[0.04]">
                     {filteredSubs.map(sub => {
                       const isLifetime = sub.plan === 'lifetime';
                       const isExpired = !isLifetime && new Date(sub.expires_at) < new Date();
@@ -262,11 +263,11 @@ const AdminDesktop: React.FC = () => {
                         <tr
                           key={sub.user_id}
                           onClick={() => { setSelectedUser(sub); setIsDetailModalOpen(true); }}
-                          className={`group cursor-pointer hover:bg-[rgb(var(--fg-rgb))]/[0.02] transition-colors ${isBanned ? 'opacity-50' : ''}`}
+                          className={`group cursor-pointer hover:bg-tint/[0.02] transition-colors ${isBanned ? 'opacity-50' : ''}`}
                         >
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-3">
-                              <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white font-semibold text-xs ${isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent' : 'bg-surface-3 border border-border-subtle'}`}>
+                              <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-on-brand font-semibold text-xs ${isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent' : 'bg-surface-3 border border-border-subtle'}`}>
                                 {(sub.full_name || sub.user_email || 'U').substring(0, 2).toUpperCase()}
                               </div>
                               <div className="min-w-0">
@@ -280,7 +281,7 @@ const AdminDesktop: React.FC = () => {
                               <span className={`text-tiny font-semibold px-2 py-1 rounded-md border ${
                                 isLifetime ? 'bg-brand-accent/10 text-brand-accent border-brand-accent/20'
                                 : isPro ? 'bg-brand-primary/10 text-brand-primary border-brand-primary/20'
-                                : 'bg-zinc-500/10 text-text-muted border-zinc-500/20'
+                                : 'bg-status-neutral/10 text-text-muted border-status-neutral/20'
                               }`}>
                                 {PLAN_LABELS[sub.plan]}
                               </span>
@@ -312,7 +313,7 @@ const AdminDesktop: React.FC = () => {
                               ><PlusCircle size={14} /></button>
                               <button
                                 onClick={(e) => { e.stopPropagation(); setEditingSub(sub); setIsModalOpen(true); }}
-                                className="tap-44 w-8 h-8 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:bg-[rgb(var(--fg-rgb))]/10 hover:text-text-primary flex items-center justify-center transition-all"
+                                className="tap-44 w-8 h-8 rounded-md bg-tint/5 text-text-muted hover:bg-tint/10 hover:text-text-primary flex items-center justify-center transition-all"
                                 title="Editar"
                               ><Edit2 size={14} /></button>
                             </div>
@@ -343,21 +344,21 @@ const AdminDesktop: React.FC = () => {
                   <AreaChart data={chartData}>
                     <defs>
                       <linearGradient id="adminGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="rgb(106,44,255)" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="rgb(106,44,255)" stopOpacity={0} />
+                        <stop offset="5%" stopColor={cssColor('brand-primary')} stopOpacity={0.4} />
+                        <stop offset="95%" stopColor={cssColor('brand-primary')} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <XAxis dataKey="name" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
+                    <XAxis dataKey="name" tick={{ ...CHART_AXIS_TICK, fontSize: 10 }} axisLine={false} tickLine={false} />
                     <Tooltip contentStyle={{ backgroundColor: 'rgb(var(--surface-2))', border: '1px solid rgb(var(--fg-rgb) / 0.08)', borderRadius: 8, fontSize: 12 }} />
-                    <Area type="monotone" dataKey="v" stroke="rgb(106,44,255)" strokeWidth={2.5} fill="url(#adminGrad)" />
+                    <Area type="monotone" dataKey="v" stroke={cssColor('brand-primary')} strokeWidth={2.5} fill="url(#adminGrad)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
               <div className="mt-4 pt-4 border-t border-hairline flex gap-2 relative z-10">
-                <button onClick={() => setActiveTab('analytics')} className="flex-1 text-xs font-medium text-text-secondary bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 py-2 rounded-lg transition-all flex items-center justify-center gap-2">
+                <button onClick={() => setActiveTab('analytics')} className="flex-1 text-xs font-medium text-text-secondary bg-tint/5 hover:bg-tint/10 py-2 rounded-lg transition-all flex items-center justify-center gap-2">
                   <BarChart3 size={13} /> Analíticas
                 </button>
-                <button onClick={() => setActiveTab('history')} className="flex-1 text-xs font-medium text-text-secondary bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 py-2 rounded-lg transition-all flex items-center justify-center gap-2">
+                <button onClick={() => setActiveTab('history')} className="flex-1 text-xs font-medium text-text-secondary bg-tint/5 hover:bg-tint/10 py-2 rounded-lg transition-all flex items-center justify-center gap-2">
                   <History size={13} /> Auditoría
                 </button>
               </div>
@@ -386,7 +387,7 @@ const AdminDesktop: React.FC = () => {
           {feedback.length === 0 ? (
             <p className="text-text-disabled text-sm text-center py-12">No hay feedback aún.</p>
           ) : feedback.map(f => (
-            <div key={f.id} className={`p-4 rounded-lg border ${f.status === 'read' ? 'bg-[rgb(var(--fg-rgb))]/[0.02] border-hairline' : 'bg-brand-primary/5 border-brand-primary/20'}`}>
+            <div key={f.id} className={`p-4 rounded-lg border ${f.status === 'read' ? 'bg-tint/[0.02] border-hairline' : 'bg-brand-primary/5 border-brand-primary/20'}`}>
               <div className="flex justify-between items-start mb-2">
                 <span className="text-xs font-semibold text-text-muted">{f.user_email}</span>
                 {f.status === 'pending' && (
@@ -420,14 +421,14 @@ const AdminDesktop: React.FC = () => {
                 setNewAnnouncement(''); loadData();
                 showToast('Anuncio publicado', 'success');
               }}
-              className="mt-3 px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md text-xs font-semibold hover:opacity-90 transition-all"
+              className="mt-3 px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md text-xs font-semibold hover:opacity-90 transition-all"
             >
               Publicar
             </button>
           </div>
           <div className="space-y-2">
             {announcements.map(a => (
-              <div key={a.id} className="bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline p-4 rounded-lg flex justify-between items-center gap-3">
+              <div key={a.id} className="bg-tint/[0.02] border border-hairline p-4 rounded-lg flex justify-between items-center gap-3">
                 <p className="text-sm text-text-secondary flex-1">{a.message}</p>
                 <button aria-label="Eliminar"
                   onClick={async () => { await deleteAnnouncement(a.id); loadData(); }}
@@ -472,7 +473,7 @@ const AdminDesktop: React.FC = () => {
           <div className="p-4 bg-status-warning/5 border border-status-warning/20 rounded-md flex gap-3">
             <ShieldAlert size={18} className="text-status-warning-soft shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-amber-300 font-semibold text-xs">Modo mantenimiento</h4>
+              <h4 className="text-status-warning-soft font-semibold text-xs">Modo mantenimiento</h4>
               <p className="text-caption text-text-muted mt-1 leading-relaxed">Próximamente. Permitirá pausar el acceso a toda la plataforma.</p>
             </div>
           </div>
@@ -483,7 +484,7 @@ const AdminDesktop: React.FC = () => {
               showToast('Configuración guardada', 'success');
               setIsConfigOpen(false);
             }}
-            className="w-full py-3 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-sm rounded-md shadow-glow hover:opacity-90 transition-all"
+            className="w-full py-3 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-semibold text-sm rounded-md shadow-glow hover:opacity-90 transition-all"
           >
             Guardar cambios
           </button>

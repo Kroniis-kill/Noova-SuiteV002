@@ -13,7 +13,7 @@ const ItemConfigPanel: React.FC<ItemConfigPanelProps> = (props) => {
 
   return createPortal(
     <>
-      <div className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" style={{ zIndex: (props.zIndex || 10020) - 1 }} onClick={props.onClose} />
+      <div className="fixed inset-0 bg-scrim/80 backdrop-blur-sm transition-opacity" style={{ zIndex: (props.zIndex || 10020) - 1 }} onClick={props.onClose} />
       <div className="fixed inset-0 flex items-end lg:items-center justify-center p-0 lg:p-4 pointer-events-none" style={{ zIndex: props.zIndex || 10020 }}>
         <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 300, damping: 32, mass: 0.8 }} className="pointer-events-auto w-full lg:max-w-lg bg-surface-1 rounded-t-xl lg:rounded-lg border-t border-border-subtle lg:border shadow-modal flex flex-col h-[90dvh] lg:h-auto lg:max-h-[85vh] overflow-hidden">
 

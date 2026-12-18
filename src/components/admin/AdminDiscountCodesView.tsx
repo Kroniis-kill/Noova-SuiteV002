@@ -110,7 +110,7 @@ const AdminDiscountCodesView: React.FC = () => {
         </div>
         <button
           onClick={() => setIsCreateOpen(v => !v)}
-          className="bg-gradient-to-r from-brand-primary to-brand-accent text-white px-4 py-2.5 rounded-md text-sm font-semibold shadow-glow hover:opacity-90 transition-all flex items-center gap-2"
+          className="bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand px-4 py-2.5 rounded-md text-sm font-semibold shadow-glow hover:opacity-90 transition-all flex items-center gap-2"
         >
           <Plus size={16} /> Nuevo código
         </button>
@@ -184,7 +184,7 @@ const AdminDiscountCodesView: React.FC = () => {
             <button type="button" onClick={() => setIsCreateOpen(false)} className="px-4 py-2.5 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary transition-colors">
               Cancelar
             </button>
-            <button type="submit" disabled={isSaving} className="bg-brand-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-60">
+            <button type="submit" disabled={isSaving} className="bg-brand-primary text-on-brand px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-60">
               {isSaving ? 'Creando...' : 'Crear código'}
             </button>
           </div>

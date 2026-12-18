@@ -43,7 +43,7 @@ const SyncStatusWidget: React.FC = () => {
           {!isOnline ? <WifiOff size={22} /> : <Wifi size={22} className={isSyncing ? 'animate-pulse' : ''} />}
         </div>
         <div className="space-y-0.5">
-          <h4 className="text-[14px] font-black tracking-tight uppercase">
+          <h4 className="text-body font-black tracking-tight uppercase">
             {!isOnline ? 'Modo Sin Conexión' : 'Sync en curso'}
           </h4>
           <p className="text-caption opacity-60 font-bold tracking-tight">
@@ -61,7 +61,7 @@ const SyncStatusWidget: React.FC = () => {
             whileTap={{ scale: 0.95 }}
             onClick={() => processSyncQueue()}
             disabled={isSyncing}
-            className="flex items-center gap-2 px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hi text-white rounded-full text-tiny font-semibold uppercase tracking-wider transition-all shadow-glow-sm disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2.5 bg-brand-primary hover:bg-brand-primary-hi text-on-brand rounded-full text-tiny font-semibold uppercase tracking-wider transition-all shadow-glow-sm disabled:opacity-50"
           >
             <RefreshCw size={14} className={isSyncing ? 'animate-spin' : ''} />
             {isSyncing ? 'Subiendo' : 'Subir Ahora'}

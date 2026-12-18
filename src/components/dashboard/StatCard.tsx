@@ -19,12 +19,12 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, icon: Icon, trend, tr
   
   const getColorClasses = () => {
     switch (color) {
-      case 'primary': return 'from-brand-primary to-brand-accent text-white';
-      case 'emerald': return 'from-status-success to-teal-500 text-white';
-      case 'amber': return 'from-status-expiring-soft to-status-warning text-white';
-      case 'red': return 'from-status-danger to-rose-600 text-white';
-      case 'blue': return 'from-status-info to-cyan-500 text-white';
-      default: return 'from-zinc-700 to-zinc-600 text-text-primary';
+      case 'primary': return 'from-brand-primary to-brand-accent text-on-brand';
+      case 'emerald': return 'from-status-success to-accent-teal text-on-brand';
+      case 'amber': return 'from-status-expiring-soft to-status-warning text-on-brand';
+      case 'red': return 'from-status-danger to-accent-rose text-on-brand';
+      case 'blue': return 'from-status-info to-accent-cyan text-on-brand';
+      default: return 'from-status-neutral/60 to-status-neutral/40 text-text-primary';
     }
   };
 

@@ -42,7 +42,7 @@ const INPUT =
 
 const TAG_BRAND = 'bg-brand-primary/10 text-brand-primary border-brand-primary/20';
 const TAG_WARN = 'bg-status-warning/10 text-status-warning-soft border-status-warning/20';
-const TAG_NEUTRAL = 'bg-[rgb(var(--fg-rgb))]/5 text-text-muted border-border-subtle';
+const TAG_NEUTRAL = 'bg-tint/5 text-text-muted border-border-subtle';
 
 interface Combo {
   key: string;
@@ -288,7 +288,7 @@ const RefundPage: React.FC<RefundPageProps> = ({ onBack }) => {
           ) : (
             <div className="flex items-start justify-between gap-3 bg-surface-sunken border border-border-subtle rounded-xl px-3 py-3">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white text-[14px] font-bold shrink-0">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-on-brand text-body font-bold shrink-0">
                   {selectedClient?.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0">
@@ -370,9 +370,9 @@ const RefundPage: React.FC<RefundPageProps> = ({ onBack }) => {
                               key={s.id}
                               type="button"
                               onClick={() => toggleSale(s)}
-                              className="w-full flex items-center gap-3 px-3 py-3 border-t border-hairline text-left active:bg-[rgb(var(--fg-rgb))]/5 transition-colors"
+                              className="w-full flex items-center gap-3 px-3 py-3 border-t border-hairline text-left active:bg-tint/5 transition-colors"
                             >
-                              <span className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-all ${on ? 'bg-brand-primary border-brand-primary text-white' : 'border-zinc-600'}`}>
+                              <span className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-all ${on ? 'bg-brand-primary border-brand-primary text-on-brand' : 'border-border-strong'}`}>
                                 {on && <Check size={12} strokeWidth={3} />}
                               </span>
                               <span className="flex-1 min-w-0">
@@ -474,7 +474,7 @@ const RefundPage: React.FC<RefundPageProps> = ({ onBack }) => {
             <div className="flex gap-2 mt-4">
               <button
                 onClick={handleCalculate}
-                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold text-sm shadow-glow-sm active:scale-[0.98] transition"
+                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-bold text-sm shadow-glow-sm active:scale-[0.98] transition"
               >
                 Calcular reembolso
               </button>
@@ -519,7 +519,7 @@ const RefundPage: React.FC<RefundPageProps> = ({ onBack }) => {
                       <p className="text-tiny text-text-disabled">{r.used} usados · {r.remaining} restantes de {r.duration} d</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-body-sm font-black text-emerald-300">${fmt(r.refund)} {mainCurrency}</p>
+                      <p className="text-body-sm font-black text-status-success-soft">${fmt(r.refund)} {mainCurrency}</p>
                       <p className="text-tiny text-text-disabled">${fmt(r.refundSub)} {subCurrency}</p>
                     </div>
                   </div>
@@ -550,7 +550,7 @@ const RefundPage: React.FC<RefundPageProps> = ({ onBack }) => {
               <div className="relative z-10 mt-5 p-3 rounded-md bg-status-warning/5 border border-status-warning/20 flex gap-2.5">
                 <AlertTriangle size={14} className="text-status-warning-soft shrink-0 mt-0.5" />
                 <p className="text-caption leading-relaxed text-text-muted">
-                  Este cálculo es una <span className="text-amber-300">estimación basada en el costo diario proporcional</span>. El monto real puede variar según las políticas de reembolso de cada servicio.
+                  Este cálculo es una <span className="text-status-warning-soft">estimación basada en el costo diario proporcional</span>. El monto real puede variar según las políticas de reembolso de cada servicio.
                 </p>
               </div>
             </motion.div>
@@ -572,7 +572,7 @@ const RefundPage: React.FC<RefundPageProps> = ({ onBack }) => {
         renderItem={(r: { client: Client; count: number; nearest: number }) => (
           <div className="p-4 rounded-xl border mb-2 flex items-center justify-between gap-3 transition-all bg-surface-1 border-hairline hover:bg-surface-zinc active:scale-[0.98]">
             <div className="flex items-center gap-4 min-w-0">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white text-sm font-bold shadow-lg border border-border-subtle shrink-0">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-on-brand text-sm font-bold shadow-lg border border-border-subtle shrink-0">
                 {r.client.name.substring(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0">
@@ -619,7 +619,7 @@ const ResultRow: React.FC<{
   icon: string; label: string; value: string; sub?: string;
   tone?: 'red' | 'emerald'; bold?: boolean;
 }> = ({ icon, label, value, sub, tone, bold }) => {
-  const valueColor = tone === 'red' ? 'text-red-300' : tone === 'emerald' ? 'text-emerald-300' : 'text-text-primary';
+  const valueColor = tone === 'red' ? 'text-status-danger-soft' : tone === 'emerald' ? 'text-status-success-soft' : 'text-text-primary';
   return (
     <div className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-surface-sunken/60 border border-hairline ${bold ? 'border-status-success/30' : ''}`}>
       <div className="flex items-center gap-2.5 min-w-0">

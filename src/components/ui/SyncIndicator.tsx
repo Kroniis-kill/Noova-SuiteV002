@@ -102,8 +102,8 @@ const SyncIndicator: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -10, scale: 0.92, filter: 'blur(4px)' }}
             transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.8 }}
-            className="pointer-events-auto flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-full border border-border-subtle backdrop-blur-xl shadow-[0_12px_32px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)] max-w-[92vw]"
-            style={{ background: 'linear-gradient(180deg, rgba(24,24,28,0.88) 0%, rgba(12,12,14,0.9) 100%)' }}
+            className="pointer-events-auto flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-full border border-border-subtle backdrop-blur-xl shadow-[0_12px_32px_-14px_rgb(var(--shadow-rgb)/0.75),inset_0_1px_0_rgb(var(--fg-rgb)/0.06)] max-w-[92vw]"
+            style={{ background: 'linear-gradient(180deg, rgb(var(--surface-3) / 0.88) 0%, rgb(var(--surface-sunken) / 0.9) 100%)' }}
           >
             {view.key === 'saving' && (
               <>
@@ -155,7 +155,7 @@ const SyncIndicator: React.FC = () => {
                   </span>
                 </div>
                 {view.pending > 0 && (
-                  <button type="button" onClick={() => processSyncQueue()} className="ml-1 px-2.5 py-1 rounded-full bg-brand-primary text-white text-tiny font-bold hover:brightness-110 active:scale-95 transition">
+                  <button type="button" onClick={() => processSyncQueue()} className="ml-1 px-2.5 py-1 rounded-full bg-brand-primary text-on-brand text-tiny font-bold hover:brightness-110 active:scale-95 transition">
                     Subir
                   </button>
                 )}
@@ -202,7 +202,7 @@ const SyncIndicator: React.FC = () => {
                     Reintentar
                   </button>
                 )}
-                <button type="button" onClick={close} aria-label="Cerrar" className="w-5 h-5 rounded-full hover:bg-[rgb(var(--fg-rgb))]/10 text-text-primary/50 flex items-center justify-center transition shrink-0">
+                <button type="button" onClick={close} aria-label="Cerrar" className="w-5 h-5 rounded-full hover:bg-tint/10 text-text-primary/50 flex items-center justify-center transition shrink-0">
                   <X size={11} />
                 </button>
               </>

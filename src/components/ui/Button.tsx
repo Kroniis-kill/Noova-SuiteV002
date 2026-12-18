@@ -13,42 +13,44 @@ import { cx } from '../../utils/cx';
  *  - ghost     → sin fondo (acciones de baja jerarquía, "Cancelar")
  *  - danger    → rojo sólido (acciones destructivas)
  *  - success   → verde sólido (confirmaciones positivas)
+ *  - inverse   → alto contraste (blanco en oscuro / oscuro en claro) para CTA sobre fondos neutros
  *
- * Tamaños: sm (40px) · md (48px, default) · lg (52px, botón principal de modal).
+ * Tamaños (tokens --control-*): sm 40px · md 48px (default) · lg 52px (botón principal de modal).
  * Con `iconOnly` el botón es cuadrado y `aria-label` es obligatorio.
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success' | 'inverse';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold shadow-glow-primary hover:brightness-110',
+    'bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-bold shadow-glow-primary hover:brightness-110',
   secondary:
     'bg-surface-3 text-text-secondary font-semibold border border-border-subtle hover:bg-surface-4 hover:text-text-primary',
   outline:
-    'bg-transparent text-text-primary font-semibold border border-border-strong hover:bg-[rgb(var(--fg-rgb))]/5',
+    'bg-transparent text-text-primary font-semibold border border-border-strong hover:bg-tint/5',
   ghost:
-    'bg-transparent text-text-muted font-semibold hover:bg-[rgb(var(--fg-rgb))]/5 hover:text-text-primary',
-  danger: 'bg-status-danger text-white font-bold shadow-glow-danger hover:brightness-110',
-  success: 'bg-status-success text-white font-bold hover:brightness-110',
+    'bg-transparent text-text-muted font-semibold hover:bg-tint/5 hover:text-text-primary',
+  danger: 'bg-status-danger text-on-brand font-bold shadow-glow-danger hover:brightness-110',
+  success: 'bg-status-success text-on-brand font-bold hover:brightness-110',
+  inverse: 'bg-inverse text-on-inverse font-bold shadow-md hover:brightness-95',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-10 px-4 text-xs gap-1.5',
-  md: 'h-12 px-5 text-sm gap-2',
-  lg: 'h-[52px] px-6 text-sm gap-2',
+  sm: 'h-control-sm px-4 text-xs gap-1.5',
+  md: 'h-control-md px-5 text-sm gap-2',
+  lg: 'h-control-lg px-6 text-sm gap-2',
 };
 
 const ICON_SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'tap-44 h-10 w-10',
-  md: 'h-11 w-11',
-  lg: 'h-12 w-12',
+  sm: 'tap-44 h-control-sm w-control-sm',
+  md: 'h-control-md w-control-md',
+  lg: 'h-control-lg w-control-lg',
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-md select-none whitespace-nowrap ' +
-  'transition-all duration-150 ease-out-soft active:scale-[0.98] ' +
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ' +
+  'inline-flex items-center justify-center rounded-control select-none whitespace-nowrap ' +
+  'transition-all duration-fast ease-out-soft active:scale-[0.98] ' +
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ' +
   'disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:active:scale-100 disabled:hover:brightness-100';
 
 type NativeButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'>;

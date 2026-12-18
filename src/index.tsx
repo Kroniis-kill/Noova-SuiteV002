@@ -5,6 +5,7 @@ import App from './App';
 import NativeSplash from './components/ui/NativeSplash';
 import AdminPortalApp from './pages/admin-portal/AdminPortalApp';
 import { Capacitor } from '@capacitor/core';
+import './styles/tokens.css';
 import './index.css'; 
 
 // Register Service Worker for Push Notifications

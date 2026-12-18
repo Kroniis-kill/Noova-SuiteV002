@@ -22,7 +22,7 @@ const SearchListModal: React.FC<SearchListModalProps> = ({ isOpen, onClose, item
   useEffect(() => { if (isOpen) setSearch(''); }, [isOpen]);
   if (!isOpen || typeof document === 'undefined' || !document.body) return null;
   return createPortal(
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end lg:items-center justify-center h-[100dvh]" style={{ zIndex: zIndex || 10050 }} onClick={onClose}>
+    <div className="fixed inset-0 bg-scrim/60 backdrop-blur-sm flex items-end lg:items-center justify-center h-[100dvh]" style={{ zIndex: zIndex || 10050 }} onClick={onClose}>
       <motion.div initial={{ opacity: 0, scale: 0.98, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98, y: 20 }} transition={{ type: "spring", stiffness: 300, damping: 30 }} className="bg-surface-1 w-full lg:max-w-md rounded-t-xl lg:rounded-xl lg:mx-6 border-t lg:border border-border-subtle shadow-modal overflow-hidden flex flex-col max-h-[85dvh] lg:max-h-[75dvh]" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between shrink-0 bg-surface-1 border-b border-hairline px-[var(--mobile-side-pad)] lg:px-6 py-5 lg:py-4">
           <h3 className="text-lg lg:text-sm lg:uppercase lg:tracking-eyebrow font-extrabold text-text-primary">{title}</h3>

@@ -93,7 +93,7 @@ const ScrollFloatingActions: React.FC<ScrollFloatingActionsProps> = ({ onAdd, ac
               {/* Scroll Top Button */}
               <button aria-label="Volver arriba" 
                 onClick={scrollToTop}
-                className="w-12 h-12 bg-[rgb(var(--fg-rgb))]/5 backdrop-blur-md border border-border-subtle rounded-md flex items-center justify-center text-text-primary shadow-lg active:scale-90 transition-transform"
+                className="w-12 h-12 bg-tint/5 backdrop-blur-md border border-border-subtle rounded-md flex items-center justify-center text-text-primary shadow-lg active:scale-90 transition-transform"
               >
                  <ArrowUp size={20} />
               </button>
@@ -115,7 +115,7 @@ const ScrollFloatingActions: React.FC<ScrollFloatingActionsProps> = ({ onAdd, ac
                         transition={{ delay: idx * 0.05, type: 'spring', stiffness: 400, damping: 25 }}
                         className="flex items-center gap-3"
                       >
-                        <span className="text-xs font-semibold text-white bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-border-subtle shadow-lg">
+                        <span className="text-xs font-semibold text-on-brand bg-scrim/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-border-subtle shadow-lg">
                           {action.label}
                         </span>
                         <button
@@ -137,7 +137,7 @@ const ScrollFloatingActions: React.FC<ScrollFloatingActionsProps> = ({ onAdd, ac
               {(onAdd || (actions && actions.length > 0)) && (
                 <button aria-label="Agregar" 
                   onClick={handleMainClick}
-                  className={`w-14 h-14 bg-gradient-to-tr from-brand-primary to-brand-accent rounded-lg flex items-center justify-center text-white shadow-[0_0_30px_-5px_rgba(106,44,255,0.6)] active:scale-90 transition-all border-2 border-surface-3 z-10 ${isMenuOpen ? 'rotate-45' : 'rotate-0'}`}
+                  className={`w-14 h-14 bg-gradient-to-tr from-brand-primary to-brand-accent rounded-lg flex items-center justify-center text-on-brand shadow-[0_0_30px_-5px_rgb(var(--brand-primary)/0.6)] active:scale-90 transition-all border-2 border-surface-3 z-10 ${isMenuOpen ? 'rotate-45' : 'rotate-0'}`}
                 >
                    <Plus size={28} strokeWidth={2.5} />
                 </button>

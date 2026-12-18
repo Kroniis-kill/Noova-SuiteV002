@@ -467,7 +467,7 @@ const SaleModal: React.FC<SaleModalProps> = ({ isOpen, onClose, initialData, zIn
                             <p className="text-caption text-text-disabled font-medium mb-2">Paso 1 de 2 · Cliente y servicios</p>
                             <div className="flex gap-1.5">
                                 <div className="flex-1 h-[3px] rounded-full bg-brand-primary" />
-                                <div className="flex-1 h-[3px] rounded-full bg-[rgb(var(--fg-rgb))]/10" />
+                                <div className="flex-1 h-[3px] rounded-full bg-tint/10" />
                             </div>
                         </div>
 
@@ -487,7 +487,7 @@ const SaleModal: React.FC<SaleModalProps> = ({ isOpen, onClose, initialData, zIn
                                 </div>
                             ) : (
                                 <div className="flex items-center gap-3 bg-surface-3 p-3 rounded-xl border border-hairline animate-fade-in">
-                                    <div className="w-11 h-11 rounded-full bg-brand-primary flex items-center justify-center text-white font-bold text-sm shrink-0">
+                                    <div className="w-11 h-11 rounded-full bg-brand-primary flex items-center justify-center text-on-brand font-bold text-sm shrink-0">
                                         {selectedClient?.name?.substring(0, 2).toUpperCase()}
                                     </div>
                                     <div className="flex-1 min-w-0">
@@ -521,10 +521,10 @@ const SaleModal: React.FC<SaleModalProps> = ({ isOpen, onClose, initialData, zIn
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-bold text-text-primary truncate">{item.serviceName}</p>
                                                 <p className="text-caption text-text-disabled font-mono truncate mt-0.5">{item.accountEmail}</p>
-                                                <span className="inline-block mt-1 text-tiny font-semibold px-2 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-muted">{SALE_TYPE_LABELS[item.saleType] || item.saleType}</span>
+                                                <span className="inline-block mt-1 text-tiny font-semibold px-2 py-0.5 rounded-full bg-tint/5 text-text-muted">{SALE_TYPE_LABELS[item.saleType] || item.saleType}</span>
                                             </div>
                                             <div className="flex flex-col items-end gap-1.5 shrink-0">
-                                                <span className="text-[15px] font-bold text-status-success-soft">${item.amount.toFixed(2)}</span>
+                                                <span className="text-body-lg font-bold text-status-success-soft">${item.amount.toFixed(2)}</span>
                                                 <button aria-label="Quitar servicio" onClick={(e) => { e.stopPropagation(); setCart(cart.filter(i => i.tempId !== item.tempId)); }} className="tap-44 w-8 h-8 flex items-center justify-center bg-status-danger/10 text-status-danger rounded-lg hover:bg-status-danger/20 transition-colors"><Trash2 size={14} /></button>
                                             </div>
                                         </div>
@@ -619,7 +619,7 @@ const SaleModal: React.FC<SaleModalProps> = ({ isOpen, onClose, initialData, zIn
                             <div>
                                 <label className="text-tiny font-bold text-text-disabled uppercase tracking-widest ml-1 mb-2 block">Billetera destino</label>
                                 <div className="bg-surface-3 border border-hairline rounded-xl overflow-hidden">
-                                    <button onClick={() => { haptic('nav'); setModalSearch('wallet'); }} className="w-full h-16 px-4 flex items-center gap-3 text-left active:bg-[rgb(var(--fg-rgb))]/[0.03] transition-colors group">
+                                    <button onClick={() => { haptic('nav'); setModalSearch('wallet'); }} className="w-full h-16 px-4 flex items-center gap-3 text-left active:bg-tint/[0.03] transition-colors group">
                                         <div className={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${selectedWallet ? 'bg-brand-primary/15 text-brand-primary-hi' : 'bg-surface-sunken text-text-disabled'}`}>
                                             <Wallet size={19} />
                                         </div>
@@ -704,9 +704,9 @@ const SaleModal: React.FC<SaleModalProps> = ({ isOpen, onClose, initialData, zIn
         filterFn={(c, q) => c.name.toLowerCase().includes(q) || (c.phone || '').includes(q)} 
         zIndex={zIndex ? zIndex + 200 : undefined} 
         renderItem={(c: Client) => (
-            <div className={`p-4 rounded-xl border mb-2 flex items-center justify-between transition-all ${c.isBlocked ? 'bg-red-900/10 border-status-danger/20 opacity-50' : 'bg-surface-1 border-hairline hover:bg-surface-zinc active:scale-[0.98]'}`}>
+            <div className={`p-4 rounded-xl border mb-2 flex items-center justify-between transition-all ${c.isBlocked ? 'bg-status-danger/10 border-status-danger/20 opacity-50' : 'bg-surface-1 border-hairline hover:bg-surface-zinc active:scale-[0.98]'}`}>
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white text-sm font-bold shadow-lg border border-border-subtle">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-on-brand text-sm font-bold shadow-lg border border-border-subtle">
                         {c.name.substring(0,2).toUpperCase()}
                     </div>
                     <div>
@@ -718,9 +718,9 @@ const SaleModal: React.FC<SaleModalProps> = ({ isOpen, onClose, initialData, zIn
             </div>
         )} 
       />
-      <SearchListModal isOpen={modalSearch === 'service'} onClose={() => setModalSearch(null)} items={services} onSelect={(s: Service) => setTempServiceId(s.id)} title="Elegir Plataforma" filterFn={(s, q) => s.name.toLowerCase().includes(q)} zIndex={zIndex ? zIndex + 200 : undefined} renderItem={(s: Service) => (<div className="p-4 rounded-xl bg-surface-1 border border-hairline mb-1 flex justify-between items-center hover:border-brand-primary/40 transition-all"><div className="flex items-center gap-4"><div className="w-10 h-10 rounded-sm bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center border border-hairline overflow-hidden">{s.image_url ? <img alt="" src={s.image_url} className="w-full h-full object-cover" /> : <Layers size={20} className="text-text-disabled" />}</div><span className="text-sm font-bold text-text-primary">{s.name}</span></div><span className="text-micro font-black text-text-disabled uppercase tracking-widest">{s.screens} Cupos</span></div>)} />
+      <SearchListModal isOpen={modalSearch === 'service'} onClose={() => setModalSearch(null)} items={services} onSelect={(s: Service) => setTempServiceId(s.id)} title="Elegir Plataforma" filterFn={(s, q) => s.name.toLowerCase().includes(q)} zIndex={zIndex ? zIndex + 200 : undefined} renderItem={(s: Service) => (<div className="p-4 rounded-xl bg-surface-1 border border-hairline mb-1 flex justify-between items-center hover:border-brand-primary/40 transition-all"><div className="flex items-center gap-4"><div className="w-10 h-10 rounded-sm bg-tint/5 flex items-center justify-center border border-hairline overflow-hidden">{s.image_url ? <img alt="" src={s.image_url} className="w-full h-full object-cover" /> : <Layers size={20} className="text-text-disabled" />}</div><span className="text-sm font-bold text-text-primary">{s.name}</span></div><span className="text-micro font-black text-text-disabled uppercase tracking-widest">{s.screens} Cupos</span></div>)} />
       <SearchListModal isOpen={modalSearch === 'account'} onClose={() => setModalSearch(null)} items={availableAccounts} onSelect={(a: Account) => setTempAccountId(a.id)} title="Seleccionar Stock" filterFn={(a, q) => a.email.toLowerCase().includes(q)} zIndex={zIndex ? zIndex + 200 : undefined} renderItem={(a: Account) => (<div className="p-4 rounded-xl bg-surface-1 border border-hairline mb-1 flex justify-between items-center hover:border-brand-primary/40 transition-all"><div className="flex flex-col min-w-0 pr-3"><span className="text-sm font-bold text-text-primary truncate max-w-[200px] leading-tight">{a.email}</span><span className="text-tiny font-mono text-text-disabled mt-1">Expira: {a.endDate}</span></div><div className="flex flex-col items-end"><span className={`text-micro font-black text-status-success-soft uppercase bg-status-success/10 px-2 py-1 rounded-xl border border-status-success/20 tracking-widest`}>Disponible</span><span className="text-nano text-text-faint font-bold mt-1">{a.maxScreens - calculateOccupancy(a)} LIBRES</span></div></div>)} />
-      <SearchListModal isOpen={modalSearch === 'wallet'} onClose={() => setModalSearch(null)} items={financialAccounts.filter(f => f.isActive !== false)} onSelect={(w: FinancialAccount) => setWalletId(w.id)} title="Billetera de Cobro" filterFn={(w, q) => w.name.toLowerCase().includes(q)} zIndex={zIndex ? zIndex + 200 : undefined} renderItem={(w: FinancialAccount) => (<div className="p-4 rounded-xl bg-surface-1 border border-hairline mb-1 flex justify-between items-center hover:border-brand-primary/40 transition-all"><div className="flex items-center gap-4"><div className="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary border border-brand-primary/20 shadow-sm"><Wallet size={18} /></div><span className="text-sm font-bold text-text-primary">{w.name}</span></div><span className="text-tiny font-bold text-text-disabled font-mono tracking-widest bg-[rgb(var(--fg-rgb))]/5 px-2 py-1 rounded-xl">{w.currency}</span></div>)} />
+      <SearchListModal isOpen={modalSearch === 'wallet'} onClose={() => setModalSearch(null)} items={financialAccounts.filter(f => f.isActive !== false)} onSelect={(w: FinancialAccount) => setWalletId(w.id)} title="Billetera de Cobro" filterFn={(w, q) => w.name.toLowerCase().includes(q)} zIndex={zIndex ? zIndex + 200 : undefined} renderItem={(w: FinancialAccount) => (<div className="p-4 rounded-xl bg-surface-1 border border-hairline mb-1 flex justify-between items-center hover:border-brand-primary/40 transition-all"><div className="flex items-center gap-4"><div className="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary border border-brand-primary/20 shadow-sm"><Wallet size={18} /></div><span className="text-sm font-bold text-text-primary">{w.name}</span></div><span className="text-tiny font-bold text-text-disabled font-mono tracking-widest bg-tint/5 px-2 py-1 rounded-xl">{w.currency}</span></div>)} />
     </>
   );
 };

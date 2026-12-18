@@ -3,181 +3,15 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* ===== Premium Dark · Design Tokens (tema por defecto) ===== */
-
-  /* Superficies (escala de elevación) — RGB channels para soportar alpha modifiers */
-  color-scheme: dark;
-
-  --bg:                10 10 10;
-  --surface-1:         18 18 18;
-  --surface-2:         22 22 22;
-  --surface-3:         28 28 30;
-  --surface-4:         39 39 42;
-  --surface-sunken:    9 9 11;
-  --surface-zinc:      24 24 27;
-
-  /* Marcas de terceros (canales sociales) — no cambian con el tema */
-  --brand-whatsapp:    37 211 102;
-  --brand-telegram:    0 136 204;
-
-  /* Bordes (hairlines) — mantienen rgba directo */
-  --border-hairline:   rgba(255,255,255,0.05);
-  --border-subtle:     rgba(255,255,255,0.08);
-  --border-strong:     rgba(255,255,255,0.14);
-
-  /* Canal RGB del "primer plano" (blanco en oscuro, negro en claro).
-     Se usa para overlays/hairlines con opacidad arbitraria que antes
-     estaban escritos como white/[x] directo en los componentes, p.ej.
-     border-[rgb(var(--fg-rgb))]/10 — así se invierten solos al cambiar
-     de tema sin tocar cada componente uno por uno. */
-  --fg-rgb:            255 255 255;
-
-  /* Texto */
-  --text-primary:      255 255 255;
-  --text-secondary:    212 212 216;
-  --text-muted:        161 161 170;
-  --text-disabled:     134 134 143;   /* ≥4.5:1 sobre las superficies oscuras (antes 3.5–4.1) */
-  --text-faint:        82 82 91;
-
-  /* Marca y acentos — consistentes en ambos temas (identidad de marca) */
-  --brand-primary:     106 44 255;
-  --brand-primary-hi:  124 77 255;
-  --brand-accent:      255 20 147;
-  --brand-lime:        188 255 0;
-  --brand-gradient:    linear-gradient(135deg, #6A2CFF 0%, #FF1493 100%);
-
-  /* Estado */
-  --status-success:    16 185 129;
-  --status-danger:     239 68 68;
-  --status-warning:    245 158 11;
-  --status-info:       59 130 246;
-
-  /* Estado — variante "soft" (más clara, para texto legible sobre fondo
-     oscuro). Formaliza un patrón que ya era consistente en toda la app
-     (texto en shade-400, fondos/bordes en shade-500) pero vivía como
-     clases crudas de Tailwind en vez de tokens del sistema. Mismos
-     valores RGB exactos que antes — cero cambio visual. */
-  --status-success-soft:  52 211 153;
-  --status-danger-soft:   248 113 113;
-  --status-warning-soft:  251 191 36;
-  --status-info-soft:     96 165 250;
-
-  /* Quinto estado semántico real, usado de forma consistente en toda la
-     app para "vence hoy / expira pronto" — un estado intermedio genuino
-     entre warning (aviso general) y danger (ya vencido), no un color
-     decorativo. Se formaliza en vez de forzarlo dentro de warning/danger
-     y perder esa distinción. */
-  --status-expiring:      249 115 22;
-  --status-expiring-soft: 251 146 60;
-
-  /* Radios (escala 4-8-12-16-24-32) */
-  --radius-xs:   6px;
-  --radius-sm:   10px;
-  --radius-md:   14px;
-  --radius-lg:   18px;
-  --radius-xl:   24px;
-  --radius-2xl:  32px;
-  --radius-pill: 999px;
-
-  /* Sombras y glows */
-  --shadow-sm:         0 2px 6px -2px rgba(0,0,0,0.4);
-  --shadow-md:         0 8px 24px -8px rgba(0,0,0,0.5);
-  --shadow-lg:         0 20px 50px -10px rgba(0,0,0,0.8);
-  --shadow-modal:      0 30px 80px -20px rgba(0,0,0,0.9);
-  --glow-primary:      0 8px 25px -6px rgba(106,44,255,0.6);
-  --glow-primary-sm:   0 0 15px -3px rgba(106,44,255,0.4);
-  --glow-primary-md:   0 0 25px -5px rgba(106,44,255,0.5);
-  --glow-accent:       0 0 12px rgba(255,20,147,0.5);
-
-  /* Tipografía: tracking premium */
-  --tracking-tight:    -0.02em;
-  --tracking-uppercase: 0.2em;
-
-  /* Capas (z-index) — ÚNICA fuente de verdad. Orden de menor a mayor:
-     contenido < nav < header < dropdown < página completa < pantalla completa
-     < banner < modal (hojas incluidas, apiladas por useDialog) < toast < alerta.
-     Usar siempre estos tokens (clases z-nav, z-header, z-banner, z-toast…).
-     No escribir z-[N] ni zIndex numérico nuevo. */
-  --z-base:          0;
-  --z-nav:           50;
-  --z-header:        100;
-  --z-dropdown:      110;
-  --z-page:          150;      /* vistas a pantalla completa dentro de la app (detalle de venta) */
-  --z-fullscreen:    200;      /* splash, onboarding, suscripción vencida */
-  --z-banner:        9990;     /* avisos in-app flotantes: sobre la página, bajo cualquier modal */
-  --z-blocking:      9999;     /* overlays que bloquean la app (cargando, sincronizando) */
-  --z-sync-overlay:  var(--z-blocking);
-  --z-modal-base:    10000;
-  --z-modal-overlay: 10001;
-  --z-modal-content: 10002;
-  --z-modal-top:     20000;
-  --z-lockout:       99999;    /* acceso bloqueado: por encima de cualquier modal */
-  --z-toast:         100000;
-  --z-alert-overlay: 100100;
-  --z-alert:         100101;
-
-  /* Consistencia Visual */
-  --mobile-side-pad:  0.75rem;   /* 12px — tighter side margins */
-  --desktop-side-pad: 2.5rem;
-
-  /* Motion */
-  --ease-out-soft:    cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast:    150ms;
-  --duration-base:    250ms;
-}
-
-/* ===== Tema Claro ===== */
-/* Se activa agregando la clase .light al <html>. Cubre exactamente los
-   mismos tokens que el tema oscuro de arriba, así que cualquier
-   componente que ya use los tokens del sistema (bg-surface-*, text-*,
-   border-hairline/subtle/strong, etc.) cambia de tema automáticamente,
-   sin necesitar clases especiales por componente. Marca y colores de
-   estado se mantienen — solo cambian superficies, texto, bordes y
-   sombras para adaptarse a fondo claro. */
-:root.light {
-  color-scheme: light;
-
-  --bg:                246 246 248;
-  --surface-1:         255 255 255;
-  --surface-2:         250 250 251;
-  --surface-3:         244 244 246;
-  --surface-4:         233 233 237;
-  --surface-sunken:    237 237 240;
-  --surface-zinc:      241 241 243;
-
-  --border-hairline:   rgba(0,0,0,0.06);
-  --border-subtle:     rgba(0,0,0,0.09);
-  --border-strong:     rgba(0,0,0,0.16);
-
-  --fg-rgb:            0 0 0;
-
-  --text-primary:      24 24 27;
-  --text-secondary:    63 63 70;
-  --text-muted:        90 90 100;      /* ≥5.6:1 sobre las superficies claras (antes 4.0–4.8) */
-  --text-disabled:     112 112 121;    /* ≥4.5:1 sobre fondo y tarjetas (antes 2.1–2.6) */
-  --text-faint:        192 192 197;
-
-  /* Variantes "soft" recalculadas para mantener contraste AA como TEXTO
-     sobre fondo claro (los valores del tema oscuro son claros y
-     pensados para leerse sobre negro; aquí se oscurecen). */
-  --status-success-soft:  5 150 105;
-  --status-danger-soft:   220 38 38;
-  --status-warning-soft:  180 83 9;
-  --status-info-soft:     29 78 216;
-  --status-expiring-soft: 194 65 12;
-
-  --shadow-sm:         0 1px 3px -1px rgba(24,24,27,0.08);
-  --shadow-md:         0 8px 20px -6px rgba(24,24,27,0.10);
-  --shadow-lg:         0 16px 40px -10px rgba(24,24,27,0.12);
-  --shadow-modal:      0 24px 60px -15px rgba(24,24,27,0.18);
-  --glow-primary:      0 8px 25px -8px rgba(106,44,255,0.35);
-  --glow-primary-sm:   0 0 15px -4px rgba(106,44,255,0.25);
-  --glow-primary-md:   0 0 25px -6px rgba(106,44,255,0.3);
-  --glow-accent:       0 0 12px rgba(255,20,147,0.25);
-}
+/* Las variables (colores, tipografía, radios, sombras…) viven en
+   src/styles/tokens.css — única fuente de verdad. Aquí solo hay estilos base. */
 
 @layer base {
+  /* Scrollbar (antes en index.html con colores fijos) */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--surface-4)); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--brand-primary)); }
+
   html, body {
     height: 100%;
     margin: 0;
@@ -213,7 +47,7 @@
 
   /* Normalización de inputs para evitar zoom en iOS y consistencia visual */
   input, select, textarea {
-    @apply bg-surface-sunken border border-border-subtle outline-none ring-0 focus:ring-2 focus:ring-brand-primary/40 text-sm text-text-primary font-sans placeholder:text-text-disabled rounded-[16px] transition-all;
+    @apply bg-surface-sunken border border-border-subtle outline-none ring-0 focus:border-brand-primary/60 text-sm text-text-primary font-sans placeholder:text-text-disabled rounded-control transition-all;
     box-shadow: none !important; 
     font-size: 16px !important; /* Mínimo 16px para evitar auto-zoom de iOS */
   }
@@ -248,7 +82,7 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold shadow-glow-primary transition-all active:scale-95 hover:brightness-110 hover:scale-[1.02];
+    @apply bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-bold shadow-glow-primary transition-all active:scale-95 hover:brightness-110 hover:scale-[1.02];
   }
 
   .view-container {
@@ -316,6 +150,6 @@ summary:focus-visible,
 [role="button"]:focus-visible,
 [role="tab"]:focus-visible,
 [role="switch"]:focus-visible {
-  outline: 2px solid rgb(var(--brand-primary));
+  outline: 2px solid rgb(var(--focus-ring));
   outline-offset: 2px;
 }

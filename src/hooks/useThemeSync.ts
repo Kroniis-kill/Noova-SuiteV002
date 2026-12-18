@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
+import { tokenHex } from '../theme/tokens';
 
 export type ThemePreference = 'dark' | 'light' | 'system';
 
 const STORAGE_KEY = 'noova-theme-preference';
-const THEME_COLOR_DARK = '#0a0a0a';
-const THEME_COLOR_LIGHT = '#f6f6f8';
 
 function resolveTheme(pref: ThemePreference): 'dark' | 'light' {
   if (pref === 'system') {
@@ -21,7 +20,7 @@ function applyTheme(pref: ThemePreference) {
   root.style.colorScheme = resolved;
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', resolved === 'light' ? THEME_COLOR_LIGHT : THEME_COLOR_DARK);
+  if (meta) meta.setAttribute('content', tokenHex('bg')); // color de fondo del tema activo (tokens.css)
 }
 
 /**

@@ -72,7 +72,7 @@ const PasswordChangeNotifyModal: React.FC<PasswordChangeNotifyModalProps> = ({
                        <p className="text-sm font-bold text-text-primary truncate">{client.name}</p>
                        <p className="text-tiny text-text-disabled truncate flex items-center gap-1">
                           {profile?.name || 'Perfil'} 
-                          <span className="w-1 h-1 bg-zinc-600 rounded-full" /> 
+                          <span className="w-1 h-1 bg-border-strong rounded-full" /> 
                           {client.phone}
                        </p>
                     </div>
@@ -88,7 +88,7 @@ const PasswordChangeNotifyModal: React.FC<PasswordChangeNotifyModalProps> = ({
         </div>
 
         <div className="pt-2 flex flex-col gap-3">
-           <button onClick={onClose} className="w-full py-3.5 bg-surface-3 text-text-muted font-semibold text-xs rounded-md hover:bg-[rgb(var(--fg-rgb))]/5 transition-colors">
+           <button onClick={onClose} className="w-full py-3.5 bg-surface-3 text-text-muted font-semibold text-xs rounded-md hover:bg-tint/5 transition-colors">
               Listo, cerrar
            </button>
         </div>

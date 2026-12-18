@@ -1,16 +1,7 @@
+import { ENTITY_COLORS } from '../theme/palette';
 
-export const getRandomColor = () => {
-  const colors = [
-    '#6366f1', // Indigo
-    '#8b5cf6', // Violet
-    '#ec4899', // Pink
-    '#10b981', // Emerald
-    '#f59e0b', // Amber
-    '#3b82f6', // Blue
-    '#f43f5e', // Rose
-    '#06b6d4', // Cyan
-  ];
-  return colors[Math.floor(Math.random() * colors.length)];
+export const getRandomColor = (): string => {
+  return ENTITY_COLORS[Math.floor(Math.random() * ENTITY_COLORS.length)];
 };
 
 export const getInitials = (name: string) => {

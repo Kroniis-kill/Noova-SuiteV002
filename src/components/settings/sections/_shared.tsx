@@ -12,8 +12,8 @@ export const styles = {
   label: "text-tiny font-semibold text-text-disabled uppercase tracking-wider mb-2 block ml-1",
   input: "w-full bg-surface-sunken border border-border-subtle rounded-xl px-4 h-[52px] text-sm text-text-primary outline-none focus:border-brand-primary/50 focus:shadow-glow-sm transition-all placeholder:text-text-disabled font-medium",
   textarea: "w-full bg-transparent text-sm text-text-secondary outline-none transition-all placeholder:text-text-disabled font-medium h-full resize-none leading-relaxed",
-  select: "w-full h-full bg-transparent text-[14px] text-text-primary px-4 outline-none appearance-none cursor-pointer font-medium rounded-xl",
-  buttonPrimary: "w-full h-[52px] bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-xl font-bold text-sm shadow-glow transition-all active:scale-[0.98] flex items-center justify-center gap-2 hover:brightness-110",
+  select: "w-full h-full bg-transparent text-body text-text-primary px-4 outline-none appearance-none cursor-pointer font-medium rounded-xl",
+  buttonPrimary: "w-full h-[52px] bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-xl font-bold text-sm shadow-glow transition-all active:scale-[0.98] flex items-center justify-center gap-2 hover:brightness-110",
   buttonDanger: "w-full h-[52px] bg-surface-1 border border-status-danger/20 text-status-danger-soft hover:bg-status-danger/10 rounded-xl font-bold text-sm transition-all flex items-center justify-between px-6 mb-3 active:scale-[0.98]",
   toggleContainer: "flex items-center justify-between bg-surface-sunken p-4 rounded-xl border border-border-subtle",
 };
@@ -21,7 +21,7 @@ export const styles = {
 export const StatusRow = ({ icon: Icon, label, status, color }: any) => (
   <div className="flex items-center justify-between p-4 bg-surface-sunken border border-border-subtle rounded-xl mb-3 last:mb-0">
      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle">
+        <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-tint/5 border border-border-subtle">
            <Icon size={18} className="text-text-muted" />
         </div>
         <span className="text-sm font-bold text-text-primary">{label}</span>

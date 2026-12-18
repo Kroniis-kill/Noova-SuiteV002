@@ -54,7 +54,7 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, accountCount, onC
       })}
     >
        {isActive && <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-primary" />}
-       <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[rgb(var(--fg-rgb))]/[0.03] to-transparent rounded-bl-full pointer-events-none transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
+       <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-tint/[0.03] to-transparent rounded-bl-full pointer-events-none transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
 
        <div className="flex justify-between items-start mb-3 relative z-10">
           <div className="flex items-center gap-3">
@@ -66,14 +66,14 @@ const ProviderCard: React.FC<ProviderCardProps> = ({ provider, accountCount, onC
              </div>
              
              <div className="min-w-0">
-                <h3 className={`text-[15px] font-bold truncate leading-tight ${isActive ? 'text-text-primary' : 'text-text-secondary group-hover:text-text-primary'}`}>{provider.name}</h3>
+                <h3 className={`text-body-lg font-bold truncate leading-tight ${isActive ? 'text-text-primary' : 'text-text-secondary group-hover:text-text-primary'}`}>{provider.name}</h3>
                 <div className="flex items-center gap-2 mt-1">
-                    <span className="text-caption text-text-disabled font-mono bg-[rgb(var(--fg-rgb))]/5 px-1.5 rounded border border-hairline truncate">{provider.whatsapp}</span>
-                    <div className="flex items-center gap-0.5 ml-1"><Star size={10} className="fill-amber-400 text-status-warning-soft" /><span className="text-tiny font-semibold text-status-warning-soft">{score.toFixed(1)}</span></div>
+                    <span className="text-caption text-text-disabled font-mono bg-tint/5 px-1.5 rounded border border-hairline truncate">{provider.whatsapp}</span>
+                    <div className="flex items-center gap-0.5 ml-1"><Star size={10} className="fill-status-warning-soft text-status-warning-soft" /><span className="text-tiny font-semibold text-status-warning-soft">{score.toFixed(1)}</span></div>
                 </div>
              </div>
           </div>
-          <div className="flex gap-1"><button aria-label="Editar" onClick={handleEditClick} className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-hairline"><Edit2 size={14} /></button></div>
+          <div className="flex gap-1"><button aria-label="Editar" onClick={handleEditClick} className="tap-44 w-8 h-8 rounded-full bg-tint/5 hover:bg-tint/10 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors border border-hairline"><Edit2 size={14} /></button></div>
        </div>
 
        <div className="flex items-center justify-between pt-3 border-t border-hairline relative z-10">

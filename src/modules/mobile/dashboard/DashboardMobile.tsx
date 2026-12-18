@@ -116,16 +116,16 @@ const MovementDetailModal: React.FC<{ isOpen: boolean; onClose: () => void; move
                     <div className="grid grid-cols-2 gap-4 pt-2">
                         <div>
                             <span className="text-text-disabled text-xs font-semibold uppercase block mb-1">Fecha</span>
-                            <span className="text-text-primary text-sm font-mono bg-[rgb(var(--fg-rgb))]/5 px-2 py-1 rounded-md">{date.toLocaleDateString()}</span>
+                            <span className="text-text-primary text-sm font-mono bg-tint/5 px-2 py-1 rounded-md">{date.toLocaleDateString()}</span>
                         </div>
                         <div>
                             <span className="text-text-disabled text-xs font-semibold uppercase block mb-1">Hora</span>
-                            <span className="text-text-primary text-sm font-mono bg-[rgb(var(--fg-rgb))]/5 px-2 py-1 rounded-md">{date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
+                            <span className="text-text-primary text-sm font-mono bg-tint/5 px-2 py-1 rounded-md">{date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
                         </div>
                     </div>
                     <div className="flex justify-between items-center pt-2">
                         <span className="text-text-disabled text-xs font-semibold uppercase">Método</span>
-                        <span className="text-text-primary text-xs font-semibold bg-[rgb(var(--fg-rgb))]/10 px-3 py-1 rounded-full capitalize">{movement.paymentMethod || 'Manual'}</span>
+                        <span className="text-text-primary text-xs font-semibold bg-tint/10 px-3 py-1 rounded-full capitalize">{movement.paymentMethod || 'Manual'}</span>
                     </div>
                 </div>
 
@@ -331,7 +331,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
         'add_client': {
           label: 'Cliente',
           icon: UserPlus,
-          color: 'text-indigo-400 group-hover:bg-indigo-400',
+          color: 'text-accent-indigo-soft group-hover:bg-accent-indigo',
           onClick: () => setIsClientModalOpen(true)
         },
         'add_reseller': {
@@ -343,7 +343,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
         'add_provider': {
           label: 'Proveedor',
           icon: Truck,
-          color: 'text-cyan-400 group-hover:bg-cyan-400',
+          color: 'text-accent-cyan-soft group-hover:bg-accent-cyan',
           onClick: () => setIsProviderModalOpen(true)
         },
         'agenda': {
@@ -355,13 +355,13 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
         'trash': {
           label: 'Papelera',
           icon: Trash2,
-          color: 'text-text-disabled group-hover:bg-zinc-500',
+          color: 'text-text-disabled group-hover:bg-status-neutral',
           onClick: () => setView('trash')
         },
         'reports': {
           label: 'Reportes',
           icon: BarChart3,
-          color: 'text-purple-400 group-hover:bg-purple-400',
+          color: 'text-accent-purple-soft group-hover:bg-accent-purple',
           onClick: () => setView('reports')
         },
         'refund': {
@@ -373,7 +373,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
         'inventory': {
           label: 'Inventario',
           icon: Package,
-          color: 'text-indigo-400 group-hover:bg-indigo-400',
+          color: 'text-accent-indigo-soft group-hover:bg-accent-indigo',
           onClick: () => setView('inventory')
         },
         'sales': {
@@ -391,7 +391,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
         'settings': {
           label: 'Ajustes',
           icon: Settings,
-          color: 'text-text-disabled group-hover:bg-zinc-500',
+          color: 'text-text-disabled group-hover:bg-status-neutral',
           onClick: () => setView('settings')
         },
       };
@@ -430,10 +430,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
   const isPro = subscription && subscription.plan !== 'free';
 
   const logoWrapperStyle = isAdmin 
-    ? "bg-gradient-to-br from-status-warning-soft to-yellow-600 shadow-[0_0_20px_rgba(251,191,36,0.6)] border border-yellow-500/50" 
+    ? "bg-gradient-to-br from-status-warning-soft to-status-warning shadow-[0_0_20px_rgb(var(--status-warning-soft)/0.6)] border border-status-warning/50" 
     : isPro
       ? "bg-gradient-to-tr from-brand-primary to-brand-accent shadow-glow-primary-sm" 
-      : "bg-gradient-to-tr from-zinc-500 to-zinc-700 border border-zinc-600 shadow-sm"; 
+      : "bg-gradient-to-tr from-status-neutral to-status-neutral/40 border border-border-strong shadow-sm"; 
 
   const convertToMain = (amount: number, fromCurrency: string) => {
     if (!amount || isNaN(amount)) return 0;
@@ -584,10 +584,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
   const getProfitStyle = () => {
       switch(profitStatus) {
           case 'loss':
-              return 'bg-status-danger/[0.06] border border-status-danger shadow-[0_0_20px_-5px_rgba(239,68,68,0.2)]';
+              return 'bg-status-danger/[0.06] border border-status-danger shadow-[0_0_20px_-5px_rgb(var(--status-danger)/0.2)]';
 
           case 'low':
-              return 'bg-status-warning/[0.06] border border-status-warning shadow-[0_0_20px_-5px_rgba(245,158,11,0.2)]';
+              return 'bg-status-warning/[0.06] border border-status-warning shadow-[0_0_20px_-5px_rgb(var(--status-warning)/0.2)]';
 
           default:
               return 'bg-surface-1 border border-border-subtle shadow-lg';
@@ -701,7 +701,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
   const syncFooter = {
     ok: { label: 'Sincronizado', dot: 'bg-brand-lime' },
     pending: { label: `${syncPending} por subir`, dot: 'bg-status-warning' },
-    sync: { label: 'Sincronizando', dot: 'bg-white animate-pulse' },
+    sync: { label: 'Sincronizando', dot: 'bg-on-brand animate-pulse' },
     offline: { label: 'Sin conexión', dot: 'bg-status-warning' },
     error: { label: 'Error al subir', dot: 'bg-status-danger' },
   }[syncState];
@@ -753,7 +753,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                       <Bell size={22} />
 
                       {expiringCount > 0 && (
-                          <span className="absolute top-0.5 right-0 min-w-[14px] h-[14px] px-1 rounded-full bg-brand-accent text-white text-nano font-black leading-[14px] text-center">
+                          <span className="absolute top-0.5 right-0 min-w-[14px] h-[14px] px-1 rounded-full bg-brand-accent text-on-brand text-nano font-black leading-[14px] text-center">
                               {expiringCount > 99 ? '99+' : expiringCount}
                           </span>
                       )}
@@ -789,28 +789,28 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
                           <div className="flex justify-between items-start relative z-20">
                               <div className="flex flex-col">
-                                  <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em] mb-2">
-                                      <PiggyBank size={12} className="text-white" />
+                                  <span className="flex items-center gap-2 text-on-brand/70 text-micro font-black uppercase tracking-eyebrow mb-2">
+                                      <PiggyBank size={12} className="text-on-brand" />
                                       Balance Total
                                   </span>
 
                                   <div className="flex items-baseline gap-1.5">
-                                      <span className="text-lg font-bold text-white/60">
+                                      <span className="text-lg font-bold text-on-brand/60">
                                         {settings.currency}
                                       </span>
 
-                                      <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
+                                      <h2 className="text-display leading-none font-black text-on-brand tracking-tight">
                                           {showBalance ? splitMoney(walletStats.totalMain).int : '•••••'}
 
-                                          <span className="text-[26px] text-white/50">
+                                          <span className="text-display-sm text-on-brand/50">
                                             .{showBalance ? splitMoney(walletStats.totalMain).dec : '••'}
                                           </span>
                                       </h2>
                                   </div>
 
                                   {settings.subCurrency && (
-                                      <p className="text-white/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
-                                          <RotateCcw size={9} className="text-white/70" />
+                                      <p className="text-on-brand/70 text-tiny font-semibold mt-1 flex items-center gap-1.5">
+                                          <RotateCcw size={9} className="text-on-brand/70" />
                                           {showBalance ? formatMoney(walletStats.secondaryTotal) : '••••'} {settings.subCurrency}
                                       </p>
                                   )}
@@ -818,20 +818,20 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
                               <button aria-label="Mostrar u ocultar balance"
                                 onClick={toggleBalance}
-                                className="tap-44 w-8 h-8 flex items-center justify-center text-white transition-all"
+                                className="tap-44 w-8 h-8 flex items-center justify-center text-on-brand transition-all"
                               >
                                   {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
                               </button>
                           </div>
 
-                          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-micro font-semibold uppercase tracking-wider relative z-20">
-                              <div className="text-white/60">
+                          <div className="mt-4 pt-3 border-t border-on-brand/15 flex items-center justify-between text-micro font-semibold uppercase tracking-wider relative z-20">
+                              <div className="text-on-brand/60">
                                   {settings.subCurrency || 'Bs'} {formatMoney(settings.exchangeRate || 0)} / {settings.currency}
                               </div>
 
                               <button
                                 onClick={() => setView('reports')}
-                                className="flex items-center gap-1 text-white/60 hover:text-white transition-colors"
+                                className="flex items-center gap-1 text-on-brand/60 hover:text-on-brand transition-colors"
                               >
                                   Ver Reportes
                                   <ChevronRight size={10} />
@@ -847,10 +847,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                         : 0;
 
                       const tone = profitStatus === 'loss'
-                        ? { bg: 'from-rose-600 to-rose-800', label: 'Pérdida' }
+                        ? { bg: 'from-status-danger to-status-danger/60', label: 'Pérdida' }
                         : profitStatus === 'low'
-                          ? { bg: 'from-amber-600 to-amber-800', label: 'Baja' }
-                          : { bg: 'from-violet-700 to-fuchsia-800', label: 'Normal' };
+                          ? { bg: 'from-status-warning to-status-warning/60', label: 'Baja' }
+                          : { bg: 'from-brand-primary to-brand-accent/70', label: 'Normal' };
 
                       const parts = splitMoney(Math.abs(realMonthlyProfit));
 
@@ -858,41 +858,41 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                         <div className={`snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-gradient-to-br ${tone.bg} shadow-2xl p-[18px] min-h-[160px] flex flex-col justify-between`}>
                             <div className="flex flex-col relative z-20">
                                 <div className="flex items-center justify-between mb-2">
-                                    <span className="flex items-center gap-2 text-white/70 text-micro font-black uppercase tracking-[0.2em]">
-                                        <DollarSign size={12} className="text-white" />
+                                    <span className="flex items-center gap-2 text-on-brand/70 text-micro font-black uppercase tracking-eyebrow">
+                                        <DollarSign size={12} className="text-on-brand" />
                                         Ganancia real
                                     </span>
 
-                                    <span className="text-micro font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">
+                                    <span className="text-micro font-bold px-2 py-0.5 rounded-full bg-on-brand/20 text-on-brand">
                                         {tone.label}
                                     </span>
                                 </div>
 
                                 <div className="flex items-baseline gap-1.5">
-                                    <span className="text-lg font-bold text-white/60">
+                                    <span className="text-lg font-bold text-on-brand/60">
                                       {settings.currency}
                                     </span>
 
-                                    <h2 className="text-[40px] leading-none font-black text-white tracking-tight">
+                                    <h2 className="text-display leading-none font-black text-on-brand tracking-tight">
                                         {realMonthlyProfit < 0 ? '-' : ''}{parts.int}
 
-                                        <span className="text-[26px] text-white/50">
+                                        <span className="text-display-sm text-on-brand/50">
                                           .{parts.dec}
                                         </span>
                                     </h2>
                                 </div>
 
-                                <p className="text-white/70 text-tiny font-semibold mt-1">
+                                <p className="text-on-brand/70 text-tiny font-semibold mt-1">
                                     Ingresos − costos − retiros
                                 </p>
                             </div>
 
                             <div className="flex items-center gap-2.5 mt-3 relative z-20">
-                                <div className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
-                                    <div className="h-full rounded-full bg-white" style={{ width: `${marginPct}%` }} />
+                                <div className="flex-1 h-1.5 rounded-full bg-on-brand/25 overflow-hidden">
+                                    <div className="h-full rounded-full bg-on-brand" style={{ width: `${marginPct}%` }} />
                                 </div>
 
-                                <span className="text-micro font-bold text-white/80">
+                                <span className="text-micro font-bold text-on-brand/80">
                                     Margen {marginPct}%
                                 </span>
                             </div>
@@ -904,7 +904,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                     {widgets.showExchangeRate && (
                       <div className="snap-start shrink-0 min-w-full relative overflow-hidden rounded-lg bg-surface-1 border border-border-subtle shadow-sm p-[18px] min-h-[160px] flex flex-col justify-between">
                           <div className="flex justify-between items-start">
-                              <span className="flex items-center gap-2 text-text-disabled text-micro font-black uppercase tracking-[0.2em]">
+                              <span className="flex items-center gap-2 text-text-disabled text-micro font-black uppercase tracking-eyebrow">
                                   <RefreshCw size={12} />
                                   Tasa de cambio
                               </span>
@@ -916,7 +916,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                                     setRateInput(String(settings.exchangeRate || ''));
                                     setIsEditingRate(true);
                                   }}
-                                  className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-brand-primary flex items-center justify-center active:scale-90"
+                                  className="tap-44 w-8 h-8 rounded-full bg-tint/5 text-brand-primary flex items-center justify-center active:scale-90"
                                 >
                                   <Pencil size={13} />
                                 </button>
@@ -947,7 +947,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
                               <button aria-label="Cerrar"
                                 onClick={() => setIsEditingRate(false)}
-                                className="tap-44 w-9 h-9 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90"
+                                className="tap-44 w-9 h-9 rounded-md bg-tint/5 text-text-disabled flex items-center justify-center active:scale-90"
                               >
                                 <X size={14} />
                               </button>
@@ -958,10 +958,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                                   {settings.subCurrency || 'Bs'}
                                 </span>
 
-                                <h2 className="text-[40px] leading-none font-black text-text-primary tracking-tight">
+                                <h2 className="text-display leading-none font-black text-text-primary tracking-tight">
                                     {splitMoney(settings.exchangeRate || 0).int}
 
-                                    <span className="text-[26px] text-text-disabled">
+                                    <span className="text-display-sm text-text-disabled">
                                       .{splitMoney(settings.exchangeRate || 0).dec}
                                     </span>
                                 </h2>
@@ -983,7 +983,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                               key={i}
                               aria-label={`Ir a la tarjeta ${i + 1}`}
                               onClick={() => scrollToSlide(i)}
-                              className={`h-1.5 rounded-full transition-all ${i === slideIndex ? 'w-5 bg-brand-primary' : 'w-1.5 bg-[rgb(var(--fg-rgb))]/20'}`}
+                              className={`h-1.5 rounded-full transition-all ${i === slideIndex ? 'w-5 bg-brand-primary' : 'w-1.5 bg-tint/20'}`}
                           />
                       ))}
                   </div>
@@ -1007,7 +1007,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                       <TrendingUp size={16} strokeWidth={2.5} />
                    </div>
 
-                   <p className="text-[11px] text-text-secondary font-black uppercase tracking-[0.05em]">
+                   <p className="text-caption text-text-secondary font-black uppercase tracking-wider">
                      VENTAS
                    </p>
                 </div>
@@ -1025,14 +1025,14 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
               <motion.div 
                  whileHover={{ y: -2 }}
-                 className="bg-surface-1/50 border border-hairline rounded-xl p-3.5 shadow-sm hover:border-rose-500/30 transition-all group overflow-hidden relative"
+                 className="bg-surface-1/50 border border-hairline rounded-xl p-3.5 shadow-sm hover:border-accent-rose/30 transition-all group overflow-hidden relative"
               >
                 <div className="flex items-center gap-2.5 mb-2.5">
-                   <div className="w-8 h-8 rounded-md bg-rose-500/10 text-rose-400 flex items-center justify-center transition-transform group-hover:scale-105">
+                   <div className="w-8 h-8 rounded-md bg-accent-rose/10 text-accent-rose-soft flex items-center justify-center transition-transform group-hover:scale-105">
                       <TrendingDown size={16} strokeWidth={2.5} />
                    </div>
 
-                   <p className="text-[11px] text-text-secondary font-black uppercase tracking-[0.05em]">
+                   <p className="text-caption text-text-secondary font-black uppercase tracking-wider">
                      GASTOS
                    </p>
                 </div>
@@ -1060,10 +1060,10 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                   onClick={() => setIsConfigModalOpen(true)}
                   className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
                 >
-                  <div className="w-14 h-14 rounded-[18px] bg-brand-gradient shadow-glow-sm flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-lg bg-brand-gradient shadow-glow-sm flex items-center justify-center">
                     <SlidersHorizontal
                       size={22}
-                      className="text-white"
+                      className="text-on-brand"
                       strokeWidth={2.25}
                     />
                   </div>
@@ -1079,7 +1079,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                     onClick={action.onClick}
                     className="flex flex-col items-center gap-1.5 active:scale-95 transition-all"
                   >
-                    <div className="w-14 h-14 rounded-[18px] bg-surface-4 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-lg bg-surface-4 flex items-center justify-center">
                       <action.icon
                         size={22}
                         className="text-text-secondary"
@@ -1117,7 +1117,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
                 <button
                   onClick={() => setView('expired')}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-tiny font-bold uppercase tracking-widest text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
                 >
                   Ver todos <ChevronRight size={12} />
                 </button>
@@ -1171,7 +1171,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
                 <button
                   onClick={() => setView('expired')}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-tiny font-bold uppercase tracking-widest text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
                 >
                   Ver todos <ChevronRight size={12} />
                 </button>
@@ -1238,7 +1238,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                     Stock
                   </h3>
 
-                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/10 text-text-disabled">
+                  <span className="text-micro font-bold px-1.5 py-0.5 rounded-full bg-tint/10 text-text-disabled">
                     {stockDataByUrgency.length}
                   </span>
                 </div>
@@ -1248,7 +1248,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                     setSelectedStockService(null);
                     setIsStockFinderOpen(true);
                   }}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-tiny font-bold uppercase tracking-widest text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
                 >
                   Ver todos <ChevronRight size={12} />
                 </button>
@@ -1341,7 +1341,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
 
                 <button
                   onClick={() => setView('agenda')}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-tiny font-bold uppercase tracking-widest text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
                 >
                   Ver todas <ChevronRight size={12} />
                 </button>
@@ -1448,7 +1448,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                     haptic('nav');
                     setView('accounts');
                   }}
-                  className="text-tiny font-bold uppercase tracking-[0.12em] text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
+                  className="text-tiny font-bold uppercase tracking-widest text-brand-primary hover:text-text-primary transition-colors flex items-center gap-1"
                 >
                   Ver todos <ChevronRight size={12} />
                 </button>
@@ -1703,7 +1703,7 @@ const DashboardMobile: React.FC<DashboardMobileProps> = ({ setView, onOpenMenu }
                                    navigator.clipboard.writeText(`📧 ${acc.email}\n🔑 ${acc.password}`);
                                    showToast('Credenciales copiadas', 'success');
                                  }} 
-                                 className="tap-44 w-8 h-8 flex items-center justify-center bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 rounded-lg text-text-disabled hover:text-text-primary transition-all active:scale-90"
+                                 className="tap-44 w-8 h-8 flex items-center justify-center bg-tint/5 hover:bg-tint/10 rounded-lg text-text-disabled hover:text-text-primary transition-all active:scale-90"
                               >
                                  <Copy size={14}/>
                               </button>

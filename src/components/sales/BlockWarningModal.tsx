@@ -25,8 +25,8 @@ const BlockWarningModal: React.FC<BlockWarningModalProps> = ({ isOpen, onClose, 
           </div>
         </div>
         <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 bg-[rgb(var(--fg-rgb))]/5 rounded-md text-text-muted text-xs font-semibold active:scale-95 transition-all">Cancelar</button>
-          <button onClick={onConfirm} className="flex-1 py-3 bg-status-warning rounded-md text-black text-xs font-semibold shadow-glow active:scale-95 transition-all">Asignar igual</button>
+          <button onClick={onClose} className="flex-1 py-3 bg-tint/5 rounded-md text-text-muted text-xs font-semibold active:scale-95 transition-all">Cancelar</button>
+          <button onClick={onConfirm} className="flex-1 py-3 bg-status-warning rounded-md text-on-bright text-xs font-semibold shadow-glow active:scale-95 transition-all">Asignar igual</button>
         </div>
       </div>
     </Modal>

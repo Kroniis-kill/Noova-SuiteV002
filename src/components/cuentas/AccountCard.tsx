@@ -52,7 +52,7 @@ const AccountCard: React.FC<AccountCardProps> = ({
     return (
       <div className={`p-2.5 rounded-xl bg-surface-1 border border-border-subtle shadow-elev-sm flex items-center justify-between transition-colors duration-150 ease-out-soft hover:border-border-strong ${!isActive && 'opacity-50 grayscale'}`}>
          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-xl bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-disabled">
+            <div className="w-7 h-7 rounded-xl bg-tint/5 flex items-center justify-center text-text-disabled">
                <CreditCard size={12} />
             </div>
             <div>
@@ -77,18 +77,18 @@ const AccountCard: React.FC<AccountCardProps> = ({
 
       <div className="relative z-10 flex justify-between items-start">
          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-xs bg-[rgb(var(--fg-rgb))]/[0.03] border border-hairline flex items-center justify-center text-text-muted">
+            <div className="w-7 h-7 rounded-xs bg-tint/[0.03] border border-hairline flex items-center justify-center text-text-muted">
                <CreditCard size={14} strokeWidth={1.5} />
             </div>
             <div>
                <h3 className="text-caption font-semibold text-text-primary tracking-tight leading-none">{account.name}</h3>
-               <span className="text-nano font-black text-text-faint uppercase tracking-[0.2em] font-mono block leading-none mt-1">{account.currency}</span>
+               <span className="text-nano font-black text-text-faint uppercase tracking-eyebrow font-mono block leading-none mt-1">{account.currency}</span>
             </div>
          </div>
 
          <button aria-label="Mostrar u ocultar contraseña" 
            onClick={() => setShowBalance(!showBalance)}
-           className="tap-44 w-6 h-6 rounded-full bg-[rgb(var(--fg-rgb))]/[0.03] hover:bg-[rgb(var(--fg-rgb))]/[0.08] flex items-center justify-center text-text-disabled transition-all active:scale-90"
+           className="tap-44 w-6 h-6 rounded-full bg-tint/[0.03] hover:bg-tint/[0.08] flex items-center justify-center text-text-disabled transition-all active:scale-90"
          >
             {showBalance ? <Eye size={12} /> : <EyeOff size={12} />}
          </button>
@@ -108,7 +108,7 @@ const AccountCard: React.FC<AccountCardProps> = ({
                </p>
             )}
          </div>
-         <p className="text-nano text-text-faint font-black uppercase tracking-[0.2em] mt-1">Saldo Neto Disponible</p>
+         <p className="text-nano text-text-faint font-black uppercase tracking-eyebrow mt-1">Saldo Neto Disponible</p>
       </div>
 
       <div className="relative z-10 grid grid-cols-4 gap-1 pt-2.5 border-t border-hairline">
@@ -124,7 +124,7 @@ const AccountCard: React.FC<AccountCardProps> = ({
             <ArrowRightLeft size={10} />
             <span className="text-nano font-black uppercase tracking-widest">Mover</span>
          </button>
-         <button onClick={() => onHistory(account)} className="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm bg-[rgb(var(--fg-rgb))]/[0.01] text-text-disabled border border-hairline active:scale-95 transition-all">
+         <button onClick={() => onHistory(account)} className="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm bg-tint/[0.01] text-text-disabled border border-hairline active:scale-95 transition-all">
             <History size={10} />
             <span className="text-nano font-black uppercase tracking-widest">Logs</span>
          </button>

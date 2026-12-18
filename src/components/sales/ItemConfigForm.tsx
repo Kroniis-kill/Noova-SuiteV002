@@ -49,7 +49,7 @@ interface StepperControlProps {
 
 const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label, min = 0 }) => (
   <div className="bg-surface-sunken rounded-md border border-border-subtle p-1 flex items-center justify-between h-[52px] w-full focus-within:border-border-strong transition-colors">
-    <button type="button" aria-label={`Menos ${label}`} onClick={() => onChange(Math.max(min, value - 1))} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
+    <button type="button" aria-label={`Menos ${label}`} onClick={() => onChange(Math.max(min, value - 1))} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
     <div className="flex-1 min-w-0 flex flex-col items-center justify-center h-full gap-0.5">
       <input
         type="number"
@@ -65,7 +65,7 @@ const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label,
       />
       <span className="text-micro font-bold text-text-faint uppercase tracking-wide leading-none">{label}</span>
     </div>
-    <button type="button" aria-label={`Más ${label}`} onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
+    <button type="button" aria-label={`Más ${label}`} onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
   </div>
 );
 
@@ -106,7 +106,7 @@ const ItemConfigForm: React.FC<ItemConfigFormProps> = (props) => {
           <button
             type="button"
             onClick={() => { haptic('nav'); props.openServiceSearch(); }}
-            className="w-full h-[60px] px-3 flex items-center gap-3 text-left border-b border-hairline active:bg-[rgb(var(--fg-rgb))]/[0.03] transition-colors group"
+            className="w-full h-[60px] px-3 flex items-center gap-3 text-left border-b border-hairline active:bg-tint/[0.03] transition-colors group"
           >
             <div className="w-9 h-9 rounded-md bg-surface-sunken flex items-center justify-center text-brand-primary shrink-0"><Monitor size={18} /></div>
             <div className="flex-1 min-w-0">
@@ -116,7 +116,7 @@ const ItemConfigForm: React.FC<ItemConfigFormProps> = (props) => {
               </span>
             </div>
             {selectedService && (
-              <span className="text-tiny font-semibold px-2 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-muted shrink-0">
+              <span className="text-tiny font-semibold px-2 py-0.5 rounded-full bg-tint/5 text-text-muted shrink-0">
                 {SALE_TYPE_LABELS[props.tempType] || props.tempType}
               </span>
             )}
@@ -128,7 +128,7 @@ const ItemConfigForm: React.FC<ItemConfigFormProps> = (props) => {
               type="button"
               onClick={() => { haptic('nav'); props.openAccountSearch(); }}
               disabled={!props.tempServiceId}
-              className={`flex-1 min-w-0 h-[60px] px-3 flex items-center gap-3 text-left transition-colors group ${!props.tempServiceId ? 'opacity-50 grayscale cursor-not-allowed' : 'active:bg-[rgb(var(--fg-rgb))]/[0.03]'}`}
+              className={`flex-1 min-w-0 h-[60px] px-3 flex items-center gap-3 text-left transition-colors group ${!props.tempServiceId ? 'opacity-50 grayscale cursor-not-allowed' : 'active:bg-tint/[0.03]'}`}
             >
               <div className="w-9 h-9 rounded-md bg-surface-sunken flex items-center justify-center text-status-success shrink-0"><Mail size={18} /></div>
               <div className="flex-1 min-w-0">
@@ -186,20 +186,20 @@ const ItemConfigForm: React.FC<ItemConfigFormProps> = (props) => {
               <Calendar size={12} /> {props.isEditing ? 'Vence actualmente' : 'Inicio'}
             </span>
             {props.isEditing ? (
-              <p className="h-8 mt-1 flex items-center text-[15px] font-bold text-text-primary">{formatLongDate(props.currentExpiry)}</p>
+              <p className="h-8 mt-1 flex items-center text-body-lg font-bold text-text-primary">{formatLongDate(props.currentExpiry)}</p>
             ) : (
               <input
                 type="date"
                 value={props.tempStartDate}
                 onChange={e => props.setTempStartDate(e.target.value)}
-                className={`${CLEAN_INPUT} h-8 mt-1 text-left !text-[15px] font-bold text-text-primary [&::-webkit-date-and-time-value]:text-left`}
+                className={`${CLEAN_INPUT} h-8 mt-1 text-left !text-body-lg font-bold text-text-primary [&::-webkit-date-and-time-value]:text-left`}
               />
             )}
           </div>
           <ArrowRight size={18} className="text-text-faint shrink-0" />
           <div className="text-right shrink-0">
             <span className="text-tiny font-bold text-text-disabled uppercase tracking-widest block">{props.isEditing ? 'Nuevo' : 'Vence'}</span>
-            <p className="h-8 mt-1 flex items-center justify-end text-[15px] font-bold text-brand-primary-hi">{formatLongDate(endDate)}</p>
+            <p className="h-8 mt-1 flex items-center justify-end text-body-lg font-bold text-brand-primary-hi">{formatLongDate(endDate)}</p>
           </div>
         </div>
       </div>
@@ -222,7 +222,7 @@ const ItemConfigForm: React.FC<ItemConfigFormProps> = (props) => {
               <span className="block text-tiny text-text-disabled">El cliente ya pagó. Yo renuevo la cuenta.</span>
             </div>
             <span className={`relative w-10 h-6 rounded-full shrink-0 transition-colors ${props.tempIsPrepaid ? 'bg-brand-primary' : 'bg-surface-4'}`}>
-              <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all ${props.tempIsPrepaid ? 'left-[18px]' : 'left-0.5'}`} />
+              <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-switch-thumb transition-all ${props.tempIsPrepaid ? 'left-[18px]' : 'left-0.5'}`} />
             </span>
           </button>
 
@@ -284,8 +284,8 @@ const ItemConfigForm: React.FC<ItemConfigFormProps> = (props) => {
           <div className="flex justify-between items-center px-1">
             <label className="text-tiny font-bold text-text-disabled uppercase tracking-widest">Perfiles ({props.tempScreens})</label>
             <div className="flex gap-1.5">
-              <button type="button" aria-label="Quitar perfil" onClick={() => props.setTempScreens(Math.max(1, props.tempScreens - 1))} className="tap-44 w-8 h-8 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all"><Minus size={14} /></button>
-              <button type="button" aria-label="Agregar perfil" onClick={() => props.setTempScreens(props.tempScreens + 1)} className="tap-44 w-8 h-8 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all"><Plus size={14} /></button>
+              <button type="button" aria-label="Quitar perfil" onClick={() => props.setTempScreens(Math.max(1, props.tempScreens - 1))} className="tap-44 w-8 h-8 rounded-lg bg-tint/5 flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all"><Minus size={14} /></button>
+              <button type="button" aria-label="Agregar perfil" onClick={() => props.setTempScreens(props.tempScreens + 1)} className="tap-44 w-8 h-8 rounded-lg bg-tint/5 flex items-center justify-center text-text-muted hover:text-text-primary active:scale-90 transition-all"><Plus size={14} /></button>
             </div>
           </div>
           <div className="space-y-2">

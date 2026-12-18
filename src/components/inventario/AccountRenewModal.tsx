@@ -46,7 +46,7 @@ const WalletSearchModal: React.FC<WalletSearchModalProps> = ({ isOpen, onClose, 
         <div className="space-y-2 overflow-y-auto max-h-[350px] custom-scrollbar pr-1">
           <button 
             onClick={() => { onSelect(null); onClose(); }} 
-            className="w-full text-left p-4 rounded-xl bg-[rgb(var(--fg-rgb))]/5 border border-hairline flex items-center gap-3 transition-all active:scale-[0.98] group"
+            className="w-full text-left p-4 rounded-xl bg-tint/5 border border-hairline flex items-center gap-3 transition-all active:scale-[0.98] group"
           >
             <div className="w-10 h-10 rounded-md bg-surface-sunken flex items-center justify-center text-text-muted group-hover:text-text-primary transition-colors border border-hairline shrink-0">
               <X size={18} />
@@ -214,9 +214,9 @@ const AccountRenewModal: React.FC<AccountRenewModalProps> = ({ isOpen, onClose, 
   };
 
   const styles = {
-    label: "text-micro font-bold text-text-faint uppercase tracking-[0.1em]",
+    label: "text-micro font-bold text-text-faint uppercase tracking-widest",
     inputContainer: "relative flex items-center bg-surface-sunken rounded-md h-[46px] transition-all",
-    input: "w-full bg-transparent text-[14px] text-text-primary placeholder:text-text-disabled px-3 h-full outline-none border-none appearance-none font-bold [color-scheme:dark] [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0",
+    input: "w-full bg-transparent text-body text-text-primary placeholder:text-text-disabled px-3 h-full outline-none border-none appearance-none font-bold [color-scheme:dark] [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0",
   };
 
   const modalVariants = {
@@ -233,7 +233,7 @@ const AccountRenewModal: React.FC<AccountRenewModalProps> = ({ isOpen, onClose, 
         <AnimatePresence>
           {isOpen && (
             <>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-scrim/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
               <motion.div
                 variants={modalVariants}
                 initial="hidden"
@@ -245,8 +245,8 @@ const AccountRenewModal: React.FC<AccountRenewModalProps> = ({ isOpen, onClose, 
                 {/* Header */}
                 <div className="px-5 pt-[18px] pb-[14px] flex items-center justify-between border-b border-hairline shrink-0">
                   <div className="min-w-0">
-                    <h3 className="text-[17px] font-bold text-text-primary leading-tight">Renovar inventario</h3>
-                    <p className="text-micro text-text-faint font-bold uppercase tracking-[0.15em] mt-1 truncate">{serviceName} · {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'}</p>
+                    <h3 className="text-title-sm font-bold text-text-primary leading-tight">Renovar inventario</h3>
+                    <p className="text-micro text-text-faint font-bold uppercase tracking-loose mt-1 truncate">{serviceName} · {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'}</p>
                   </div>
                   <button aria-label="Cerrar" onClick={onClose} className="tap-44 w-8 h-8 flex items-center justify-center rounded-full bg-surface-2 text-text-muted hover:text-text-primary transition-all active:scale-90 shrink-0">
                     <X size={16} />
@@ -262,13 +262,13 @@ const AccountRenewModal: React.FC<AccountRenewModalProps> = ({ isOpen, onClose, 
                     </div>
                     <div className="min-w-0">
                       <p className="text-caption text-text-muted">Vence actualmente</p>
-                      <h4 className="text-text-primary font-bold text-[15px] mt-[1px]">{formatDate(accounts[0]?.endDate)}</h4>
+                      <h4 className="text-text-primary font-bold text-body-lg mt-[1px]">{formatDate(accounts[0]?.endDate)}</h4>
                     </div>
                   </div>
 
                   {/* Extender por */}
                   <div>
-                    <div className="text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-2 pl-[2px] flex items-center gap-[6px]">
+                    <div className="text-micro font-bold text-text-faint uppercase tracking-widest mb-2 pl-[2px] flex items-center gap-[6px]">
                       <Calendar size={12} /> Extender por
                     </div>
                     <div className="bg-surface-3 border border-hairline rounded-xl p-[14px] flex flex-col gap-[10px]">
@@ -282,17 +282,17 @@ const AccountRenewModal: React.FC<AccountRenewModalProps> = ({ isOpen, onClose, 
                           <input type="number" min="0" value={days} onChange={e => setDays(e.target.value)} className={`${styles.input} text-right`} placeholder="0" inputMode="numeric" />
                         </div>
                       </div>
-                      <div className="h-px bg-[rgb(var(--fg-rgb))]/5" />
+                      <div className="h-px bg-tint/5" />
                       <div className="flex items-center justify-between">
                         <span className="text-tiny text-text-faint font-bold uppercase">Nueva fecha</span>
-                        <input type="date" value={newDateStr} onChange={(e) => setNewDateStr(e.target.value)} className="bg-transparent text-[14px] text-status-success-soft font-bold outline-none border-none appearance-none [color-scheme:dark] text-right" />
+                        <input type="date" value={newDateStr} onChange={(e) => setNewDateStr(e.target.value)} className="bg-transparent text-body text-status-success-soft font-bold outline-none border-none appearance-none [color-scheme:dark] text-right" />
                       </div>
                     </div>
                   </div>
 
                   {/* Costo de renovación */}
                   <div>
-                    <div className="text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-2 pl-[2px] flex items-center gap-[6px]">
+                    <div className="text-micro font-bold text-text-faint uppercase tracking-widest mb-2 pl-[2px] flex items-center gap-[6px]">
                       <Wallet size={12} /> Costo de renovación
                     </div>
                     <div className="bg-surface-3 border border-hairline rounded-xl p-[14px] flex flex-col gap-[10px]">
@@ -306,8 +306,8 @@ const AccountRenewModal: React.FC<AccountRenewModalProps> = ({ isOpen, onClose, 
                         <ChevronDown size={15} className="text-text-faint shrink-0" />
                       </button>
                       <div className="bg-surface-sunken rounded-md p-3 flex items-center gap-2">
-                        <span className="text-[18px] text-status-success-soft font-bold">$</span>
-                        <input aria-label="0.00" type="number" value={cost} onChange={e => setCost(e.target.value)} placeholder="0.00" className="flex-1 min-w-0 bg-transparent text-[20px] text-text-primary font-bold outline-none border-none appearance-none [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" inputMode="decimal" />
+                        <span className="text-title-xs text-status-success-soft font-bold">$</span>
+                        <input aria-label="0.00" type="number" value={cost} onChange={e => setCost(e.target.value)} placeholder="0.00" className="flex-1 min-w-0 bg-transparent text-title text-text-primary font-bold outline-none border-none appearance-none [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" inputMode="decimal" />
                         <span className="text-tiny text-text-faint font-bold shrink-0">{settings.currency}</span>
                       </div>
                     </div>

@@ -29,7 +29,7 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
   
   const getPlanColor = () => {
       switch(user.plan) {
-          case 'free': return 'text-text-muted bg-zinc-500/10 border-zinc-500/20';
+          case 'free': return 'text-text-muted bg-status-neutral/10 border-status-neutral/20';
           case 'monthly': return 'text-status-info-soft bg-status-info/10 border-status-info/20';
           case 'lifetime': return 'text-status-warning-soft bg-status-warning/10 border-status-warning/20';
           default: return 'text-brand-primary bg-brand-primary/10 border-brand-primary/20';
@@ -47,9 +47,9 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
         
         {/* Header Profile */}
         <div className="bg-surface-1 rounded-xl border border-border-subtle p-6 flex flex-col items-center text-center relative overflow-hidden shadow-sm">
-            <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${isPro ? 'from-brand-primary to-brand-accent' : 'from-zinc-700 to-zinc-600'}`} />
+            <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${isPro ? 'from-brand-primary to-brand-accent' : 'from-status-neutral/60 to-status-neutral/40'}`} />
             
-            <div className={`w-20 h-20 rounded-lg flex items-center justify-center text-2xl font-bold text-white shadow-xl mb-3 ${isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent' : 'bg-gradient-to-br from-zinc-700 to-zinc-600'}`}>
+            <div className={`w-20 h-20 rounded-lg flex items-center justify-center text-2xl font-bold text-on-brand shadow-xl mb-3 ${isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent' : 'bg-gradient-to-br from-status-neutral/60 to-status-neutral/40'}`}>
                 {(user.full_name || user.user_email || 'U').substring(0, 2).toUpperCase()}
             </div>
             
@@ -130,7 +130,7 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
 
             <button onClick={() => handleAction(onBlock)} className="w-full flex items-center justify-between p-4 rounded-xl bg-surface-1 border border-border-subtle hover:bg-surface-1 transition-all group">
                 <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isBanned ? 'bg-status-warning/10 text-status-warning-soft' : 'bg-zinc-700 text-text-muted'}`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isBanned ? 'bg-status-warning/10 text-status-warning-soft' : 'bg-border-strong text-text-muted'}`}>
                         <Ban size={16} />
                     </div>
                     <span className="text-sm font-medium text-text-secondary group-hover:text-text-primary">
@@ -144,7 +144,7 @@ const AdminUserDetailModal: React.FC<AdminUserDetailModalProps> = ({
                     <div className="w-8 h-8 rounded-full bg-status-danger/10 text-status-danger-soft flex items-center justify-center">
                         <Trash2 size={16} />
                     </div>
-                    <span className="text-sm font-medium text-text-secondary group-hover:text-red-300">Eliminar Usuario</span>
+                    <span className="text-sm font-medium text-text-secondary group-hover:text-status-danger-soft">Eliminar Usuario</span>
                 </div>
             </button>
         </div>

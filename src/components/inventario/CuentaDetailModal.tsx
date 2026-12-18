@@ -206,7 +206,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
       <AnimatePresence>
         {isOpen && (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-scrim/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
             <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Cuenta en papelera" tabIndex={-1} style={{ zIndex: layerZ }} variants={modalVariants} initial="hidden" animate="visible" exit="exit" className="fixed bottom-0 left-0 right-0 bg-surface-1 rounded-t-xl border border-hairline p-6 pb-12 max-w-[400px] mx-auto md:bottom-6 md:rounded-xl flex flex-col overflow-hidden outline-none">
               <div className="w-12 h-1.5 bg-surface-4 rounded-full mx-auto mb-6 shrink-0" />
               <div className="flex items-center gap-4 mb-8">
@@ -220,19 +220,19 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
               </div>
               <div className="bg-surface-3 rounded-xl p-5 border border-hairline space-y-4 mb-8">
                   <div className="flex flex-col gap-1">
-                      <label className="text-tiny font-bold text-text-faint uppercase tracking-[0.15em]">Correo de acceso</label>
+                      <label className="text-tiny font-bold text-text-faint uppercase tracking-loose">Correo de acceso</label>
                       <div className="flex items-center justify-between"><span className="text-sm font-bold text-text-secondary truncate pr-2">{account.email}</span><button aria-label="Copiar" onClick={() => copyToClipboard(account.email, 'Correo')} className="text-text-faint hover:text-text-primary p-1"><Copy size={16} /></button></div>
                   </div>
-                  <div className="w-full h-px bg-[rgb(var(--fg-rgb))]/[0.03]" />
+                  <div className="w-full h-px bg-tint/[0.03]" />
                   <div className="flex flex-col gap-1">
-                      <label className="text-tiny font-bold text-text-faint uppercase tracking-[0.15em]">Contraseña archivada</label>
+                      <label className="text-tiny font-bold text-text-faint uppercase tracking-loose">Contraseña archivada</label>
                       <div className="flex items-center justify-between"><span className="text-sm font-mono text-text-secondary">{showPassword ? account.password : '••••••••'}</span><div className="flex items-center gap-2"><button aria-label="Mostrar u ocultar contraseña" onClick={() => setShowPassword(!showPassword)} className="text-text-faint hover:text-text-primary p-1">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button><button onClick={() => copyToClipboard(account.password, 'Contraseña')} className="text-text-faint hover:text-text-primary p-1"><Key size={16} /></button></div></div>
                   </div>
               </div>
               <div className="flex flex-col items-center gap-4">
                   <div className="flex items-center gap-2 text-text-faint text-tiny font-semibold uppercase tracking-widest"><Clock size={12} /><span>Archivado el {formatDate(new Date().toISOString())}</span></div>
                   <div className="grid grid-cols-2 gap-3 w-full mt-2">
-                      <button onClick={() => onRestore && onRestore(account)} className="h-12 bg-status-success text-black font-black rounded-2xl text-xs flex items-center justify-center gap-2 active:scale-95 shadow-lg uppercase tracking-wider"><RotateCcw size={16} /> Restaurar</button>
+                      <button onClick={() => onRestore && onRestore(account)} className="h-12 bg-status-success text-on-bright font-black rounded-2xl text-xs flex items-center justify-center gap-2 active:scale-95 shadow-lg uppercase tracking-wider"><RotateCcw size={16} /> Restaurar</button>
                       <button onClick={() => onDelete(account.id)} className="h-12 bg-status-danger/10 border border-status-danger/20 text-status-danger-soft font-black rounded-2xl text-xs flex items-center justify-center gap-2 active:scale-95 uppercase tracking-wider"><Trash2 size={16} /> Eliminar</button>
                   </div>
                   <button onClick={onClose} className="text-text-disabled text-tiny font-semibold uppercase tracking-widest py-2 active:text-text-primary">Cerrar</button>
@@ -249,7 +249,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-scrim/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
           <motion.div 
             variants={modalVariants} 
             initial="hidden" 
@@ -261,8 +261,8 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
             {/* Header */}
             <div className="px-5 pt-[18px] pb-[14px] bg-surface-1 shrink-0 flex items-start justify-between border-b border-hairline z-10">
                 <div className="min-w-0">
-                    <h3 className="text-[17px] font-bold text-text-primary leading-tight truncate">{serviceObj?.name || 'Cuenta'}</h3>
-                    <p className="text-micro text-text-faint font-bold uppercase tracking-[0.15em] mt-1">{account.account_type === 'cuenta_completa' ? 'Cuenta Completa' : isSingleEntity ? 'Servicio Unipersonal' : 'Por Pantallas'}</p>
+                    <h3 className="text-title-sm font-bold text-text-primary leading-tight truncate">{serviceObj?.name || 'Cuenta'}</h3>
+                    <p className="text-micro text-text-faint font-bold uppercase tracking-loose mt-1">{account.account_type === 'cuenta_completa' ? 'Cuenta Completa' : isSingleEntity ? 'Servicio Unipersonal' : 'Por Pantallas'}</p>
                 </div>
                 <button aria-label="Cerrar" onClick={onClose} className="tap-44 w-8 h-8 flex items-center justify-center rounded-full bg-surface-2 text-text-muted hover:text-text-primary transition-all active:scale-90 shrink-0">
                     <X size={16} />
@@ -284,7 +284,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                             {(() => { const d = getDaysRemaining(account.endDate); return d < 0 ? `Venció hace ${Math.abs(d)} días` : d === 0 ? 'Vence hoy' : `Vence en ${d} días · ${formatDate(account.endDate)}`; })()}
                         </p>
                     </div>
-                    <div className="text-micro font-bold text-brand-primary-hi uppercase tracking-[0.1em] bg-brand-primary/15 border border-brand-primary/25 px-2 py-1 rounded-lg shrink-0">
+                    <div className="text-micro font-bold text-brand-primary-hi uppercase tracking-widest bg-brand-primary/15 border border-brand-primary/25 px-2 py-1 rounded-lg shrink-0">
                         {usedProfilesCount(profiles)}/{account.maxScreens}
                     </div>
                 </div>
@@ -298,7 +298,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                     className={`rounded-xl py-[10px] px-1 flex flex-col items-center justify-center gap-[5px] border transition-all active:scale-95 ${isSyncing ? 'border-brand-primary/50 bg-brand-primary/10 text-brand-primary-hi' : 'border-hairline bg-surface-3 text-text-muted hover:text-text-primary'}`}
                 >
                     {isSyncing ? <Loader2 size={18} className="animate-spin" /> : <RefreshCw size={18} />}
-                    <span className="text-nano font-semibold uppercase tracking-[0.05em]">Sync</span>
+                    <span className="text-nano font-semibold uppercase tracking-wider">Sync</span>
                 </button>
                 
                 <button 
@@ -306,7 +306,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                     className={`rounded-xl py-[10px] px-1 flex flex-col items-center justify-center gap-[5px] border transition-all active:scale-95 ${isFailing ? 'border-status-expiring/25 text-status-expiring bg-status-expiring/10' : 'border-hairline bg-surface-3 text-text-muted hover:text-text-primary'}`}
                 >
                     {isFailing ? <ShieldAlert size={18} /> : <AlertTriangle size={18} />}
-                    <span className="text-nano font-semibold uppercase tracking-[0.05em]">Falla</span>
+                    <span className="text-nano font-semibold uppercase tracking-wider">Falla</span>
                 </button>
 
                 <button 
@@ -314,7 +314,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                     className={`rounded-xl py-[10px] px-1 flex flex-col items-center justify-center gap-[5px] border transition-all active:scale-95 ${isPaused ? 'border-hairline text-text-muted bg-surface-3' : 'border-status-success/25 text-status-success-soft bg-status-success/10'}`}
                 >
                     {isPaused ? <Power size={18} /> : <ShieldCheck size={18} />}
-                    <span className="text-nano font-semibold uppercase tracking-[0.05em]">{isPaused ? 'Activa' : 'Pausa'}</span>
+                    <span className="text-nano font-semibold uppercase tracking-wider">{isPaused ? 'Activa' : 'Pausa'}</span>
                 </button>
 
                 <button 
@@ -322,7 +322,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                     className="rounded-xl py-[10px] px-1 flex flex-col items-center justify-center gap-[5px] border border-hairline bg-surface-3 text-text-muted hover:text-text-primary active:scale-95 transition-all"
                 >
                     <MessageSquare size={18} />
-                    <span className="text-nano font-semibold uppercase tracking-[0.05em]">Copiar</span>
+                    <span className="text-nano font-semibold uppercase tracking-wider">Copiar</span>
                 </button>
             </div>
 
@@ -341,17 +341,17 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                         {/* Credentials Card */}
                         <div className="bg-surface-3 rounded-xl p-[14px] border border-hairline flex flex-col gap-3">
                             <div>
-                                <div className="text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-[5px]">Correo de acceso</div>
+                                <div className="text-micro font-bold text-text-faint uppercase tracking-widest mb-[5px]">Correo de acceso</div>
                                 <div className="flex items-center justify-between bg-surface-sunken rounded-md py-[9px] px-[11px]">
                                     <span className="text-body-sm font-semibold text-text-primary truncate pr-2 select-all">{account.email}</span>
                                     <button aria-label="Copiar" onClick={() => copyToClipboard(account.email, 'Correo')} className="text-text-faint hover:text-text-primary shrink-0"><Copy size={14} /></button>
                                 </div>
                             </div>
 
-                            <div className="h-px bg-[rgb(var(--fg-rgb))]/5" />
+                            <div className="h-px bg-tint/5" />
 
                             <div>
-                                <div className="text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-[5px]">Contraseña</div>
+                                <div className="text-micro font-bold text-text-faint uppercase tracking-widest mb-[5px]">Contraseña</div>
                                 <div className="flex items-center justify-between bg-surface-sunken rounded-md py-[9px] px-[11px]">
                                     <span className="text-body-sm font-mono text-text-primary tracking-wide">{showPassword ? account.password : '••••••••'}</span>
                                     <div className="flex items-center gap-2 shrink-0">
@@ -370,14 +370,14 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                                         {clientNameSingle.trim().charAt(0).toUpperCase()}
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="text-micro text-text-faint uppercase font-bold tracking-[0.1em]">Cliente Asignado</p>
+                                        <p className="text-micro text-text-faint uppercase font-bold tracking-widest">Cliente Asignado</p>
                                         <p className="text-body-sm text-text-primary font-bold leading-tight truncate">{clientNameSingle}</p>
                                     </div>
                                 </div>
                             )
                         ) : (
                             <div>
-                                <div className="text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-2 pl-[2px]">Perfiles</div>
+                                <div className="text-micro font-bold text-text-faint uppercase tracking-widest mb-2 pl-[2px]">Perfiles</div>
                                 <div className="grid grid-cols-2 gap-2">
                                     {profiles.map((prof, idx) => {
                                         const isAvailable = !prof.name || prof.name.trim().toLowerCase() === 'disponible';
@@ -400,7 +400,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
 
                         {account.notes && (
                             <div className="bg-surface-3 border border-hairline rounded-xl p-[14px]">
-                                <p className="text-micro font-bold text-text-faint uppercase tracking-[0.1em] mb-[6px] flex items-center gap-[6px]"><MessageSquare size={12} /> Notas internas</p>
+                                <p className="text-micro font-bold text-text-faint uppercase tracking-widest mb-[6px] flex items-center gap-[6px]"><MessageSquare size={12} /> Notas internas</p>
                                 <p className="text-label text-text-muted leading-[1.5] whitespace-pre-wrap">{account.notes}</p>
                             </div>
                         )}
@@ -410,19 +410,19 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
                         {loadingHistory ? (
                             <div className="flex flex-col items-center justify-center h-48 text-text-faint">
                                 <Loader2 size={24} className="animate-spin mb-3 text-brand-primary-hi" />
-                                <p className="text-micro font-bold uppercase tracking-[0.1em]">Cargando historial...</p>
+                                <p className="text-micro font-bold uppercase tracking-widest">Cargando historial...</p>
                             </div>
                         ) : combinedHistory.length === 0 ? (
                             <div className="flex flex-col items-center justify-center h-64 text-text-faint opacity-60">
                                 <History size={40} className="mb-4" strokeWidth={1.5} />
-                                <p className="text-micro font-bold uppercase tracking-[0.1em]">Sin historial registrado</p>
+                                <p className="text-micro font-bold uppercase tracking-widest">Sin historial registrado</p>
                             </div>
                         ) : (
                             <div className="relative pl-[14px] border-l border-border-subtle ml-1">
                                 {combinedHistory.map((item, idx) => (
                                     <div key={idx} className="relative pb-[18px] last:pb-0">
                                         <span className={`absolute -left-[19px] top-[2px] w-2 h-2 rounded-full ${item.type === 'profile' ? 'bg-status-success' : item.type === 'system' ? 'bg-brand-primary-hi' : 'bg-text-faint'}`} />
-                                        <div className="text-micro font-bold text-text-faint uppercase tracking-[0.1em]">{item.date.toLocaleDateString()} · {item.date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                                        <div className="text-micro font-bold text-text-faint uppercase tracking-widest">{item.date.toLocaleDateString()} · {item.date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
                                         <p className="text-label text-text-secondary mt-[3px]">{item.text}</p>
                                     </div>
                                 ))}
@@ -434,7 +434,7 @@ const CuentaDetailModal: React.FC<CuentaDetailModalProps> = ({
 
             {/* Footer Actions */}
             <div className="p-5 pb-[18px] bg-surface-1 border-t border-hairline shrink-0 flex gap-2 z-10">
-                <button onClick={() => { onRenew(account); }} className="flex-1 h-11 bg-gradient-to-r from-brand-primary to-brand-accent text-text-primary rounded-md font-bold text-label uppercase tracking-[0.05em] flex items-center justify-center gap-[6px] active:scale-95 transition-all hover:brightness-110">
+                <button onClick={() => { onRenew(account); }} className="flex-1 h-11 bg-gradient-to-r from-brand-primary to-brand-accent text-text-primary rounded-md font-bold text-label uppercase tracking-wider flex items-center justify-center gap-[6px] active:scale-95 transition-all hover:brightness-110">
                     <RefreshCw size={15} strokeWidth={2.5} /> Renovar
                 </button>
                 <button onClick={() => { onEdit(account); onClose(); }} className="h-11 px-4 rounded-2xl bg-surface-3 border border-border-subtle text-text-secondary font-bold text-caption uppercase active:scale-95 transition-all">

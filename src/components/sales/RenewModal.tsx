@@ -25,7 +25,7 @@ export const WalletSearchModal: React.FC<WalletSearchModalProps> = ({ isOpen, on
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end lg:items-center justify-center p-4" style={{ zIndex: zIndex || 10000 }} onClick={onClose}>
+    <div className="fixed inset-0 bg-scrim/60 backdrop-blur-sm flex items-end lg:items-center justify-center p-4" style={{ zIndex: zIndex || 10000 }} onClick={onClose}>
        <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 300, damping: 30 }} className="bg-surface-1 border border-border-subtle rounded-xl w-full max-w-md overflow-hidden flex flex-col max-h-[80vh] shadow-modal" onClick={(e) => e.stopPropagation()}>
           <div className="p-6 border-b border-hairline flex items-center justify-between">
               <div>
@@ -40,12 +40,12 @@ export const WalletSearchModal: React.FC<WalletSearchModalProps> = ({ isOpen, on
                  <input aria-label="Buscar cuenta" autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar cuenta..." className="w-full bg-surface-sunken rounded-md pl-11 pr-4 h-[52px] text-sm text-text-primary outline-none border border-border-subtle focus:border-brand-primary/50 transition-all placeholder:text-text-disabled font-medium" />
              </div>
              <div className="space-y-2 overflow-y-auto max-h-[300px] custom-scrollbar pr-1">
-                <button onClick={() => { onSelect(null); onClose(); }} className="w-full text-left p-3 rounded-xl hover:bg-[rgb(var(--fg-rgb))]/5 border border-hairline flex items-center gap-3 transition-colors group active:scale-[0.98]">
-                    <div className="w-10 h-10 rounded-sm bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted group-hover:text-text-primary transition-colors border border-hairline shrink-0"><X size={18} /></div>
+                <button onClick={() => { onSelect(null); onClose(); }} className="w-full text-left p-3 rounded-xl hover:bg-tint/5 border border-hairline flex items-center gap-3 transition-colors group active:scale-[0.98]">
+                    <div className="w-10 h-10 rounded-sm bg-tint/5 flex items-center justify-center text-text-muted group-hover:text-text-primary transition-colors border border-hairline shrink-0"><X size={18} /></div>
                     <span className="text-sm font-bold text-text-muted group-hover:text-text-primary">No registrar pago</span>
                 </button>
                 {filtered.map(acc => (
-                    <button key={acc.id} onClick={() => { onSelect(acc); onClose(); }} className="w-full text-left p-3 rounded-xl hover:bg-[rgb(var(--fg-rgb))]/5 border border-hairline flex items-center gap-3 transition-colors group active:scale-[0.98]">
+                    <button key={acc.id} onClick={() => { onSelect(acc); onClose(); }} className="w-full text-left p-3 rounded-xl hover:bg-tint/5 border border-hairline flex items-center gap-3 transition-colors group active:scale-[0.98]">
                         <div className="w-10 h-10 rounded-sm bg-brand-primary/10 flex items-center justify-center text-brand-primary border border-brand-primary/20 shrink-0"><Wallet size={18} /></div>
                         <div className="flex-1 min-w-0">
                             <div className="flex justify-between items-center">
@@ -115,7 +115,7 @@ interface StepperControlProps {
 
 const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label, min = 0 }) => (
   <div className="bg-surface-sunken rounded-md border border-border-subtle p-1 flex items-center justify-between h-[52px] w-full focus-within:border-border-strong transition-colors">
-    <button type="button" aria-label={`Menos ${label}`} onClick={() => onChange(Math.max(min, value - 1))} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
+    <button type="button" aria-label={`Menos ${label}`} onClick={() => onChange(Math.max(min, value - 1))} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
     <div className="flex-1 min-w-0 flex flex-col items-center justify-center h-full gap-0.5">
       <input
         type="number"
@@ -131,7 +131,7 @@ const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label,
       />
       <span className="text-micro font-bold text-text-faint uppercase tracking-wide leading-none">{label}</span>
     </div>
-    <button type="button" aria-label={`Más ${label}`} onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
+    <button type="button" aria-label={`Más ${label}`} onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
   </div>
 );
 
@@ -366,7 +366,7 @@ const RenewModal: React.FC<RenewModalProps> = ({ isOpen, onClose, salesToRenew, 
 
   return createPortal(
     <>
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" style={{ zIndex: (zIndex || 10020) - 1 }} onClick={onClose} />
+        <div className="fixed inset-0 bg-scrim/60 backdrop-blur-sm transition-opacity" style={{ zIndex: (zIndex || 10020) - 1 }} onClick={onClose} />
         <div className="fixed inset-0 flex items-end lg:items-center justify-center p-0 lg:p-4 pointer-events-none" style={{ zIndex: zIndex || 10020 }}>
             <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 300, damping: 32, mass: 0.8 }} className="pointer-events-auto w-full lg:max-w-lg bg-surface-1 rounded-t-xl lg:rounded-xl border-t border-border-subtle lg:border shadow-modal flex flex-col h-auto max-h-[90dvh] overflow-hidden">
 
@@ -455,7 +455,7 @@ const RenewModal: React.FC<RenewModalProps> = ({ isOpen, onClose, salesToRenew, 
                                         </>
                                     ) : (
                                         <>
-                                            <div className="w-8 h-8 rounded-sm bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-disabled shrink-0"><X size={14} /></div>
+                                            <div className="w-8 h-8 rounded-sm bg-tint/5 flex items-center justify-center text-text-disabled shrink-0"><X size={14} /></div>
                                             <span className="text-label font-medium text-text-disabled">No registrar pago</span>
                                         </>
                                     )}

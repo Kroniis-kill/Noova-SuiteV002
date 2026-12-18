@@ -24,10 +24,10 @@ const OfflineIndicator: React.FC = () => {
             <span className="text-xs font-bold text-text-primary">Sincronizando...</span>
           </div>
         ) : (
-          <div className="flex items-center gap-3 px-5 py-2.5 bg-surface-zinc border border-hairline rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
+          <div className="flex items-center gap-3 px-5 py-2.5 bg-surface-zinc border border-hairline rounded-full shadow-[0_8px_30px_rgb(var(--shadow-rgb)/0.5)]">
             <WifiOff size={16} strokeWidth={2.5} className="text-status-warning" />
             <span className="text-body-sm font-bold text-text-primary tracking-wide">Sin Conexión</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-status-warning ml-1 shadow-[0_0_8px_rgba(245,166,35,0.8)]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-status-warning ml-1 shadow-[0_0_8px_rgb(var(--status-warning)/0.8)]" />
           </div>
         )}
       </motion.div>

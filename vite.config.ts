@@ -1,6 +1,17 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'fs';
+import { loadTokens, channels, toHex } from './scripts/lib/tokens.mjs';
+
+// Inyecta en index.html el color de fondo del tema por defecto leído de tokens.css
+// (el <meta theme-color> inicial; useThemeSync lo actualiza luego según el tema activo).
+const brandTokensHtml = () => ({
+  name: 'noova-brand-tokens-html',
+  transformIndexHtml: (html: string) => {
+    const bg = channels(loadTokens().dark['bg']);
+    return html.replace(/__THEME_COLOR__/g, bg ? toHex(bg) : '#0a0a0a');
+  },
+});
 
 const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
@@ -8,7 +19,7 @@ export default defineConfig(({ mode }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(packageJson.version),
   },
-  plugins: [react()],
+  plugins: [react(), brandTokensHtml()],
   server: {
     host: '::',
     port: 8080,

@@ -1,0 +1,348 @@
+/* =====================================================================
+   NOOVA · DESIGN TOKENS — ÚNICA FUENTE DE VERDAD VISUAL
+   =====================================================================
+   Todo valor visual de la app (color, tipografía, espaciado, radios,
+   sombras, tamaños de control, movimiento, capas) nace en ESTE archivo.
+   Los componentes nunca escriben colores/medidas sueltas: usan las clases
+   de Tailwind que apuntan a estas variables (ver tailwind.config.js).
+
+   CÓMO CAMBIAR LA IDENTIDAD VISUAL
+   ─────────────────────────────────
+   · Colores de marca ........ sección 1 (canales RGB "R G B", sin comas).
+                               Degradado, brillos (glow), foco, gráficos y
+                               sombras de color se DERIVAN de ahí solos.
+   · Superficies / texto ..... sección 2, bloque `:root` (oscuro) y
+                               `:root.light` (claro). Ambos temas definen
+                               EXACTAMENTE las mismas variables.
+   · Tipografía .............. sección 3 (--font-sans, --font-mono).
+   · Radios / alturas ........ sección 4 (los componentes usan los alias
+                               --radius-control / -card / -modal).
+   · Activos nativos/PWA ..... `npm run brand:sync` copia --shell-bg y
+                               --splash-bg a manifest.json, Android y
+                               capacitor.config.ts (no pueden leer CSS).
+   Luego: `npm run audit:design` confirma que nada quedó fuera de aquí.
+
+   CONVENCIONES
+   ─────────────
+   · Los colores se guardan como canales RGB para permitir opacidad:
+       bg-brand-primary/20  →  rgb(var(--brand-primary) / 0.2)
+   · El tema se activa con la clase `light` o `dark` en <html>
+     (index.html + useThemeSync.ts). `dark` es el tema por defecto.
+   · Para fijar un tema SOLO en una región (vista previa, laboratorio de
+     diseño, recibo) usa la clase `theme-light` o `theme-dark` en ese contenedor.
+   · No usar `dark:` de Tailwind: no hace falta, los tokens ya cambian.
+   ===================================================================== */
+
+:root,
+.theme-dark,
+.theme-light {
+  color-scheme: dark;
+
+  /* ───────────────────────────────────────────────────────────────────
+     1 · PRIMITIVAS DE MARCA  (idénticas en ambos temas)
+     ─────────────────────────────────────────────────────────────────── */
+  --brand-primary:     106 44 255;    /* #6A2CFF */
+  --brand-primary-hi:  124 77 255;    /* #7C4DFF · hover / texto de énfasis */
+  --brand-accent:      255 20 147;    /* #FF1493 */
+  --brand-lime:        188 255 0;     /* #BCFF00 */
+
+  /* Marcas de terceros (canales sociales): no cambian con el tema */
+  --brand-whatsapp:    37 211 102;
+  --brand-telegram:    0 136 204;
+
+  /* Texto que va SOBRE un relleno de color sólido (marca, estado, imagen).
+     Es blanco en ambos temas; si una marca nueva fuese clara, se invierte aquí. */
+  --on-brand:          255 255 255;
+  --on-bright:         0 0 0;         /* texto sobre rellenos claros/saturados (WhatsApp, aviso, éxito) */
+
+  /* Derivados de marca — NO editar a mano, siguen a los canales de arriba */
+  --brand-gradient:    linear-gradient(135deg, rgb(var(--brand-primary)) 0%, rgb(var(--brand-accent)) 100%);
+  --brand-gradient-r:  linear-gradient(90deg,  rgb(var(--brand-primary)) 0%, rgb(var(--brand-accent)) 100%);
+  --focus-ring:        var(--brand-primary);
+
+  /* ───────────────────────────────────────────────────────────────────
+     2 · SEMÁNTICOS  (cambian con el tema)  — TEMA OSCURO por defecto
+     ─────────────────────────────────────────────────────────────────── */
+
+  /* Superficies (escala de elevación) */
+  --bg:                10 10 10;
+  --surface-1:         18 18 18;
+  --surface-2:         22 22 22;
+  --surface-3:         28 28 30;
+  --surface-4:         39 39 42;
+  --surface-sunken:    9 9 11;
+  --surface-zinc:      24 24 27;
+
+  /* Canal del "primer plano": blanco en oscuro, negro en claro. Sirve para
+     overlays/hairlines con opacidad arbitraria que se invierten solos:
+     bg-tint/5, border-tint/10 … */
+  --fg-rgb:            255 255 255;
+  --shadow-rgb:        0 0 0;         /* color de las sombras neutras */
+  --scrim:             0 0 0;         /* fondo que oscurece bajo modales */
+
+  /* Bordes (hairlines) — derivados de --fg-rgb */
+  --alpha-hairline:    0.05;
+  --alpha-subtle:      0.08;
+  --alpha-strong:      0.14;
+  --border-hairline:   rgb(var(--fg-rgb) / var(--alpha-hairline));
+  --border-subtle:     rgb(var(--fg-rgb) / var(--alpha-subtle));
+  --border-strong:     rgb(var(--fg-rgb) / var(--alpha-strong));
+
+  /* Texto */
+  --text-primary:      255 255 255;
+  --text-secondary:    212 212 216;
+  --text-muted:        161 161 170;
+  --text-disabled:     134 134 143;   /* ≥4.5:1 sobre las superficies oscuras */
+  --text-faint:        82 82 91;
+
+  /* Estado (relleno / borde / icono) */
+  --status-success:    16 185 129;
+  --status-danger:     239 68 68;
+  --status-warning:    245 158 11;
+  --status-info:       59 130 246;
+  --status-neutral:    113 113 122;   /* inactivo, archivado, sin estado */
+  --status-expiring:   249 115 22;    /* "vence hoy": entre warning y danger */
+
+  /* Estado — variante "soft": para TEXTO legible sobre la superficie del tema
+     (en oscuro es la tonalidad clara; en claro se oscurece, ver :root.light) */
+  --status-success-soft:   52 211 153;
+  --status-danger-soft:    248 113 113;
+  --status-warning-soft:   251 191 36;
+  --status-info-soft:      96 165 250;
+  --status-neutral-soft:   161 161 170;
+  --status-expiring-soft:  251 146 60;
+
+  /* Acentos categóricos (etiquetas, series, avatares). `-soft` = texto. */
+  --accent-indigo:     99 102 241;    --accent-indigo-soft:  129 140 248;
+  --accent-violet:     139 92 246;    --accent-violet-soft:  167 139 250;
+  --accent-purple:     168 85 247;    --accent-purple-soft:  192 132 252;
+  --accent-pink:       236 72 153;    --accent-pink-soft:    244 114 182;
+  --accent-rose:       244 63 94;     --accent-rose-soft:    251 113 133;
+  --accent-cyan:       6 182 212;     --accent-cyan-soft:    34 211 238;
+  --accent-teal:       20 184 166;    --accent-teal-soft:    45 212 191;
+
+  /* Botón "inverso" (CTA de alto contraste): blanco en oscuro, oscuro en claro */
+  --inverse-bg:        255 255 255;
+  --inverse-fg:        0 0 0;
+  --switch-thumb:      255 255 255;   /* pomo de interruptores */
+
+  /* "Papel": superficies que imitan un documento impreso (recibo exportado a
+     imagen). Son iguales en ambos temas a propósito: el recibo siempre es claro. */
+  --paper-bg:          255 255 255;
+  --paper-fg:          24 24 27;
+  --paper-border:      228 228 231;
+  --paper-border-strong: 212 212 216;
+  --paper-hairline:    244 244 245;
+  --paper-success:     4 120 87;
+
+  /* Gráficos (Recharts / SVG / canvas). Se leen desde TS con useThemeTokens(). */
+  --chart-1:           var(--brand-primary);
+  --chart-2:           var(--brand-accent);
+  --chart-3:           var(--status-success);
+  --chart-4:           var(--status-warning);
+  --chart-5:           var(--status-info);
+  --chart-6:           var(--accent-indigo);
+  --chart-7:           var(--accent-violet);
+  --chart-8:           var(--accent-cyan);
+  --chart-axis:        113 113 122;
+  --tooltip-bg:        9 9 11;
+  --tooltip-border:    39 39 42;
+  --tooltip-text:      255 255 255;
+
+  /* Sombras y glows (neutras: --shadow-rgb · de color: canales de marca) */
+  --shadow-sm:         0 2px 6px -2px rgb(var(--shadow-rgb) / 0.4);
+  --shadow-md:         0 8px 24px -8px rgb(var(--shadow-rgb) / 0.5);
+  --shadow-lg:         0 20px 50px -10px rgb(var(--shadow-rgb) / 0.8);
+  --shadow-modal:      0 30px 80px -20px rgb(var(--shadow-rgb) / 0.9);
+  --shadow-inner:      inset 0 2px 4px 0 rgb(var(--shadow-rgb) / 0.4);
+  --glow-primary:      0 8px 25px -6px rgb(var(--brand-primary) / 0.6);
+  --glow-primary-sm:   0 0 15px -3px rgb(var(--brand-primary) / 0.4);
+  --glow-primary-md:   0 0 25px -5px rgb(var(--brand-primary) / 0.5);
+  --glow-accent:       0 0 12px rgb(var(--brand-accent) / 0.5);
+  --glow-danger:       0 0 20px rgb(var(--status-danger) / 0.4);
+
+  /* Activos que NO pueden leer CSS (manifest, Android, Capacitor): se
+     sincronizan con `npm run brand:sync`. */
+  /* Vistas previas de tema (selector Oscuro/Claro/Sistema): se ven siempre igual,
+     sin importar el tema activo. */
+  --preview-dark-bg:   10 10 10;
+  --preview-dark-fg:   255 255 255;
+  --preview-light-bg:  246 246 248;
+  --preview-light-fg:  24 24 27;
+
+  /* Pantalla de arranque (siempre oscura) */
+  --splash-fg:         243 234 255;
+  --splash-fg-muted:   185 166 214;
+  --splash-glow:       168 54 255;
+
+  --shell-bg:          5 5 6;         /* ventana nativa, barra de estado, PWA */
+  --splash-bg:         2 2 3;         /* pantalla de arranque */
+
+  /* ───────────────────────────────────────────────────────────────────
+     3 · TIPOGRAFÍA  (idéntica en ambos temas)
+     ───────────────────────────────────────────────────────────────────
+     Para adoptar Inter (ya se descarga en index.html) basta con anteponerla
+     a --font-sans: es el único lugar donde se define la familia.        */
+  --font-sans:  ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:  'Roboto Mono', ui-monospace, monospace;
+
+  /* Escala (solo tamaño; el interlineado lo decide cada componente) */
+  --text-nano:     8px;
+  --text-micro:    9px;
+  --text-tiny:     10px;
+  --text-caption:  11px;
+  --text-label:    12px;
+  --text-body-sm:  13px;
+  --text-body:     14px;
+  --text-body-lg:  15px;
+  --text-title-sm: 17px;
+  --text-title-xs: 18px;
+  --text-title:    20px;
+  --text-display-sm: 26px;
+  --text-display:  40px;
+
+  --tracking-tight:     -0.02em;
+  --tracking-caps:      0.1em;        /* tracking-widest */
+  --tracking-wider:     0.05em;
+  --tracking-loose:     0.15em;
+  --tracking-uppercase: 0.2em;        /* tracking-eyebrow */
+  --tracking-ultra:     0.3em;
+  --tracking-max:       0.4em;
+
+  /* ───────────────────────────────────────────────────────────────────
+     4 · FORMA, ESPACIADO Y TAMAÑOS
+     ─────────────────────────────────────────────────────────────────── */
+  /* Escala de radios */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   14px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-pill: 999px;
+
+  /* Alias por componente — usar SIEMPRE estos en botones, campos, tarjetas… */
+  --radius-control: var(--radius-md);   /* botones, campos, pestañas, selects */
+  --radius-card:    var(--radius-xl);   /* tarjetas y paneles */
+  --radius-modal:   var(--radius-xl);   /* modales y hojas */
+  --radius-chip:    var(--radius-pill); /* badges, chips, interruptores */
+
+  /* Alturas de control (botón, campo, pestaña comparten la misma escala) */
+  --control-sm:  2.5rem;    /* 40px */
+  --control-md:  3rem;      /* 48px · por defecto */
+  --control-lg:  3.25rem;   /* 52px · acción principal de un modal */
+
+  /* Espaciado semántico (la escala base es la de Tailwind: 4px) */
+  --mobile-side-pad:  0.75rem;     /* 12px */
+  --desktop-side-pad: 2.5rem;      /* 40px */
+  --space-card-sm:    0.75rem;     /* 12px */
+  --space-card-md:    1rem;        /* 16px · 20px en ≥1024px */
+  --space-card-lg:    1.25rem;     /* 20px · 24px en ≥1024px */
+  --space-field-gap:  0.75rem;     /* entre campos de un formulario */
+  --space-modal-x:    1.5rem;      /* 24px · padding interno de modal desktop */
+
+  /* ───────────────────────────────────────────────────────────────────
+     5 · MOVIMIENTO
+     ─────────────────────────────────────────────────────────────────── */
+  --ease-out-soft:    cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast:    150ms;
+  --duration-base:    250ms;
+  --duration-slow:    400ms;
+
+  /* ───────────────────────────────────────────────────────────────────
+     6 · CAPAS (z-index) — orden de menor a mayor:
+         contenido < nav < header < dropdown < página < pantalla completa
+         < banner < bloqueo < modal (apilado por useDialog) < toast < alerta
+     ─────────────────────────────────────────────────────────────────── */
+  --z-base:          0;
+  --z-nav:           50;
+  --z-header:        100;
+  --z-dropdown:      110;
+  --z-page:          150;
+  --z-fullscreen:    200;
+  --z-banner:        9990;
+  --z-blocking:      9999;
+  --z-sync-overlay:  var(--z-blocking);
+  --z-modal-base:    10000;
+  --z-modal-overlay: 10001;
+  --z-modal-content: 10002;
+  --z-modal-top:     20000;
+  --z-lockout:       99999;
+  --z-toast:         100000;
+  --z-alert-overlay: 100100;
+  --z-alert:         100101;
+}
+
+/* Espaciado que crece en pantallas grandes (una sola variable, una sola clase) */
+@media (min-width: 1024px) {
+  :root {
+    --space-card-md: 1.25rem;
+    --space-card-lg: 1.5rem;
+  }
+}
+
+/* =====================================================================
+   TEMA CLARO — se activa con la clase `light` en <html>.
+   Redefine SOLO lo que cambia entre temas (superficies, texto, bordes,
+   sombras y variantes -soft). Marca, tipografía, radios y alturas son
+   las mismas: por eso un módulo conserva proporciones y jerarquía.
+   ===================================================================== */
+:root.light,
+.theme-light {
+  color-scheme: light;
+
+  --bg:                246 246 248;
+  --surface-1:         255 255 255;
+  --surface-2:         250 250 251;
+  --surface-3:         244 244 246;
+  --surface-4:         233 233 237;
+  --surface-sunken:    237 237 240;
+  --surface-zinc:      241 241 243;
+
+  --fg-rgb:            0 0 0;
+  --shadow-rgb:        24 24 27;
+  --alpha-hairline:    0.06;
+  --alpha-subtle:      0.09;
+  --alpha-strong:      0.16;
+
+  --text-primary:      24 24 27;
+  --text-secondary:    63 63 70;
+  --text-muted:        90 90 100;      /* ≥5.6:1 sobre las superficies claras */
+  --text-disabled:     100 100 110;    /* ≥4.5:1 sobre fondo, tarjetas y campos */
+  --text-faint:        192 192 197;
+
+  --inverse-bg:        24 24 27;
+  --inverse-fg:        255 255 255;
+
+  /* Variantes soft recalculadas para contraste AA como TEXTO sobre fondo claro */
+  --status-success-soft:   4 120 87;
+  --status-danger-soft:    190 30 30;
+  --status-warning-soft:   180 83 9;
+  --status-info-soft:      29 78 216;
+  --status-neutral-soft:   82 82 91;
+  --status-expiring-soft:  194 65 12;
+
+  --accent-indigo-soft:    67 56 202;
+  --accent-violet-soft:    109 40 217;
+  --accent-purple-soft:    126 34 206;
+  --accent-pink-soft:      190 24 93;
+  --accent-rose-soft:      190 18 60;
+  --accent-cyan-soft:      14 116 144;
+  --accent-teal-soft:      15 118 110;
+
+  --chart-axis:        100 100 110;
+  --tooltip-bg:        255 255 255;
+  --tooltip-border:    228 228 231;
+  --tooltip-text:      24 24 27;
+
+  --shadow-sm:         0 1px 3px -1px rgb(var(--shadow-rgb) / 0.08);
+  --shadow-md:         0 8px 20px -6px rgb(var(--shadow-rgb) / 0.10);
+  --shadow-lg:         0 16px 40px -10px rgb(var(--shadow-rgb) / 0.12);
+  --shadow-modal:      0 24px 60px -15px rgb(var(--shadow-rgb) / 0.18);
+  --shadow-inner:      inset 0 2px 4px 0 rgb(var(--shadow-rgb) / 0.06);
+  --glow-primary:      0 8px 25px -8px rgb(var(--brand-primary) / 0.35);
+  --glow-primary-sm:   0 0 15px -4px rgb(var(--brand-primary) / 0.25);
+  --glow-primary-md:   0 0 25px -6px rgb(var(--brand-primary) / 0.3);
+  --glow-accent:       0 0 12px rgb(var(--brand-accent) / 0.25);
+  --glow-danger:       0 0 20px rgb(var(--status-danger) / 0.25);
+}

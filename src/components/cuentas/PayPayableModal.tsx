@@ -38,7 +38,7 @@ const AccountSearchModal: React.FC<AccountSearchModalProps> = ({ isOpen, onClose
         <div className="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1">
            {filtered.map(acc => (
               <button key={acc.id} onClick={() => { onSelect(acc); onClose(); }} className="w-full flex items-center gap-3 p-3 rounded-xl bg-surface-zinc/40 border border-hairline hover:bg-surface-4 hover:border-brand-primary/30 transition-all group text-left">
-                 <div className="w-10 h-10 rounded-sm bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted group-hover:text-text-primary border border-hairline shrink-0"><Wallet size={18} /></div>
+                 <div className="w-10 h-10 rounded-sm bg-tint/5 flex items-center justify-center text-text-muted group-hover:text-text-primary border border-hairline shrink-0"><Wallet size={18} /></div>
                  <div className="flex-1 min-w-0">
                     <p className="text-sm font-bold text-text-secondary group-hover:text-text-primary truncate">{acc.name}</p>
                     <p className="text-tiny text-text-disabled">Saldo: {acc.balance} {acc.currency}</p>
@@ -184,7 +184,7 @@ const PayPayableModal: React.FC<PayPayableModalProps> = ({ isOpen, onClose, paya
             {conversionInfo && (
                <div className="flex gap-2 items-start bg-status-warning/10 p-2.5 rounded-sm border border-status-warning/20">
                   <AlertCircle size={14} className="text-status-warning shrink-0 mt-0.5" />
-                  <p className="text-tiny text-amber-200/80 leading-snug">{conversionInfo}</p>
+                  <p className="text-tiny text-status-warning-soft/80 leading-snug">{conversionInfo}</p>
                </div>
             )}
 
@@ -204,7 +204,7 @@ const PayPayableModal: React.FC<PayPayableModalProps> = ({ isOpen, onClose, paya
             </div>
 
             <div className="pt-2">
-               <button type="submit" disabled={!selectedAccountId} className="w-full h-[48px] bg-gradient-to-r from-brand-primary to-brand-accent hover:brightness-110 text-white rounded-md font-bold shadow-glow-primary-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-body-sm disabled:opacity-50 disabled:cursor-not-allowed">
+               <button type="submit" disabled={!selectedAccountId} className="w-full h-[48px] bg-gradient-to-r from-brand-primary to-brand-accent hover:brightness-110 text-on-brand rounded-md font-bold shadow-glow-primary-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-body-sm disabled:opacity-50 disabled:cursor-not-allowed">
                   <Check size={16} /> Confirmar Pago
                </button>
             </div>

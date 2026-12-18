@@ -35,7 +35,7 @@ const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
          <div className="max-w-3xl mx-auto px-6 py-4 flex items-center gap-4">
              <button aria-label="Volver" 
                onClick={goBack}
-               className="w-10 h-10 rounded-sm bg-[rgb(var(--fg-rgb))]/5 border border-hairline flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-[rgb(var(--fg-rgb))]/10 transition-colors active:scale-95"
+               className="w-10 h-10 rounded-sm bg-tint/5 border border-hairline flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-tint/10 transition-colors active:scale-95"
              >
                 <ArrowLeft size={20} />
              </button>

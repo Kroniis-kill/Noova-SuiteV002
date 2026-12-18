@@ -52,7 +52,7 @@ const ExpiredAccountCard: React.FC<ExpiredAccountCardProps> = ({ account, servic
         <button
           aria-label="Eliminar"
           onClick={(e) => { e.stopPropagation(); onDelete(account); }}
-          className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-faint border border-hairline flex items-center justify-center hover:text-status-danger-soft transition-all active:scale-90"
+          className="tap-44 w-8 h-8 rounded-full bg-tint/5 text-text-faint border border-hairline flex items-center justify-center hover:text-status-danger-soft transition-all active:scale-90"
         >
           <Trash2 size={12} />
         </button>

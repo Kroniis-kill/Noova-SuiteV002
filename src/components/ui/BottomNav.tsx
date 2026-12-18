@@ -74,7 +74,7 @@ const BottomNav: React.FC<BottomNavProps> = ({
                       <motion.div
                         layoutId="nav-pill-active"
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        className="w-[46px] h-[46px] rounded-full bg-brand-gradient shadow-glow-primary flex items-center justify-center text-white"
+                        className="w-[46px] h-[46px] rounded-full bg-brand-gradient shadow-glow-primary flex items-center justify-center text-on-brand"
                       >
                         <Icon size={22} strokeWidth={2.25} aria-hidden="true" />
                       </motion.div>

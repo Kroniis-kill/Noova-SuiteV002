@@ -13,6 +13,7 @@ import {
 } from 'recharts';
 import { DateRangeType, ReportMetrics, ChartDataPoint, TopItem, ServiceBreakdown } from '../../../utils/reportUtils';
 
+import { cssColor, CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from '../../../theme/tokens';
 interface ReportsMobileProps {
   metrics: ReportMetrics;
   trendData: ChartDataPoint[];
@@ -126,23 +127,23 @@ const ReportsMobile: React.FC<ReportsMobileProps> = ({
                       <AreaChart data={trendData}>
                          <defs>
                             <linearGradient id="gradIncM" x1="0" y1="0" x2="0" y2="1">
-                               <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                               <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                               <stop offset="5%" stopColor={cssColor('status-success')} stopOpacity={0.3}/>
+                               <stop offset="95%" stopColor={cssColor('status-success')} stopOpacity={0}/>
                             </linearGradient>
                          </defs>
                          <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.06)" vertical={false} />
-                         <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#52525b', fontSize: 10}} dy={10} />
-                         <Tooltip contentStyle={{ backgroundColor: '#09090b', borderColor: '#27272a', borderRadius: '12px', fontSize: '11px' }} />
-                         <Area type="monotone" dataKey="income" stroke="#10b981" strokeWidth={3} fill="url(#gradIncM)" />
+                         <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{...CHART_AXIS_TICK, fontSize: 10}} dy={10} />
+                         <Tooltip contentStyle={{ ...CHART_TOOLTIP_STYLE, borderRadius: '12px', fontSize: '11px' }} />
+                         <Area type="monotone" dataKey="income" stroke={cssColor('status-success')} strokeWidth={3} fill="url(#gradIncM)" />
                       </AreaChart>
                    ) : (
                       <BarChart data={trendData}>
                          <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.06)" vertical={false} />
-                         <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#52525b', fontSize: 10}} dy={10} />
+                         <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{...CHART_AXIS_TICK, fontSize: 10}} dy={10} />
                          <Tooltip cursor={{fill: 'rgb(var(--fg-rgb) / 0.06)'}} contentStyle={{ backgroundColor: 'rgb(var(--surface-2))', borderColor: 'rgb(var(--fg-rgb) / 0.1)', borderRadius: '12px', fontSize: '11px' }} />
                          <Bar dataKey="salesCount" radius={[4, 4, 0, 0]}>
                             {trendData.map((entry, index) => (
-                               <Cell key={`cell-${index}`} fill={(entry.salesCount || 0) > 5 ? '#8b5cf6' : '#6366f1'} />
+                               <Cell key={`cell-${index}`} fill={(entry.salesCount || 0) > 5 ? cssColor('accent-violet') : cssColor('accent-indigo')} />
                             ))}
                          </Bar>
                       </BarChart>
@@ -153,7 +154,7 @@ const ReportsMobile: React.FC<ReportsMobileProps> = ({
 
           {/* 4. TOP SERVICES LIST */}
           <motion.div variants={itemVariants}>
-             <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em] mb-3 px-2">Top Servicios</h3>
+             <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow mb-3 px-2">Top Servicios</h3>
              <div className="space-y-2">
                 {topServices.map((item, idx) => (
                    <div key={item.id} className="bg-surface-3 border border-hairline rounded-xl p-3 flex items-center justify-between">
@@ -174,7 +175,7 @@ const ReportsMobile: React.FC<ReportsMobileProps> = ({
 
           {/* 5. TOP CLIENTS LIST */}
           <motion.div variants={itemVariants}>
-             <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em] mb-3 px-2">Mejores Clientes</h3>
+             <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow mb-3 px-2">Mejores Clientes</h3>
              <div className="space-y-2">
                 {topClients.map((item, idx) => (
                    <div key={item.id} className="bg-surface-3 border border-hairline rounded-xl p-3 flex items-center justify-between">

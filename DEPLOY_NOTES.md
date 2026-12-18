@@ -48,3 +48,7 @@ Sube el resto del proyecto a tu repo de GitHub (el que Lovable sincroniza). No h
 - `0006_user_roles.sql` y `0007_discount_codes.sql` son copias versionadas de `src/setup_user_roles.sql` y `src/setup_discount_codes.sql`; `0008_enable_rls_all_tables.sql` activa RLS en todas las tablas y crea policies solo donde no existía ninguna.
 - `0009_protect_user_data_billing_columns.sql`: trigger que impide a un usuario normal cambiar `plan`, `plan_expiry`, `is_active`, `status`, `auto_renewal`, `client_limit` y `created_at` en `user_data` (error 42501). Los admins y el SQL Editor/service_role no tienen restricción. Al crear su propio perfil, un usuario normal siempre queda como plan `free`, límite 5. Si agregas columnas de facturación a `user_data`, añádelas en las dos listas de la función.
 - Pendiente: el esquema base de las tablas (CREATE TABLE) sigue sin versionarse. Genera una línea base con `supabase db dump --schema public -f supabase/migrations/0000_baseline.sql`.
+
+## 9. Sistema de diseño (tokens)
+- Toda la identidad visual vive en `src/styles/tokens.css`. Guía y checklist de cambio de marca: `docs/DESIGN_TOKENS.md`.
+- Ejecuta `npm run verify:design` antes de publicar y `npm run brand:sync` tras cambiar `--shell-bg` o `--splash-bg`.

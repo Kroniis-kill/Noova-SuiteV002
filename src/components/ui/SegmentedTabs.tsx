@@ -8,6 +8,8 @@ import { cx } from '../../utils/cx';
  *
  *  - variant="segmented" (default): barra con fondo; ícono y texto apilados.
  *    Para secciones de una pantalla (Finanzas, Admin…).
+ *  - variant="pill": 2–3 pestañas de texto a igual ancho con indicador deslizante
+ *    (Entrar / Registro, Mensual / Anual…). Misma altura que botones y campos.
  *  - variant="chips": botones tipo píldora en una fila con scroll horizontal.
  *    Para filtros de rango (Reportes: Este mes, Año…).
  */
@@ -21,7 +23,7 @@ interface SegmentedTabsProps<T extends string> {
   tabs: SegmentedTab<T>[];
   value: T;
   onChange: (id: T) => void;
-  variant?: 'segmented' | 'chips';
+  variant?: 'segmented' | 'chips' | 'pill';
   /** Etiqueta accesible del grupo, por ejemplo "Secciones de finanzas". */
   ariaLabel: string;
   className?: string;
@@ -37,6 +39,43 @@ export function SegmentedTabs<T extends string>({
 }: SegmentedTabsProps<T>) {
   const groupId = React.useId();
 
+  if (variant === 'pill') {
+    return (
+      <div
+        role="tablist"
+        aria-label={ariaLabel}
+        className={cx('flex h-control-md gap-1 p-1 bg-surface-sunken border border-border-subtle rounded-control', className)}
+      >
+        {tabs.map((tab) => {
+          const active = tab.id === value;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onChange(tab.id)}
+              className={cx(
+                'relative flex-1 min-w-0 rounded-sm text-xs font-bold transition-colors duration-fast',
+                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                active ? 'text-text-primary' : 'text-text-muted hover:text-text-secondary',
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId={`pill-active-${groupId}`}
+                  className="absolute inset-0 rounded-sm bg-surface-4 border border-border-subtle shadow-sm"
+                  transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+                />
+              )}
+              <span className="relative z-10 truncate">{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   if (variant === 'chips') {
     return (
       <div role="tablist" aria-label={ariaLabel} className={cx('flex gap-2 overflow-x-auto no-scrollbar pb-1', className)}>
@@ -50,9 +89,9 @@ export function SegmentedTabs<T extends string>({
               aria-selected={active}
               onClick={() => onChange(tab.id)}
               className={cx(
-                'h-10 px-4 rounded-md text-caption font-semibold whitespace-nowrap border transition-all active:scale-[0.97]',
+                'h-control-sm px-4 rounded-control text-caption font-semibold whitespace-nowrap border transition-all active:scale-[0.97]',
                 active
-                  ? 'bg-gradient-to-r from-brand-primary to-brand-accent text-white border-transparent shadow-glow-sm'
+                  ? 'bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand border-transparent shadow-glow-sm'
                   : 'bg-surface-1 border-border-subtle text-text-muted hover:text-text-primary',
               )}
             >

@@ -37,10 +37,10 @@ export const getDaysInFailure = (failureStartedAt: string | undefined): number =
 };
 
 export const getUrgencyColor = (days: number) => {
-  if (days < 0) return 'border-red-900/50 bg-red-900/10 text-red-400'; 
-  if (days === 0) return 'border-red-500/50 bg-red-500/10 text-red-500'; 
-  if (days === 1) return 'border-yellow-400/50 bg-yellow-400/10 text-yellow-400';
-  return 'border-yellow-600/30 bg-yellow-600/5 text-yellow-600'; 
+  if (days < 0) return 'border-status-danger/50 bg-status-danger/10 text-status-danger-soft'; 
+  if (days === 0) return 'border-status-danger/50 bg-status-danger/10 text-status-danger-soft'; 
+  if (days === 1) return 'border-status-warning/50 bg-status-warning/10 text-status-warning-soft';
+  return 'border-status-warning/30 bg-status-warning/5 text-status-warning-soft'; 
 };
 
 export const getUrgencyLabel = (days: number) => {

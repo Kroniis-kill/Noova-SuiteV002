@@ -51,7 +51,7 @@ const ResellerCard: React.FC<ResellerCardProps> = ({ reseller, stats, onClick })
              <div>
                 <h3 className="text-base font-bold text-text-primary leading-tight">{reseller.name}</h3>
                 <div className="flex items-center gap-2 mt-1">
-                   <span className="text-tiny bg-[rgb(var(--fg-rgb))]/5 border border-hairline px-2 py-0.5 rounded-md text-text-muted font-mono">
+                   <span className="text-tiny bg-tint/5 border border-hairline px-2 py-0.5 rounded-md text-text-muted font-mono">
                       {reseller.code}
                    </span>
                    {reseller.whatsapp && (
@@ -63,7 +63,7 @@ const ResellerCard: React.FC<ResellerCardProps> = ({ reseller, stats, onClick })
              </div>
           </div>
           
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-disabled group-hover:bg-[rgb(var(--fg-rgb))]/10 group-hover:text-text-primary transition-colors">
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-tint/5 text-text-disabled group-hover:bg-tint/10 group-hover:text-text-primary transition-colors">
              <ChevronRight size={16} />
           </div>
        </div>

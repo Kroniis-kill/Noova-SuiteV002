@@ -59,7 +59,7 @@ const ExpenseList: React.FC = () => {
                 
                 <button aria-label="Eliminar" 
                   onClick={() => item.type === 'expense' ? deleteExpense(item.id) : deleteSupply(item.id)}
-                  className="tap-44 w-7 h-7 rounded-full bg-[rgb(var(--fg-rgb))]/[0.02] text-text-faint hover:text-status-danger-soft transition-colors"
+                  className="tap-44 w-7 h-7 rounded-full bg-tint/[0.02] text-text-faint hover:text-status-danger-soft transition-colors"
                 >
                    <Trash2 size={14} />
                 </button>
@@ -69,7 +69,7 @@ const ExpenseList: React.FC = () => {
        
        {combinedItems.length === 0 && (
           <div className="py-20 text-center opacity-20">
-             <p className="text-tiny font-semibold uppercase tracking-[0.3em] text-text-disabled">Sin Salidas</p>
+             <p className="text-tiny font-semibold uppercase tracking-ultra text-text-disabled">Sin Salidas</p>
           </div>
        )}
     </div>

@@ -113,7 +113,7 @@ const ChangePasswordModal: React.FC = () => {
               <button 
                 type="submit" 
                 disabled={loading}
-                className="w-full h-[48px] bg-gradient-to-r from-brand-primary to-brand-accent hover:brightness-110 text-white rounded-md font-bold shadow-glow-primary-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-body-sm"
+                className="w-full h-[48px] bg-gradient-to-r from-brand-primary to-brand-accent hover:brightness-110 text-on-brand rounded-md font-bold shadow-glow-primary-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-body-sm"
               >
                  {loading ? 'Actualizando...' : <><Check size={16} /> Cambiar Contraseña</>}
               </button>

@@ -3,10 +3,21 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, EyeOff, Lock, Mail, User as UserIcon, ArrowRight, ArrowLeft, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, User as UserIcon, ArrowRight, ArrowLeft, AlertTriangle } from 'lucide-react';
 import AnimatedLogo from '../components/ui/AnimatedLogo';
+import Button from '../components/ui/Button';
+import { Input } from '../components/ui/Input';
+import SegmentedTabs from '../components/ui/SegmentedTabs';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { APP_VERSION } from '../version';
+
+/**
+ * Pantalla de acceso. Móvil y escritorio comparten EXACTAMENTE los mismos
+ * primitivos (Input, Button, SegmentedTabs) y tokens: alturas (--control-md),
+ * radios (--radius-control / --radius-card), espaciado (--space-field-gap) y
+ * jerarquía de color. Lo único que cambia entre vistas es la composición.
+ * Funciona igual en tema claro y oscuro: no hay ningún color escrito aquí.
+ */
 
 interface LoginProps {
     isRegistering: boolean;
@@ -22,63 +33,41 @@ interface LoginProps {
     showPassword: boolean; setShowPassword: (val: boolean) => void;
 }
 
-// Campo de texto con icono a la izquierda, estilo consistente en mobile y desktop.
-const FieldInput: React.FC<{
-    icon: React.ReactNode;
-    type?: string;
-    value: string;
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-    placeholder: string;
-    autoComplete?: string;
-    rightSlot?: React.ReactNode;
-}> = ({ icon, type = 'text', value, onChange, placeholder, autoComplete, rightSlot }) => (
-    <div className="relative group">
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-text-disabled group-focus-within:text-brand-primary transition-colors">
-            {icon}
-        </span>
-        <input
-            type={type}
-            value={value}
-            onChange={onChange}
-            autoComplete={autoComplete}
-            placeholder={placeholder}
-            className={`w-full h-12 sm:h-13 bg-bg border border-border-subtle rounded-2xl pl-11 text-text-primary outline-none focus:border-brand-primary/50 transition-all placeholder:text-text-disabled text-sm ${rightSlot ? 'pr-12' : 'pr-4'}`}
-        />
-        {rightSlot}
-    </div>
-);
+type AuthMode = 'login' | 'register';
+const AUTH_TABS: { id: AuthMode; label: string }[] = [
+    { id: 'login', label: 'Iniciar sesión' },
+    { id: 'register', label: 'Crear cuenta' },
+];
 
-// Switch de dos pestañas (Iniciar sesion / Crear cuenta). Se oculta durante la recuperación.
-const AuthTabs: React.FC<{ isRegistering: boolean; onSelect: (registering: boolean) => void }> = ({ isRegistering, onSelect }) => (
-    <div className="w-full flex bg-bg rounded-2xl p-1 shrink-0">
-        <button
-            type="button"
-            onClick={() => onSelect(false)}
-            className={`flex-1 h-9 rounded-xl text-xs font-semibold transition-all ${!isRegistering ? 'bg-surface-2 text-text-primary shadow-elev-sm' : 'text-text-disabled'}`}
-        >
-            Iniciar sesion
-        </button>
-        <button
-            type="button"
-            onClick={() => onSelect(true)}
-            className={`flex-1 h-9 rounded-xl text-xs font-semibold transition-all ${isRegistering ? 'bg-surface-2 text-text-primary shadow-elev-sm' : 'text-text-disabled'}`}
-        >
-            Crear cuenta
-        </button>
-    </div>
+// Rejilla decorativa de fondo: usa el color de primer plano del tema (blanca en oscuro, negra en claro).
+const gridBackground = (size: number): React.CSSProperties => ({
+    backgroundImage: 'linear-gradient(rgb(var(--fg-rgb)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--fg-rgb)) 1px, transparent 1px)',
+    backgroundSize: `${size}px ${size}px`,
+});
+
+const PasswordToggle: React.FC<{ shown: boolean; onToggle: () => void }> = ({ shown, onToggle }) => (
+    <button
+        type="button"
+        onClick={onToggle}
+        aria-label={shown ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        className="tap-44 -mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-pill text-text-muted transition-colors hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+    >
+        {shown ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+    </button>
 );
 
 const ErrorBanner: React.FC<{ error: string | null }> = ({ error }) => (
     <AnimatePresence>
         {error && (
             <motion.div
+                role="alert"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full bg-status-danger/10 border border-status-danger/20 rounded-2xl p-4 flex gap-3 shrink-0"
+                className="w-full bg-status-danger/10 border border-status-danger/20 rounded-control p-4 flex gap-3 shrink-0"
             >
-                <AlertTriangle size={18} className="text-status-danger shrink-0" />
-                <p className="text-xs text-red-200/80 font-medium">{error}</p>
+                <AlertTriangle size={18} className="text-status-danger shrink-0" aria-hidden="true" />
+                <p className="text-xs text-status-danger-soft font-medium">{error}</p>
             </motion.div>
         )}
     </AnimatePresence>
@@ -90,119 +79,121 @@ const getHeadline = (isRegistering: boolean, isRecovering: boolean) => {
     return { title: 'Bienvenido de nuevo', subtitle: 'Ingresa a tu cuenta para continuar' };
 };
 
-const MobileLogin: React.FC<LoginProps> = ({
-    isRegistering, isRecovering, setIsRegistering, setIsRecovering, loading, error, onSubmit,
-    name, setName, email, setEmail, password, setPassword, showPassword, setShowPassword
-}) => {
-    const { title, subtitle } = getHeadline(isRegistering, isRecovering);
+const submitLabel = (isRegistering: boolean, isRecovering: boolean) =>
+    isRecovering ? 'Enviar enlace' : isRegistering ? 'Crear cuenta' : 'Acceder ahora';
+
+/** Pestañas Iniciar sesión / Crear cuenta (se ocultan durante la recuperación). */
+const AuthTabs: React.FC<Pick<LoginProps, 'isRegistering' | 'setIsRegistering' | 'setIsRecovering'>> = ({ isRegistering, setIsRegistering, setIsRecovering }) => (
+    <SegmentedTabs
+        variant="pill"
+        ariaLabel="Modo de acceso"
+        tabs={AUTH_TABS}
+        value={isRegistering ? 'register' : 'login'}
+        onChange={(id) => { setIsRegistering(id === 'register'); setIsRecovering(false); }}
+        className="shrink-0"
+    />
+);
+
+/**
+ * Campos del formulario — compartidos por móvil y escritorio.
+ * `labels` (solo escritorio) muestra la etiqueta encima de cada campo.
+ */
+const AuthFields: React.FC<LoginProps & { labels?: boolean }> = (p) => (
+    <>
+        {p.isRegistering && (
+            <Input
+                label={p.labels ? 'Nombre' : undefined}
+                aria-label="Nombre completo"
+                leftIcon={<UserIcon size={18} />}
+                value={p.name}
+                onChange={(e) => p.setName(e.target.value)}
+                placeholder={p.labels ? 'Juan Pérez' : 'Nombre completo'}
+                autoComplete="name"
+            />
+        )}
+        <Input
+            label={p.labels ? 'Correo electrónico' : undefined}
+            aria-label="Correo electrónico"
+            leftIcon={<Mail size={18} />}
+            type="email"
+            value={p.email}
+            onChange={(e) => p.setEmail(e.target.value)}
+            placeholder="admin@empresa.com"
+            autoComplete="email"
+        />
+        {!p.isRecovering && (
+            <Input
+                label={p.labels ? 'Contraseña' : undefined}
+                aria-label="Contraseña"
+                leftIcon={<Lock size={18} />}
+                type={p.showPassword ? 'text' : 'password'}
+                value={p.password}
+                onChange={(e) => p.setPassword(e.target.value)}
+                placeholder="••••••••"
+                autoComplete={p.isRegistering ? 'new-password' : 'current-password'}
+                rightSlot={<PasswordToggle shown={p.showPassword} onToggle={() => p.setShowPassword(!p.showPassword)} />}
+            />
+        )}
+        {!p.isRegistering && !p.isRecovering && (
+            <div className="flex justify-end -mt-1">
+                <button
+                    type="button"
+                    onClick={() => p.setIsRecovering(true)}
+                    className="text-caption font-semibold text-text-muted hover:text-text-primary transition-colors"
+                >
+                    ¿Olvidaste tu contraseña?
+                </button>
+            </div>
+        )}
+        {p.isRegistering && (
+            <p className="text-caption text-text-muted leading-tight px-1">
+                Al crear una cuenta, aceptas nuestros <span className="text-brand-primary-hi font-semibold">Términos y condiciones</span>
+            </p>
+        )}
+        <Button type="submit" fullWidth loading={p.loading} rightIcon={<ArrowRight size={18} />} className="mt-1">
+            {submitLabel(p.isRegistering, p.isRecovering)}
+        </Button>
+    </>
+);
+
+const BackButton: React.FC<{ onClick: () => void }> = ({ onClick }) => (
+    <button
+        type="button"
+        aria-label="Volver"
+        onClick={onClick}
+        className="tap-44 -ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-pill text-text-muted transition-colors hover:text-text-primary active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+    >
+        <ArrowLeft size={20} aria-hidden="true" />
+    </button>
+);
+
+const MobileLogin: React.FC<LoginProps> = (props) => {
+    const { title, subtitle } = getHeadline(props.isRegistering, props.isRecovering);
 
     return (
         <div className="fixed inset-0 bg-bg flex items-center justify-center p-5 overflow-hidden">
-            <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
-                 style={{ backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
+            <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={gridBackground(40)} />
 
             <div className="relative z-10 w-full max-h-full overflow-y-auto custom-scrollbar">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.96, y: 12 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    className="w-full bg-surface-1 border border-border-subtle rounded-2xl pt-6 px-6 pb-6 flex flex-col shadow-2xl gap-5"
+                    className="w-full bg-surface-1 border border-border-subtle rounded-card p-card-lg flex flex-col shadow-lg gap-5"
                 >
-                    {isRecovering && (
-                        <button aria-label="Volver"
-                            onClick={() => setIsRecovering(false)}
-                            className="tap-44 w-8 h-8 -ml-1 -mb-2 flex items-center justify-center text-text-disabled active:scale-90 transition-transform shrink-0"
-                        >
-                            <ArrowLeft size={20} />
-                        </button>
-                    )}
+                    {props.isRecovering && <div className="-mb-2"><BackButton onClick={() => props.setIsRecovering(false)} /></div>}
 
                     <div className="flex flex-col items-center text-center shrink-0">
                         <AnimatedLogo size={48} isStatic showFill={true} />
-                        <h1 className="text-xl font-bold text-text-primary mt-3">{title}</h1>
-                        <p className="text-text-disabled text-xs mt-1">{subtitle}</p>
+                        <h1 className="text-title font-bold text-text-primary mt-3">{title}</h1>
+                        <p className="text-text-muted text-xs mt-1">{subtitle}</p>
                     </div>
 
-                    {!isRecovering && (
-                        <AuthTabs
-                            isRegistering={isRegistering}
-                            onSelect={(reg) => { setIsRegistering(reg); setIsRecovering(false); }}
-                        />
-                    )}
+                    {!props.isRecovering && <AuthTabs {...props} />}
 
-                    <ErrorBanner error={error} />
+                    <ErrorBanner error={props.error} />
 
-                    <form onSubmit={onSubmit} className="w-full flex flex-col gap-3 shrink-0">
-                        {isRegistering && (
-                            <FieldInput
-                                icon={<UserIcon size={18} />}
-                                value={name}
-                                onChange={e => setName(e.target.value)}
-                                placeholder="Nombre completo"
-                                autoComplete="name"
-                            />
-                        )}
-
-                        <FieldInput
-                            icon={<Mail size={18} />}
-                            type="email"
-                            value={email}
-                            onChange={e => setEmail(e.target.value)}
-                            placeholder="admin@empresa.com"
-                            autoComplete="email"
-                        />
-
-                        {!isRecovering && (
-                            <FieldInput
-                                icon={<Lock size={18} />}
-                                type={showPassword ? 'text' : 'password'}
-                                value={password}
-                                onChange={e => setPassword(e.target.value)}
-                                placeholder="••••••••"
-                                autoComplete={isRegistering ? 'new-password' : 'current-password'}
-                                rightSlot={
-                                    <button aria-label="Mostrar u ocultar contraseña"
-                                        type="button"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-faint"
-                                    >
-                                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                                    </button>
-                                }
-                            />
-                        )}
-
-                        {!isRegistering && !isRecovering && (
-                            <div className="flex justify-end -mt-1">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsRecovering(true)}
-                                    className="text-caption font-semibold text-text-disabled hover:text-text-secondary transition-colors"
-                                >
-                                    ¿Olvidaste tu contraseña?
-                                </button>
-                            </div>
-                        )}
-
-                        {isRegistering && (
-                            <p className="text-caption text-text-disabled leading-tight px-1">
-                                Al crear una cuenta, aceptas nuestros <span className="text-brand-primary-hi font-semibold">Términos y condiciones</span>
-                            </p>
-                        )}
-
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="w-full h-12 rounded-md bg-brand-gradient text-white font-bold text-sm flex items-center justify-center gap-2 shadow-glow active:scale-[0.98] transition-all hover:brightness-110 mt-1 disabled:opacity-50"
-                        >
-                            {loading ? (
-                                <RefreshCw className="animate-spin" size={18} />
-                            ) : (
-                                <>
-                                    {isRecovering ? 'Enviar enlace' : (isRegistering ? 'Crear cuenta' : 'Acceder ahora')}
-                                    <ArrowRight size={18} />
-                                </>
-                            )}
-                        </button>
+                    <form onSubmit={props.onSubmit} className="w-full flex flex-col gap-field-gap shrink-0">
+                        <AuthFields {...props} />
                     </form>
                 </motion.div>
             </div>
@@ -215,118 +206,45 @@ const DesktopLogin: React.FC<LoginProps> = (props) => {
 
     return (
         <div className="fixed inset-0 bg-bg flex items-center justify-center p-6 overflow-hidden">
-            <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
-                 style={{ backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`, backgroundSize: '60px 60px' }} />
+            <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={gridBackground(60)} />
 
             <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="relative z-10 w-full max-w-[860px] h-[560px] bg-surface-1 border border-border-subtle rounded-2xl shadow-2xl overflow-hidden flex"
+                className="relative z-10 w-full max-w-[860px] h-[560px] bg-surface-1 border border-border-subtle rounded-card shadow-lg overflow-hidden flex"
             >
-                {/* Branding Side */}
+                {/* Lado de marca */}
                 <div className="w-2/5 bg-surface-sunken border-r border-hairline flex flex-col items-center justify-center p-8 relative overflow-hidden text-center">
                     <div className="absolute top-0 left-0 w-32 h-32 bg-brand-primary/10 blur-[60px] rounded-full -translate-x-1/2 -translate-y-1/2" />
 
                     <div className="relative z-10 flex flex-col items-center">
                         <AnimatedLogo size={100} showFill={true} isStatic={true} />
-                        <h1 className="text-3xl font-black text-text-primary tracking-tighter mt-4 uppercase">NOOVA</h1>
-                        <p className="text-text-disabled font-bold tracking-[0.4em] uppercase text-micro mt-1">Suite Manager</p>
+                        <h1 className="text-display-sm font-black text-text-primary tracking-tighter mt-4 uppercase">NOOVA</h1>
+                        <p className="text-text-muted font-bold tracking-max uppercase text-micro mt-1">Suite Manager</p>
                     </div>
 
-                    <div className="absolute bottom-6 text-text-faint text-micro font-mono uppercase tracking-widest">
+                    <div className="absolute bottom-6 text-text-disabled text-micro font-mono uppercase tracking-widest">
                         Build {APP_VERSION} • Secure Core
                     </div>
                 </div>
 
-                {/* Form Side */}
+                {/* Lado del formulario */}
                 <div className="flex-1 p-10 flex flex-col justify-center bg-surface-1">
                     <div className="max-w-[340px] mx-auto w-full flex flex-col gap-5">
                         <div className="flex items-center gap-2 -mb-1">
-                            {props.isRecovering && (
-                                <button aria-label="Volver"
-                                    onClick={() => props.setIsRecovering(false)}
-                                    className="tap-44 w-7 h-7 -ml-1 flex items-center justify-center text-text-disabled hover:text-text-secondary transition-colors shrink-0"
-                                >
-                                    <ArrowLeft size={18} />
-                                </button>
-                            )}
+                            {props.isRecovering && <BackButton onClick={() => props.setIsRecovering(false)} />}
                             <div>
-                                <h2 className="text-3xl font-bold text-text-primary tracking-tight leading-tight">{title}</h2>
-                                <p className="text-text-disabled mt-1 text-sm">{subtitle}</p>
+                                <h2 className="text-display-sm font-bold text-text-primary tracking-tight leading-tight">{title}</h2>
+                                <p className="text-text-muted mt-1 text-sm">{subtitle}</p>
                             </div>
                         </div>
 
-                        {!props.isRecovering && (
-                            <AuthTabs
-                                isRegistering={props.isRegistering}
-                                onSelect={(reg) => { props.setIsRegistering(reg); props.setIsRecovering(false); }}
-                            />
-                        )}
+                        {!props.isRecovering && <AuthTabs {...props} />}
 
                         <ErrorBanner error={props.error} />
 
-                        <form onSubmit={props.onSubmit} className="flex flex-col gap-4">
-                            {props.isRegistering && (
-                                <div className="space-y-2">
-                                    <label className="text-caption font-semibold text-text-disabled uppercase tracking-wider ml-1">Nombre</label>
-                                    <FieldInput
-                                        icon={<UserIcon size={18} />}
-                                        value={props.name}
-                                        onChange={e => props.setName(e.target.value)}
-                                        placeholder="Juan Pérez"
-                                        autoComplete="name"
-                                    />
-                                </div>
-                            )}
-
-                            <div className="space-y-2">
-                                <label className="text-caption font-semibold text-text-disabled uppercase tracking-wider ml-1">Correo electrónico</label>
-                                <FieldInput
-                                    icon={<Mail size={18} />}
-                                    type="email"
-                                    value={props.email}
-                                    onChange={e => props.setEmail(e.target.value)}
-                                    placeholder="admin@empresa.com"
-                                    autoComplete="email"
-                                />
-                            </div>
-
-                            {!props.isRecovering && (
-                                <div className="space-y-2">
-                                    <div className="flex justify-between items-center mb-1">
-                                        <label className="text-caption font-semibold text-text-disabled uppercase tracking-wider ml-1">Contraseña</label>
-                                        {!props.isRegistering && (
-                                            <button type="button" onClick={() => props.setIsRecovering(true)} className="text-tiny font-semibold text-text-faint hover:text-brand-primary transition-colors uppercase">¿Olvidaste?</button>
-                                        )}
-                                    </div>
-                                    <FieldInput
-                                        icon={<Lock size={18} />}
-                                        type={props.showPassword ? 'text' : 'password'}
-                                        value={props.password}
-                                        onChange={e => props.setPassword(e.target.value)}
-                                        placeholder="••••••••"
-                                        autoComplete={props.isRegistering ? 'new-password' : 'current-password'}
-                                        rightSlot={
-                                            <button aria-label="Mostrar u ocultar contraseña"
-                                                type="button"
-                                                onClick={() => props.setShowPassword(!props.showPassword)}
-                                                className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-faint"
-                                            >
-                                                {props.showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                                            </button>
-                                        }
-                                    />
-                                </div>
-                            )}
-
-                            <button
-                                type="submit"
-                                disabled={props.loading}
-                                className="w-full h-12 bg-brand-gradient text-white rounded-md font-bold text-sm shadow-glow flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all mt-1 disabled:opacity-50"
-                            >
-                                {props.loading ? <RefreshCw className="animate-spin" size={18} /> : (props.isRecovering ? 'Continuar' : (props.isRegistering ? 'Crear cuenta' : 'Acceder ahora'))}
-                                {!props.loading && <ArrowRight size={18} />}
-                            </button>
+                        <form onSubmit={props.onSubmit} className="flex flex-col gap-field-gap">
+                            <AuthFields {...props} labels />
                         </form>
                     </div>
                 </div>

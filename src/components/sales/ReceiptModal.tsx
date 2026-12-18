@@ -117,13 +117,13 @@ const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, sales, cli
               <div className="flex bg-surface-zinc p-1 rounded-sm border border-border-subtle mb-4 w-full max-w-[360px]">
                   <button 
                     onClick={() => setCurrencyMode('main')}
-                    className={`flex-1 py-2 text-tiny font-semibold rounded-xs transition-all ${currencyMode === 'main' ? 'bg-white text-black' : 'text-text-disabled hover:text-text-primary'}`}
+                    className={`flex-1 py-2 text-tiny font-semibold rounded-xs transition-all ${currencyMode === 'main' ? 'bg-inverse text-on-inverse' : 'text-text-disabled hover:text-text-primary'}`}
                   >
                      {settings.currency}
                   </button>
                   <button 
                     onClick={() => setCurrencyMode('secondary')}
-                    className={`flex-1 py-2 text-tiny font-semibold rounded-xs transition-all flex items-center justify-center gap-1 ${currencyMode === 'secondary' ? 'bg-white text-black' : 'text-text-disabled hover:text-text-primary'}`}
+                    className={`flex-1 py-2 text-tiny font-semibold rounded-xs transition-all flex items-center justify-center gap-1 ${currencyMode === 'secondary' ? 'bg-inverse text-on-inverse' : 'text-text-disabled hover:text-text-primary'}`}
                   >
                      <RefreshCw size={10} /> {settings.subCurrency}
                   </button>
@@ -134,7 +134,7 @@ const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, sales, cli
           <div className="w-full overflow-x-auto flex justify-center mb-6">
              <div 
                ref={receiptRef}
-               className="bg-text-text-primary p-8 rounded-xl w-[360px] relative overflow-hidden border border-zinc-200 shadow-2xl text-black"
+               className="bg-paper p-8 rounded-xl w-[360px] relative overflow-hidden border border-paper-border shadow-2xl text-on-bright"
              >
                 {/* Header */}
                 <div className="flex flex-col items-center mb-8 relative z-10">
@@ -142,20 +142,20 @@ const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, sales, cli
                        {logoUrl ? (
                            <img src={logoUrl} alt="Logo" className="w-16 h-16 object-contain" />
                        ) : (
-                           <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center text-white font-bold text-xl">
+                           <div className="w-12 h-12 bg-paper-fg rounded-xl flex items-center justify-center text-paper font-bold text-xl">
                                {businessName.substring(0,1).toUpperCase()}
                            </div>
                        )}
                    </div>
-                   <h2 className="text-black font-bold text-lg tracking-wide uppercase text-center">{businessName}</h2>
+                   <h2 className="text-on-bright font-bold text-lg tracking-wide uppercase text-center">{businessName}</h2>
                    <p className="text-text-disabled text-tiny uppercase tracking-wider mb-1">Comprobante de Pago</p>
                    <p className="text-text-muted text-micro">{new Date().toLocaleDateString()} • {new Date().toLocaleTimeString()}</p>
                 </div>
 
                 {/* Client Info */}
-                <div className="mb-6 border-b border-dashed border-zinc-300 pb-6 relative z-10">
+                <div className="mb-6 border-b border-dashed border-paper-border-strong pb-6 relative z-10">
                    <p className="text-tiny font-semibold text-text-muted uppercase tracking-wider mb-1">Cliente</p>
-                   <p className="text-black font-bold text-sm">{client.name}</p>
+                   <p className="text-on-bright font-bold text-sm">{client.name}</p>
                    <p className="text-text-disabled text-xs">{client.phone}</p>
                 </div>
 
@@ -167,43 +167,43 @@ const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, sales, cli
                        return (
                            <div key={idx} className="flex justify-between items-start">
                                <div className="flex flex-col">
-                                   <span className="text-black font-semibold text-xs">{s.serviceName}</span>
+                                   <span className="text-on-bright font-semibold text-xs">{s.serviceName}</span>
                                    <span className="text-micro text-text-disabled">{s.saleType?.replace('_', ' ')}</span>
                                    {isPartial && <span className="text-micro text-status-danger font-bold">Debe: {displayCurrency}{calculateAmount(debt).toFixed(2)}</span>}
                                </div>
-                               <span className="text-black text-xs font-mono font-bold">{displayCurrency}{calculateAmount(s.amount).toFixed(2)}</span>
+                               <span className="text-on-bright text-xs font-mono font-bold">{displayCurrency}{calculateAmount(s.amount).toFixed(2)}</span>
                            </div>
                        );
                    })}
                 </div>
 
                 {/* Totals */}
-                <div className="border-t border-dashed border-zinc-300 pt-4 relative z-10 mb-6">
+                <div className="border-t border-dashed border-paper-border-strong pt-4 relative z-10 mb-6">
                    <div className="flex justify-between items-center mb-2">
                        <span className="text-text-disabled text-xs">Total</span>
-                       <span className="text-black font-extrabold text-lg">{displayCurrency}{displayTotal.toFixed(2)}</span>
+                       <span className="text-on-bright font-extrabold text-lg">{displayCurrency}{displayTotal.toFixed(2)}</span>
                    </div>
                    {hasDebt ? (
                        <>
                            <div className="flex justify-between items-center mb-2">
                                <span className="text-text-disabled text-xs">Abonado</span>
-                               <span className="text-emerald-600 font-bold text-sm">{displayCurrency}{displayPaid.toFixed(2)}</span>
+                               <span className="text-paper-success font-bold text-sm">{displayCurrency}{displayPaid.toFixed(2)}</span>
                            </div>
-                           <div className="flex justify-between items-center pt-2 border-t border-zinc-100">
+                           <div className="flex justify-between items-center pt-2 border-t border-paper-hairline">
                                <span className="text-status-danger text-xs font-semibold uppercase">Pendiente</span>
                                <span className="text-status-danger font-bold text-base">{displayCurrency}{displayDebt.toFixed(2)}</span>
                            </div>
                        </>
                    ) : (
                        <div className="mt-2 bg-status-success/10 border border-status-success/20 rounded-lg p-2 flex items-center justify-center gap-2">
-                           <CheckCircle2 size={14} className="text-emerald-600" />
-                           <span className="text-tiny font-semibold text-emerald-600 uppercase">Pagado Completamente</span>
+                           <CheckCircle2 size={14} className="text-paper-success" />
+                           <span className="text-tiny font-semibold text-paper-success uppercase">Pagado Completamente</span>
                        </div>
                    )}
                 </div>
 
                 {/* QR Section */}
-                <div className="flex flex-col items-center justify-center pt-4 border-t border-zinc-100">
+                <div className="flex flex-col items-center justify-center pt-4 border-t border-paper-hairline">
                     <img src={qrUrl} alt="QR" className="w-24 h-24 mix-blend-multiply" />
                     <p className="text-nano text-text-muted mt-2 text-center max-w-[150px]">
                         Escanea para ver tus credenciales actualizadas
@@ -222,7 +222,7 @@ const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, sales, cli
              <button onClick={handleDownload} className="h-[50px] rounded-md bg-surface-3 border border-border-subtle text-text-secondary font-semibold text-xs hover:text-text-primary transition-colors flex items-center justify-center gap-2 active:scale-95">
                 <Download size={18} /> Guardar
              </button>
-             <button onClick={handleShare} className="h-12 rounded-md bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-xs shadow-glow active:scale-95 transition-all flex items-center justify-center gap-2 hover:brightness-110">
+             <button onClick={handleShare} className="h-12 rounded-md bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-semibold text-xs shadow-glow active:scale-95 transition-all flex items-center justify-center gap-2 hover:brightness-110">
                 <Share2 size={18} /> Compartir
              </button>
           </div>

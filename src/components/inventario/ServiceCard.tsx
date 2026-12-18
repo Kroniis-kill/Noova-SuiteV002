@@ -55,7 +55,7 @@ const ServiceCard: React.FC<ServiceCardProps> = React.memo(({ service, stats, on
                        alt={service.name}
                      />
                    ) : (
-                     <div className="flex items-center justify-center w-full h-full bg-gradient-to-br from-white/5 to-white/10 text-caption font-bold text-white rounded-md">
+                     <div className="flex items-center justify-center w-full h-full bg-gradient-to-br from-tint/5 to-tint/10 text-caption font-bold text-text-primary rounded-md">
                         {initials}
                      </div>
                    )}
@@ -100,12 +100,12 @@ const ServiceCard: React.FC<ServiceCardProps> = React.memo(({ service, stats, on
         onClick={onClick}
         className={`w-full flex items-center justify-between px-4 py-3 rounded-md transition-all text-left group border relative overflow-hidden ${
             isActive 
-            ? 'bg-brand-primary border-brand-primary text-white shadow-lg shadow-brand-primary/20' 
-            : 'bg-transparent border-transparent text-text-muted hover:bg-[rgb(var(--fg-rgb))]/5 hover:text-text-primary'
+            ? 'bg-brand-primary border-brand-primary text-on-brand shadow-lg shadow-brand-primary/20' 
+            : 'bg-transparent border-transparent text-text-muted hover:bg-tint/5 hover:text-text-primary'
         } ${(stats.activa + stats.por_vencer + stats.fallando) === 0 ? 'opacity-50 grayscale' : ''}`}
     >
         <div className="flex items-center gap-3 relative z-10">
-            <div className={`p-1 rounded-xl w-8 h-8 flex items-center justify-center overflow-hidden ${isActive ? 'bg-[rgb(var(--fg-rgb))]/20' : 'bg-[rgb(var(--fg-rgb))]/5'}`}>
+            <div className={`p-1 rounded-xl w-8 h-8 flex items-center justify-center overflow-hidden ${isActive ? 'bg-tint/20' : 'bg-tint/5'}`}>
                 {service.image_url && !imgError ? (
                     <img alt="" 
                       src={service.image_url} 

@@ -160,14 +160,14 @@ const HealthCheckModal: React.FC<HealthCheckModalProps> = ({ isOpen, onClose }) 
               <div className="flex items-center gap-2">
                   <div className="bg-status-info/20 p-1.5 rounded-full text-status-info-soft"><Activity size={16} /></div>
                   <div className="flex flex-col">
-                      <span className="text-xs font-semibold text-blue-300">Corrector de Inventario</span>
+                      <span className="text-xs font-semibold text-status-info-soft">Corrector de Inventario</span>
                       <span className="text-micro text-status-info-soft/80">Sincroniza ventas vs stock automáticamente</span>
                   </div>
               </div>
               <button 
                 onClick={handleSyncStock} 
                 disabled={isSyncing}
-                className="px-4 py-2 bg-status-info hover:bg-blue-600 text-white rounded-xl text-tiny font-semibold flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-status-info/20 active:scale-95 disabled:opacity-50 min-w-[120px]"
+                className="px-4 py-2 bg-status-info hover:brightness-110 text-on-brand rounded-xl text-tiny font-semibold flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-status-info/20 active:scale-95 disabled:opacity-50 min-w-[120px]"
               >
                  {isSyncing ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
                  {isSyncing ? 'Procesando...' : 'Corregir Stock'}
@@ -212,7 +212,7 @@ const HealthCheckModal: React.FC<HealthCheckModalProps> = ({ isOpen, onClose }) 
                     onClick={() => setFilter(f as any)}
                     className={`px-4 py-2 rounded-full text-caption font-semibold uppercase border transition-all ${
                         filter === f 
-                        ? 'bg-white text-black border-white' 
+                        ? 'bg-inverse text-on-inverse border-text-primary' 
                         : 'bg-surface-zinc text-text-disabled border-border-subtle hover:text-text-primary'
                     }`}
                   >
@@ -270,7 +270,7 @@ const HealthCheckModal: React.FC<HealthCheckModalProps> = ({ isOpen, onClose }) 
                  className="absolute inset-0 bg-surface-1 z-20 p-6 flex flex-col"
                >
                    <div className="flex items-center justify-between mb-8">
-                       <button aria-label="Ver detalle" onClick={() => setSelectedHealth(null)} className="p-2 bg-[rgb(var(--fg-rgb))]/5 rounded-full text-text-muted hover:text-text-primary"><ChevronRight className="rotate-180" size={20} /></button>
+                       <button aria-label="Ver detalle" onClick={() => setSelectedHealth(null)} className="p-2 bg-tint/5 rounded-full text-text-muted hover:text-text-primary"><ChevronRight className="rotate-180" size={20} /></button>
                        <h3 className="text-lg font-bold text-text-primary">Detalle de Salud</h3>
                        <div className="w-10" />
                    </div>
@@ -315,7 +315,7 @@ const HealthCheckModal: React.FC<HealthCheckModalProps> = ({ isOpen, onClose }) 
                            <div className="bg-surface-zinc p-4 rounded-xl border border-hairline">
                                <p className="text-tiny text-text-disabled font-bold uppercase mb-1">Ocupación</p>
                                <div className="flex items-center gap-2 text-text-primary font-bold">
-                                   <Users size={16} className="text-purple-400" /> {selectedHealth.occupancy}
+                                   <Users size={16} className="text-accent-purple-soft" /> {selectedHealth.occupancy}
                                </div>
                            </div>
                        </div>
@@ -325,7 +325,7 @@ const HealthCheckModal: React.FC<HealthCheckModalProps> = ({ isOpen, onClose }) 
                                <span className="text-xs font-semibold text-text-muted">Retorno de Inversión (ROI)</span>
                                <span className={`text-xs font-semibold ${selectedHealth.roi >= 0 ? 'text-status-success-soft' : 'text-status-danger-soft'}`}>{selectedHealth.roi.toFixed(1)}%</span>
                            </div>
-                           <div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                           <div className="w-full h-2 bg-surface-4 rounded-full overflow-hidden">
                                <motion.div 
                                  initial={{ width: 0 }}
                                  animate={{ width: `${Math.min(100, Math.max(0, selectedHealth.roi + 100))}%` }} 

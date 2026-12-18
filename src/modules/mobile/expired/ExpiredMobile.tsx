@@ -103,7 +103,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
       {/* Header */}
       <div className="mb-5">
         <h1 className="text-2xl font-black text-text-primary tracking-tight">Vencimientos</h1>
-        <p className="text-text-muted text-tiny font-semibold uppercase tracking-[0.15em] mt-1">
+        <p className="text-text-muted text-tiny font-semibold uppercase tracking-loose mt-1">
           Vencidos y por vencer en {warningDays} {warningDays === 1 ? 'día' : 'días'}
         </p>
       </div>
@@ -146,7 +146,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
             <button onClick={() => setActiveTab('sales')} className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-sm text-caption font-semibold transition-all ${activeTab === 'sales' ? 'bg-surface-1 text-text-primary shadow-md' : 'text-text-disabled'}`}>
               <Users size={14} /> Clientes
               {groupedSales.length > 0 && (
-                <span className={`text-micro font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'sales' ? 'bg-brand-primary/15 text-brand-primary' : 'bg-[rgb(var(--fg-rgb))]/10 text-text-disabled'}`}>
+                <span className={`text-micro font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'sales' ? 'bg-brand-primary/15 text-brand-primary' : 'bg-tint/10 text-text-disabled'}`}>
                   {groupedSales.length}
                 </span>
               )}
@@ -154,7 +154,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
             <button onClick={() => setActiveTab('inventory')} className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-sm text-caption font-semibold transition-all ${activeTab === 'inventory' ? 'bg-surface-1 text-text-primary shadow-md' : 'text-text-disabled'}`}>
               <Layers size={14} /> Stock
               {expiredAccounts.length > 0 && (
-                <span className={`text-micro font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'inventory' ? 'bg-brand-primary/15 text-brand-primary' : 'bg-[rgb(var(--fg-rgb))]/10 text-text-disabled'}`}>
+                <span className={`text-micro font-bold px-1.5 py-0.5 rounded-full ${activeTab === 'inventory' ? 'bg-brand-primary/15 text-brand-primary' : 'bg-tint/10 text-text-disabled'}`}>
                   {expiredAccounts.length}
                 </span>
               )}
@@ -204,7 +204,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
                     <div className="w-7 h-7 rounded-lg bg-status-danger/15 text-status-danger-soft flex items-center justify-center">
                       <AlertCircle size={13} />
                     </div>
-                    <h3 className="text-tiny font-semibold text-status-danger-soft uppercase tracking-[0.2em]">Ya vencidos</h3>
+                    <h3 className="text-tiny font-semibold text-status-danger-soft uppercase tracking-eyebrow">Ya vencidos</h3>
                   </div>
                   <div className="grid grid-cols-3 lg:grid-cols-4 gap-2">
                     {vencidos.map((group, idx) => (
@@ -222,7 +222,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
                     <div className="w-7 h-7 rounded-lg bg-status-expiring/15 text-status-expiring-soft flex items-center justify-center">
                       <Clock size={13} />
                     </div>
-                    <h3 className="text-tiny font-semibold text-status-expiring-soft uppercase tracking-[0.2em]">Vencen hoy / pronto</h3>
+                    <h3 className="text-tiny font-semibold text-status-expiring-soft uppercase tracking-eyebrow">Vencen hoy / pronto</h3>
                   </div>
                   <div className="grid grid-cols-3 lg:grid-cols-4 gap-2">
                     {vencenHoy.map((group, idx) => (
@@ -240,7 +240,7 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
                     <div className="w-7 h-7 rounded-lg bg-status-success/15 text-status-success-soft flex items-center justify-center">
                       <CalendarClock size={13} />
                     </div>
-                    <h3 className="text-tiny font-semibold text-status-success-soft uppercase tracking-[0.2em]">Renovar cuenta · prepagado</h3>
+                    <h3 className="text-tiny font-semibold text-status-success-soft uppercase tracking-eyebrow">Renovar cuenta · prepagado</h3>
                   </div>
                   <div className="grid grid-cols-3 lg:grid-cols-4 gap-2">
                     {groupedRenewals.map((group, idx) => (
@@ -297,11 +297,11 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
                     key={s.id}
                     onClick={() => toggleSale(s.id)}
                     className={`w-full p-3 rounded-xl border flex items-center justify-between transition-all ${
-                      selectedIds.includes(s.id) ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-[rgb(var(--fg-rgb))]/5 border-border-subtle opacity-60'
+                      selectedIds.includes(s.id) ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-tint/5 border-border-subtle opacity-60'
                     }`}
                   >
                     <span className={`text-xs font-semibold ${selectedIds.includes(s.id) ? 'text-text-primary' : 'text-text-muted'}`}>{s.serviceName}</span>
-                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${selectedIds.includes(s.id) ? 'bg-brand-primary border-brand-primary text-white' : 'border-zinc-600'}`}>
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${selectedIds.includes(s.id) ? 'bg-brand-primary border-brand-primary text-on-brand' : 'border-border-strong'}`}>
                       {selectedIds.includes(s.id) && <Check size={12} strokeWidth={3} />}
                     </div>
                   </button>
@@ -312,11 +312,11 @@ const ExpiredMobile: React.FC<ExpiredMobileProps> = ({
           <div className="bg-surface-sunken border border-border-subtle rounded-md p-4 text-center">
             <p className="text-sm text-text-secondary font-medium mb-4">Selecciona la moneda</p>
             <div className="grid grid-cols-2 gap-3">
-              <button onClick={() => sendNotification(false)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-md bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 border border-border-subtle transition-all active:scale-95 disabled:opacity-30">
+              <button onClick={() => sendNotification(false)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-md bg-tint/5 hover:bg-tint/10 border border-border-subtle transition-all active:scale-95 disabled:opacity-30">
                 <DollarSign size={20} className="text-brand-primary mb-2" />
                 <span className="text-xs font-semibold text-text-primary uppercase">{settings.currency || 'USD'}</span>
               </button>
-              <button onClick={() => sendNotification(true)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-md bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 border border-border-subtle transition-all active:scale-95 disabled:opacity-30">
+              <button onClick={() => sendNotification(true)} disabled={selectedIds.length === 0} className="flex flex-col items-center justify-center p-4 rounded-md bg-tint/5 hover:bg-tint/10 border border-border-subtle transition-all active:scale-95 disabled:opacity-30">
                 <RefreshCw size={20} className="text-status-success-soft mb-2" />
                 <span className="text-xs font-semibold text-text-primary uppercase">{settings.subCurrency || 'SEC'}</span>
               </button>

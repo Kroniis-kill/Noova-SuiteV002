@@ -162,7 +162,7 @@ const InAppNotifications: React.FC = () => {
               <Icon size={18} className="text-status-danger" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-caption font-black uppercase tracking-[0.12em] text-text-primary truncate">
+              <p className="text-caption font-black uppercase tracking-widest text-text-primary truncate">
                 {current.title}
               </p>
               <p className="text-label text-text-secondary truncate">{current.message}</p>
@@ -170,7 +170,7 @@ const InAppNotifications: React.FC = () => {
             <span
               onClick={(e) => { e.stopPropagation(); dismiss(current.id); }}
               aria-label="Cerrar"
-              className="shrink-0 w-7 h-7 rounded-lg hover:bg-[rgb(var(--fg-rgb))]/5 text-text-muted flex items-center justify-center transition"
+              className="shrink-0 w-7 h-7 rounded-lg hover:bg-tint/5 text-text-muted flex items-center justify-center transition"
             >
               <X size={13} />
             </span>
@@ -180,7 +180,7 @@ const InAppNotifications: React.FC = () => {
               {pending.slice(0, MAX_BANNER_ITEMS).map((_, i: number) => (
                 <span
                   key={i}
-                  className={`h-[2px] flex-1 rounded-full transition-colors ${i === 0 ? 'bg-[rgb(var(--fg-rgb))]/60' : 'bg-[rgb(var(--fg-rgb))]/10'}`}
+                  className={`h-[2px] flex-1 rounded-full transition-colors ${i === 0 ? 'bg-tint/60' : 'bg-tint/10'}`}
                 />
               ))}
             </div>

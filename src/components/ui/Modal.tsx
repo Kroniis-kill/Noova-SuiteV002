@@ -89,7 +89,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, zIndex,
             animate="visible"
             exit="exit"
             onClick={onClose}
-            className={`absolute inset-0 ${isNative ? 'bg-black/80' : 'bg-black/60 backdrop-blur-sm'}`}
+            className={`absolute inset-0 ${isNative ? 'bg-scrim/80' : 'bg-scrim/60 backdrop-blur-sm'}`}
           />
 
           <motion.div
@@ -101,8 +101,8 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, zIndex,
             className={`
               relative w-full bg-surface-1 shadow-modal gpu-accelerated flex flex-col overflow-hidden
               ${isMobile
-                ? 'rounded-t-xl border-t border-border-subtle'
-                : `rounded-xl ${SIZE_CLASSES[size]} border border-border-subtle my-10 mx-6`}
+                ? 'rounded-t-modal border-t border-border-subtle'
+                : `rounded-modal ${SIZE_CLASSES[size]} border border-border-subtle my-10 mx-modal-x`}
             `}
             style={{ maxHeight: isMobile ? '92dvh' : '88vh' }}
           >
@@ -114,7 +114,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, zIndex,
 
             <div
               className={`flex items-center justify-between shrink-0 bg-surface-1 border-b border-hairline ${
-                isMobile ? 'px-[var(--mobile-side-pad)] py-5' : 'px-6 py-4'
+                isMobile ? 'px-side-m py-5' : 'px-modal-x py-4'
               }`}
             >
               <h3
@@ -129,7 +129,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, zIndex,
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar"
-                className="tap-44 w-9 h-9 flex items-center justify-center rounded-pill bg-surface-3 hover:bg-surface-4 text-text-muted hover:text-text-primary transition-all duration-150 ease-out-soft active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+                className="tap-44 w-9 h-9 flex items-center justify-center rounded-pill bg-surface-3 hover:bg-surface-4 text-text-muted hover:text-text-primary transition-all duration-fast ease-out-soft active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
               >
                 <X size={18} />
               </button>
@@ -137,7 +137,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, zIndex,
 
             <div
               className={`overflow-y-auto overscroll-contain custom-scrollbar flex-1 pb-safe ${
-                isMobile ? 'p-[var(--mobile-side-pad)]' : 'p-6'
+                isMobile ? 'p-side-m' : 'p-modal-x'
               }`}
             >
               {children}

@@ -54,7 +54,7 @@ const WidgetConfigModal: React.FC<WidgetConfigModalProps> = ({ isOpen, onClose, 
                             onClick={() => toggleQuickAction?.(btn.id)}
                             className={`flex items-center gap-2 p-3 rounded-md border text-left transition-all active:scale-95 ${isActive ? 'bg-brand-primary/10 border-brand-primary/30' : 'bg-surface-zinc border-hairline opacity-60'}`}
                         >
-                            <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isActive ? 'bg-brand-primary text-white' : 'bg-zinc-700 text-text-muted'}`}>
+                            <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isActive ? 'bg-brand-primary text-on-brand' : 'bg-border-strong text-text-muted'}`}>
                                 {isActive ? <CheckSquare size={12} /> : <btn.icon size={12} />}
                             </div>
                             <span className={`text-caption font-semibold truncate ${isActive ? 'text-text-primary' : 'text-text-disabled'}`}>{btn.label}</span>
@@ -67,7 +67,7 @@ const WidgetConfigModal: React.FC<WidgetConfigModalProps> = ({ isOpen, onClose, 
 
         <button
           onClick={onClose}
-          className="mt-2 w-full py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md text-xs font-semibold shadow-[0_0_20px_-5px_rgba(106,44,255,0.4)] active:scale-95 transition-all hover:brightness-110"
+          className="mt-2 w-full py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md text-xs font-semibold shadow-[0_0_20px_-5px_rgb(var(--brand-primary)/0.4)] active:scale-95 transition-all hover:brightness-110"
         >
           Guardar Cambios
         </button>

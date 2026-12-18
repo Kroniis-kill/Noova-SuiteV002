@@ -127,7 +127,7 @@ const AdminMobile: React.FC = () => {
   if (activeTab === 'discounts') return (
     <div className="pb-32 pt-2 px-4 space-y-4">
       <div className="flex items-center gap-4 mb-2">
-        <button aria-label="Volver" onClick={() => setActiveTab('overview')} className="w-10 h-10 rounded-md bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-secondary">
+        <button aria-label="Volver" onClick={() => setActiveTab('overview')} className="w-10 h-10 rounded-md bg-tint/5 flex items-center justify-center text-text-secondary">
           <ArrowLeft size={20} />
         </button>
         <h1 className="text-2xl font-black text-text-primary tracking-tight">Descuentos</h1>
@@ -256,7 +256,7 @@ const AdminMobile: React.FC = () => {
                   setNewAnnouncement(''); loadData();
                   showToast('Anuncio publicado', 'success');
                 }}
-                className="w-full h-12 mt-2 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md text-xs font-semibold flex items-center justify-center"
+                className="w-full h-12 mt-2 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md text-xs font-semibold flex items-center justify-center"
               >
                 Publicar anuncio
               </button>
@@ -294,7 +294,7 @@ const AdminMobile: React.FC = () => {
               <div className="p-3 bg-status-warning/5 border border-status-warning/20 rounded-md flex gap-3 items-start">
                 <ShieldAlert size={16} className="text-status-warning-soft shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-amber-300 font-semibold text-xs">Kill switch</h4>
+                  <h4 className="text-status-warning-soft font-semibold text-xs">Kill switch</h4>
                   <p className="text-tiny text-text-muted mt-0.5 leading-relaxed">Pausará el acceso a toda la plataforma. Próximamente.</p>
                 </div>
               </div>
@@ -304,7 +304,7 @@ const AdminMobile: React.FC = () => {
                   await updateSupportNumber(tempPhone);
                   showToast('Configuración guardada', 'success');
                 }}
-                className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-sm rounded-md active:scale-95 transition-all flex items-center justify-center"
+                className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-semibold text-sm rounded-md active:scale-95 transition-all flex items-center justify-center"
               >
                 Guardar cambios
               </button>
@@ -345,7 +345,7 @@ const AdminMobile: React.FC = () => {
               showToast('Configuración guardada', 'success');
               setIsConfigOpen(false);
             }}
-            className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-sm rounded-md flex items-center justify-center"
+            className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand font-semibold text-sm rounded-md flex items-center justify-center"
           >
             Guardar
           </button>
@@ -381,7 +381,7 @@ const ShortcutCard = ({ label, icon: Icon, onClick }: any) => (
     onClick={onClick}
     className="bg-surface-1 border border-border-subtle rounded-xl p-4 flex items-center gap-3 active:scale-[0.97] transition-all"
   >
-    <div className="w-9 h-9 rounded-lg bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-secondary">
+    <div className="w-9 h-9 rounded-lg bg-tint/5 flex items-center justify-center text-text-secondary">
       <Icon size={16} />
     </div>
     <span className="text-xs font-semibold text-text-secondary">{label}</span>
@@ -401,7 +401,7 @@ const UserRow = ({ sub, onClick }: { sub: UserSubscription; onClick: () => void 
       className={`bg-surface-1 border border-hairline rounded-xl p-3 flex items-center justify-between gap-3 active:scale-[0.98] transition-all ${isBanned ? 'opacity-50' : ''}`}
     >
       <div className="flex items-center gap-3 min-w-0 flex-1">
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white font-semibold text-caption shrink-0 ${isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent' : 'bg-surface-3 border border-border-subtle'}`}>
+        <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-on-brand font-semibold text-caption shrink-0 ${isPro ? 'bg-gradient-to-br from-brand-primary to-brand-accent' : 'bg-surface-3 border border-border-subtle'}`}>
           {displayName.substring(0, 2).toUpperCase()}
         </div>
         <div className="min-w-0 flex-1">
@@ -410,7 +410,7 @@ const UserRow = ({ sub, onClick }: { sub: UserSubscription; onClick: () => void 
             <span className={`text-micro font-semibold px-1.5 py-0.5 rounded border uppercase ${
               isLifetime ? 'bg-brand-accent/10 text-brand-accent border-brand-accent/20'
               : isPro ? 'bg-brand-primary/10 text-brand-primary border-brand-primary/20'
-              : 'bg-zinc-500/10 text-text-muted border-zinc-500/20'
+              : 'bg-status-neutral/10 text-text-muted border-status-neutral/20'
             }`}>
               {sub.plan}
             </span>

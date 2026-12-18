@@ -36,7 +36,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, icon, actions,
       {icon && (
         <div
           aria-hidden="true"
-          className="w-10 h-10 shrink-0 rounded-md bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-glow-sm"
+          className="w-10 h-10 shrink-0 rounded-md bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-on-brand shadow-glow-sm"
         >
           {icon}
         </div>
@@ -44,7 +44,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, icon, actions,
       <div className="min-w-0">
         <h1 className="text-2xl font-black text-text-primary tracking-tight leading-none truncate">{title}</h1>
         {subtitle && (
-          <p className="mt-1 text-text-muted text-micro font-bold uppercase tracking-[0.15em] truncate">{subtitle}</p>
+          <p className="mt-1 text-text-muted text-micro font-bold uppercase tracking-loose truncate">{subtitle}</p>
         )}
       </div>
     </div>

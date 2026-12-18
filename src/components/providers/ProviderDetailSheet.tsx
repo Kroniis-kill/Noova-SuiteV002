@@ -49,7 +49,7 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
           case 'activa': return { icon: CheckCircle2, color: 'text-status-success-soft', bg: 'bg-status-success/10 border-status-success/20' };
           case 'por_vencer': return { icon: AlertCircle, color: 'text-status-warning-soft', bg: 'bg-status-warning/10 border-status-warning/20' };
           case 'vencida': return { icon: AlertCircle, color: 'text-status-danger-soft', bg: 'bg-status-danger/10 border-status-danger/20' };
-          default: return { icon: Ban, color: 'text-text-disabled', bg: 'bg-zinc-500/10 border-zinc-500/20' };
+          default: return { icon: Ban, color: 'text-text-disabled', bg: 'bg-status-neutral/10 border-status-neutral/20' };
       }
   };
 
@@ -63,7 +63,7 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div variants={backdropVariants} initial="hidden" animate="visible" exit="exit" onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
+          <motion.div variants={backdropVariants} initial="hidden" animate="visible" exit="exit" onClick={onClose} className="fixed inset-0 bg-scrim/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }} />
           <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Detalle del proveedor" tabIndex={-1} style={{ zIndex: layerZ }} className={`fixed inset-0 flex justify-center pointer-events-none outline-none ${isMobile ? 'items-end' : 'items-center'}`}>
             <motion.div 
                 variants={modalVariants} 
@@ -74,9 +74,9 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
             >
                 {/* Header / Cover Style similar to Resellers */}
                 <div className="relative shrink-0 p-6 pb-6 border-b border-hairline">
-                    <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-tint/[0.02] to-transparent pointer-events-none" />
                     
-                    {isMobile && <div className="w-12 h-1.5 bg-[rgb(var(--fg-rgb))]/10 rounded-full mx-auto mb-6 cursor-grab active:cursor-grabbing" onClick={onClose} />}
+                    {isMobile && <div className="w-12 h-1.5 bg-tint/10 rounded-full mx-auto mb-6 cursor-grab active:cursor-grabbing" onClick={onClose} />}
 
                     <div className="flex justify-between items-start relative z-10">
                         <div className="flex items-center gap-5">
@@ -90,12 +90,12 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
                                 <h2 className="text-2xl font-bold text-text-primary tracking-tight">{provider.name}</h2>
                                 <div className="flex items-center gap-2 mt-1.5">
                                     {provider.whatsapp && (
-                                        <button onClick={() => sendWhatsAppMessage(provider.whatsapp, '')} className="px-2.5 py-1 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-hairline hover:bg-brand-whatsapp/10 hover:text-brand-whatsapp transition-colors flex items-center gap-1.5 text-caption font-medium text-text-muted">
+                                        <button onClick={() => sendWhatsAppMessage(provider.whatsapp, '')} className="px-2.5 py-1 rounded-lg bg-tint/5 border border-hairline hover:bg-brand-whatsapp/10 hover:text-brand-whatsapp transition-colors flex items-center gap-1.5 text-caption font-medium text-text-muted">
                                             <MessageCircle size={12} /> {provider.whatsapp}
                                         </button>
                                     )}
                                     {provider.telegram && (
-                                        <button onClick={() => window.open(`https://t.me/${provider.telegram?.replace('@','')}`, '_blank')} className="px-2.5 py-1 rounded-lg bg-[rgb(var(--fg-rgb))]/5 border border-hairline hover:bg-brand-telegram/10 hover:text-brand-telegram transition-colors flex items-center gap-1.5 text-caption font-medium text-text-muted">
+                                        <button onClick={() => window.open(`https://t.me/${provider.telegram?.replace('@','')}`, '_blank')} className="px-2.5 py-1 rounded-lg bg-tint/5 border border-hairline hover:bg-brand-telegram/10 hover:text-brand-telegram transition-colors flex items-center gap-1.5 text-caption font-medium text-text-muted">
                                             <Send size={12} /> Telegram
                                         </button>
                                     )}
@@ -104,7 +104,7 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
                         </div>
                         
                         <div className="flex gap-2">
-                            <button aria-label="Editar" onClick={() => { onClose(); onEdit(provider); }} className="tap-44 w-9 h-9 rounded-full bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
+                            <button aria-label="Editar" onClick={() => { onClose(); onEdit(provider); }} className="tap-44 w-9 h-9 rounded-full bg-tint/5 hover:bg-tint/10 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
                                 <Edit2 size={16} />
                             </button>
                             {onDelete && (
@@ -112,7 +112,7 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
                                     <Trash2 size={16} />
                                 </button>
                             )}
-                            <button aria-label="Cerrar" onClick={onClose} className="tap-44 w-9 h-9 rounded-full bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
+                            <button aria-label="Cerrar" onClick={onClose} className="tap-44 w-9 h-9 rounded-full bg-tint/5 hover:bg-tint/10 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
                                 <X size={18} />
                             </button>
                         </div>
@@ -159,7 +159,7 @@ const ProviderDetailSheet: React.FC<ProviderDetailSheetProps> = ({
                                             <div>
                                                 <h4 className="text-text-primary font-bold text-sm truncate max-w-[180px]">{acc.email}</h4>
                                                 <div className="flex items-center gap-2 mt-1">
-                                                    <span className="text-tiny text-text-muted font-bold bg-[rgb(var(--fg-rgb))]/5 px-2 py-0.5 rounded border border-hairline">
+                                                    <span className="text-tiny text-text-muted font-bold bg-tint/5 px-2 py-0.5 rounded border border-hairline">
                                                         {service?.name || 'Servicio'}
                                                     </span>
                                                 </div>

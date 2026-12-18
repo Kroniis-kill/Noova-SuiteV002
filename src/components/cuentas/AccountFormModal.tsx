@@ -178,7 +178,7 @@ const AccountFormModal: React.FC<AccountFormModalProps> = ({ isOpen, onClose, on
               <button aria-label="Agregar" 
                 type="button"
                 onClick={handleAddMethod}
-                className="bg-[rgb(var(--fg-rgb))]/5 hover:bg-[rgb(var(--fg-rgb))]/10 text-text-primary w-[48px] h-[48px] rounded-md transition-colors border border-hairline flex items-center justify-center shrink-0"
+                className="bg-tint/5 hover:bg-tint/10 text-text-primary w-[48px] h-[48px] rounded-md transition-colors border border-hairline flex items-center justify-center shrink-0"
               >
                  <Plus size={18} />
               </button>
@@ -195,7 +195,7 @@ const AccountFormModal: React.FC<AccountFormModalProps> = ({ isOpen, onClose, on
         </div>
 
         <div className="flex gap-3 pt-4">
-           <button type="button" onClick={onClose} className="flex-1 h-[52px] bg-[rgb(var(--fg-rgb))]/5 rounded-lg text-sm font-bold text-text-muted transition-colors border border-hairline">Cancelar</button>
+           <button type="button" onClick={onClose} className="flex-1 h-[52px] bg-tint/5 rounded-lg text-sm font-bold text-text-muted transition-colors border border-hairline">Cancelar</button>
            <button onClick={handleSubmit} className="btn-primary flex-1 h-[52px] rounded-lg text-sm">
              {initialData ? 'Guardar' : 'Crear'}
            </button>

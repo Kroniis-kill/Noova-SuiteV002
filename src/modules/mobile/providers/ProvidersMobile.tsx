@@ -244,7 +244,7 @@ const ProvidersMobile: React.FC<ProvidersMobileProps> = ({ onBack }) => {
           <div className="flex justify-between items-center mb-4">
               <div>
                   <h1 className="text-2xl font-black text-text-primary tracking-tight">Proveedores</h1>
-                  <p className="text-text-muted text-micro font-bold uppercase tracking-[0.15em] mt-1">Gestión de suministros</p>
+                  <p className="text-text-muted text-micro font-bold uppercase tracking-loose mt-1">Gestión de suministros</p>
               </div>
               <div className="flex gap-2">
                   <div className={`relative transition-all duration-300 ease-out ${isSearchOpen ? 'w-[160px]' : 'w-10'}`}>
@@ -265,7 +265,7 @@ const ProvidersMobile: React.FC<ProvidersMobileProps> = ({ onBack }) => {
                   <button aria-label="Importar" onClick={() => setIsImportModalOpen(true)} className="w-10 h-10 rounded-md bg-surface-1 border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary transition-all active:scale-95 shadow-sm">
                       <Upload size={20} />
                   </button>
-                  <button aria-label="Agregar" onClick={handleAdd} className="w-10 h-10 rounded-md bg-gradient-to-r from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-glow active:scale-95 transition-all">
+                  <button aria-label="Agregar" onClick={handleAdd} className="w-10 h-10 rounded-md bg-gradient-to-r from-brand-primary to-brand-accent flex items-center justify-center text-on-brand shadow-glow active:scale-95 transition-all">
                       <Plus size={22} strokeWidth={2.5} />
                   </button>
               </div>
@@ -324,7 +324,7 @@ const ProvidersMobile: React.FC<ProvidersMobileProps> = ({ onBack }) => {
                  <div><h4 className="text-text-primary font-bold text-sm">Atención</h4><p className="text-text-muted text-xs mt-1 leading-relaxed">El proveedor <strong>{deleteConfirm?.name}</strong> tiene cuentas asociadas.</p></div>
              </div>
              <div className="flex flex-col gap-3">
-                <button onClick={() => handleDeleteConfirm('unlink')} className="w-full p-4 rounded-xl bg-surface-1 border border-border-subtle hover:bg-[rgb(var(--fg-rgb))]/5 text-left flex justify-between items-center transition-colors shadow-sm">
+                <button onClick={() => handleDeleteConfirm('unlink')} className="w-full p-4 rounded-xl bg-surface-1 border border-border-subtle hover:bg-tint/5 text-left flex justify-between items-center transition-colors shadow-sm">
                    <div><span className="block text-text-primary font-bold text-sm">Desvincular Cuentas</span><span className="block text-text-disabled text-tiny">Las cuentas quedarán sin proveedor.</span></div>
                    <ChevronRight size={16} className="text-text-faint" />
                 </button>

@@ -143,7 +143,7 @@ const FinanceMobile: React.FC<FinanceProps> = (props) => {
                    </div>
 
                    {/* FILTER ROW */}
-                   <div className="flex items-center justify-between bg-black/40 border border-hairline p-1 rounded-full">
+                   <div className="flex items-center justify-between bg-scrim/40 border border-hairline p-1 rounded-full">
                       {['current_month', 'last_month', 'year', 'all'].map(r => (
                         <button 
                           key={r}
@@ -160,11 +160,11 @@ const FinanceMobile: React.FC<FinanceProps> = (props) => {
                       <div className="bg-surface-sunken border border-hairline rounded-xl p-5">
                          <div className="flex items-center gap-2 mb-4">
                             <Target size={14} className="text-brand-primary" />
-                            <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Top Ventas</h3>
+                            <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Top Ventas</h3>
                          </div>
                          <div className="space-y-3">
                             {(props.reportData?.topServicesProfit || []).slice(0, 3).map((svc: any) => (
-                               <div key={svc.id} className="flex justify-between items-center p-3 bg-[rgb(var(--fg-rgb))]/5 rounded-2xl border border-hairline">
+                               <div key={svc.id} className="flex justify-between items-center p-3 bg-tint/5 rounded-2xl border border-hairline">
                                   <span className="text-xs font-semibold text-text-primary">{svc.name}</span>
                                   <span className="text-caption font-mono font-black text-status-success-soft">{formatCurrency(svc.value)}</span>
                                </div>
@@ -179,7 +179,7 @@ const FinanceMobile: React.FC<FinanceProps> = (props) => {
                       <div className="bg-surface-sunken border border-brand-primary/10 rounded-xl p-5 relative overflow-hidden">
                          <div className="flex items-center gap-2 mb-4 relative z-10">
                             <Users size={14} className="text-brand-primary" />
-                            <h3 className="text-tiny font-black text-brand-primary uppercase tracking-[0.2em]">Retención de Clientes</h3>
+                            <h3 className="text-tiny font-black text-brand-primary uppercase tracking-eyebrow">Retención de Clientes</h3>
                          </div>
                          <div className="flex items-end justify-between relative z-10">
                             <div>
@@ -202,7 +202,7 @@ const FinanceMobile: React.FC<FinanceProps> = (props) => {
                   className="space-y-4"
                 >
                    <div className="flex justify-between items-center px-1">
-                      <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Cuentas de Origen</h3>
+                      <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Cuentas de Origen</h3>
                       <button onClick={props.onNewAccount} className={`text-nano font-black text-brand-primary uppercase tracking-widest bg-brand-primary/10 px-3 py-1.5 rounded-full border border-brand-primary/20 ${isHighlighted ? 'ring-4 ring-brand-primary animate-pulse' : ''}`}>
                         + Nueva
                       </button>
@@ -221,7 +221,7 @@ const FinanceMobile: React.FC<FinanceProps> = (props) => {
                   className="space-y-4"
                 >
                    <div className="flex justify-between items-center px-1">
-                      <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Todos los Movimientos</h3>
+                      <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Todos los Movimientos</h3>
                    </div>
                    <div className="space-y-3">
                       {allMovements.map(mov => {
@@ -256,8 +256,8 @@ const FinanceMobile: React.FC<FinanceProps> = (props) => {
                   className="space-y-4"
                 >
                    <div className="flex justify-between items-center px-1">
-                      <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Pagos Pendientes</h3>
-                      <button aria-label="Agregar" onClick={props.onNewPayable} className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 border border-border-subtle flex items-center justify-center text-text-primary"><Plus size={14} /></button>
+                      <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Pagos Pendientes</h3>
+                      <button aria-label="Agregar" onClick={props.onNewPayable} className="tap-44 w-8 h-8 rounded-full bg-tint/5 border border-border-subtle flex items-center justify-center text-text-primary"><Plus size={14} /></button>
                    </div>
                    {props.combinedPayables.map(item => (
                      <PayableCard key={item.id} item={item} onPay={props.onPayPayable} onDelete={props.onDeletePayable} onEdit={props.onEditPayable} />

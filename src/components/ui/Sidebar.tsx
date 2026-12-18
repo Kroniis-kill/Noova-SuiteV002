@@ -83,7 +83,7 @@ const NavItem: React.FC<NavItemProps> = ({ item, setView, closeMobile, isDesktop
         {isParentActive && !hasSubItems && (
           <motion.div 
             layoutId="sidebar-active-bg"
-            className="absolute inset-0 bg-[rgb(var(--fg-rgb))]/[0.05] border border-border-subtle rounded-md z-0" 
+            className="absolute inset-0 bg-tint/[0.05] border border-border-subtle rounded-md z-0" 
           />
         )}
 
@@ -91,14 +91,14 @@ const NavItem: React.FC<NavItemProps> = ({ item, setView, closeMobile, isDesktop
           <div className={`
             p-1.5 rounded-sm transition-all duration-500 
             ${isParentActive 
-              ? 'bg-gradient-to-br from-brand-primary to-brand-accent text-white shadow-glow-sm scale-105' 
-              : 'bg-[rgb(var(--fg-rgb))]/5 text-text-disabled group-hover:bg-[rgb(var(--fg-rgb))]/10 group-hover:text-text-secondary'}
+              ? 'bg-gradient-to-br from-brand-primary to-brand-accent text-on-brand shadow-glow-sm scale-105' 
+              : 'bg-tint/5 text-text-disabled group-hover:bg-tint/10 group-hover:text-text-secondary'}
           `}>
              <Icon size={isDesktop ? 16 : 20} strokeWidth={isParentActive ? 2.5 : 2} />
           </div>
 
           <span className={`
-            text-left ${isDesktop ? 'text-label' : 'text-[15px]'} tracking-tight transition-all 
+            text-left ${isDesktop ? 'text-label' : 'text-body-lg'} tracking-tight transition-all 
             ${isParentActive ? 'font-bold' : 'font-medium'}
           `}>
             {item.label}
@@ -125,7 +125,7 @@ const NavItem: React.FC<NavItemProps> = ({ item, setView, closeMobile, isDesktop
             className="relative overflow-hidden flex flex-col gap-0.5 mt-0.5 mb-2 pl-2"
           >
             {/* Línea que conecta visualmente los sub-ítems con "Contacto" */}
-            <div className="absolute left-[19px] top-0 bottom-2 w-px bg-[rgb(var(--fg-rgb))]/[0.08]" />
+            <div className="absolute left-[19px] top-0 bottom-2 w-px bg-tint/[0.08]" />
             {item.subItems?.map((sub) => {
               const SubIcon = sub.icon;
               const isSubActive = currentView === sub.id;
@@ -140,12 +140,12 @@ const NavItem: React.FC<NavItemProps> = ({ item, setView, closeMobile, isDesktop
                   className={`
                     relative w-[calc(100%-32px)] ml-8 flex items-center justify-between px-2.5 ${isDesktop ? 'py-2' : 'py-3'} 
                     rounded-sm transition-all duration-200 group
-                    ${isSubActive ? 'bg-[rgb(var(--fg-rgb))]/[0.06] text-text-primary font-bold' : 'text-text-disabled hover:text-text-secondary hover:bg-[rgb(var(--fg-rgb))]/[0.02]'}
+                    ${isSubActive ? 'bg-tint/[0.06] text-text-primary font-bold' : 'text-text-disabled hover:text-text-secondary hover:bg-tint/[0.02]'}
                   `}
                 >
                   <div className="flex items-center gap-2">
                     <SubIcon size={isDesktop ? 12 : 16} className={isSubActive ? 'text-brand-accent' : 'text-text-faint'} />
-                    <span className={`${isDesktop ? 'text-label' : 'text-[15px]'} tracking-tight`}>
+                    <span className={`${isDesktop ? 'text-label' : 'text-body-lg'} tracking-tight`}>
                       {sub.label}
                     </span>
                   </div>
@@ -223,7 +223,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, isMobileOpen, c
       {/* Brand Header - Premium Style */}
       <div className={`flex items-center gap-3 ${isDesktop ? 'px-6 py-8' : 'px-6 pt-12 pb-8'} shrink-0 group/header`}>
          <div className="relative">
-            <div className={`${isDesktop ? 'w-10 h-10' : 'w-12 h-12'} rounded-md p-[1.5px] relative z-10 ${isAdmin ? 'bg-gradient-to-br from-status-warning-soft to-orange-600' : 'bg-gradient-to-br from-brand-primary to-brand-accent'} shadow-glow-sm transition-all duration-500`}>
+            <div className={`${isDesktop ? 'w-10 h-10' : 'w-12 h-12'} rounded-md p-[1.5px] relative z-10 ${isAdmin ? 'bg-gradient-to-br from-status-warning-soft to-status-expiring' : 'bg-gradient-to-br from-brand-primary to-brand-accent'} shadow-glow-sm transition-all duration-500`}>
                 <div className="w-full h-full rounded-sm bg-surface-sunken flex items-center justify-center overflow-hidden">
                    <AnimatedLogo size={isDesktop ? 24 : 28} isStatic={true} showFill={true} />
                 </div>
@@ -231,7 +231,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, isMobileOpen, c
          </div>
          <div className="flex flex-col relative z-20">
             <span className={`${isDesktop ? 'text-xl' : 'text-2xl'} font-black text-text-primary tracking-tighter leading-none`}>NOOVA</span>
-            <span className={`text-tiny font-bold tracking-[0.3em] uppercase mt-1 ${isAdmin ? 'text-status-warning-soft' : 'text-brand-primary'}`}>
+            <span className={`text-tiny font-bold tracking-ultra uppercase mt-1 ${isAdmin ? 'text-status-warning-soft' : 'text-brand-primary'}`}>
                {isAdmin ? 'MASTER' : 'SUITE'}
             </span>
          </div>
@@ -260,9 +260,9 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, isMobileOpen, c
 
       {/* Bottom User Profile */}
       <div className={`${isDesktop ? 'px-3' : 'p-4'} mt-auto shrink-0 pb-6`}>
-         <div className="bg-[rgb(var(--fg-rgb))]/[0.03] border border-hairline rounded-xl p-3 flex items-center gap-4 relative overflow-hidden group mb-2 shadow-inner">
+         <div className="bg-tint/[0.03] border border-hairline rounded-xl p-3 flex items-center gap-4 relative overflow-hidden group mb-2 shadow-inner">
             <div className="relative shrink-0 cursor-pointer" onClick={() => setView('settings')}>
-               <div className={`${isDesktop ? 'w-8 h-8' : 'w-12 h-12'} rounded-full p-[1.5px] ${isAdmin ? 'bg-gradient-to-tr from-status-warning-soft to-orange-600' : 'bg-gradient-to-tr from-brand-primary to-brand-accent'}`}>
+               <div className={`${isDesktop ? 'w-8 h-8' : 'w-12 h-12'} rounded-full p-[1.5px] ${isAdmin ? 'bg-gradient-to-tr from-status-warning-soft to-status-expiring' : 'bg-gradient-to-tr from-brand-primary to-brand-accent'}`}>
                   <Avatar 
                     name={user?.name || 'User'} 
                     image={avatarImage} 
@@ -273,7 +273,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, isMobileOpen, c
             </div>
 
             <div className="flex-1 min-w-0 flex flex-col justify-center">
-               <span className={`${isDesktop ? 'text-label' : 'text-[15px]'} font-bold text-text-primary truncate leading-tight`}>
+               <span className={`${isDesktop ? 'text-label' : 'text-body-lg'} font-bold text-text-primary truncate leading-tight`}>
                  {user?.name?.split(' ')[0]}
                </span>
                <span className={`text-tiny font-bold px-1.5 py-0.5 rounded border mt-1.5 w-fit uppercase tracking-wider ${isAdmin ? 'bg-status-warning/10 text-status-warning-soft border-status-warning/20' : 'bg-brand-primary/10 text-brand-primary border-brand-primary/20'}`}>
@@ -283,7 +283,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, isMobileOpen, c
 
              <button 
                 onClick={(e) => { e.stopPropagation(); haptic('heavy'); logout(); }} 
-                className={`tap-44 ${isDesktop ? 'w-8 h-8' : 'w-10 h-10'} flex items-center justify-center rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-disabled hover:text-status-danger-soft hover:bg-status-danger/10 transition-all active:scale-90 border border-hairline shrink-0`}
+                className={`tap-44 ${isDesktop ? 'w-8 h-8' : 'w-10 h-10'} flex items-center justify-center rounded-full bg-tint/5 text-text-disabled hover:text-status-danger-soft hover:bg-status-danger/10 transition-all active:scale-90 border border-hairline shrink-0`}
                 title="Cerrar Sesión"
              >
                 <LogOut size={isDesktop ? 16 : 18} />
@@ -300,7 +300,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, isMobileOpen, c
   return (
     <>
       <aside className="hidden lg:flex fixed top-4 bottom-4 left-4 w-[210px] flex-col z-50">
-         <div className="h-full w-full bg-surface-sunken/95 backdrop-blur-3xl border border-border-subtle rounded-2xl shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)] overflow-hidden">
+         <div className="h-full w-full bg-surface-sunken/95 backdrop-blur-3xl border border-border-subtle rounded-2xl shadow-[0_20px_50px_-15px_rgb(var(--shadow-rgb)/0.7)] overflow-hidden">
             <SidebarContent isDesktop={true} />
          </div>
       </aside>

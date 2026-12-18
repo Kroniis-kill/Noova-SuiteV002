@@ -70,8 +70,8 @@ const PayableModal: React.FC<PayableModalProps> = ({ isOpen, onClose, onSubmit, 
   const styles = {
     label: "text-tiny font-semibold text-text-disabled uppercase tracking-wider mb-2 block ml-1",
     inputContainer: "relative flex items-center bg-surface-sunken border border-border-subtle rounded-md h-[52px] transition-all focus-within:border-brand-primary/60 focus-within:ring-1 focus-within:ring-brand-primary/30",
-    input: "w-full h-full bg-transparent text-[14px] text-text-primary placeholder:text-text-disabled px-4 outline-none font-medium rounded-md",
-    select: "w-full h-full bg-transparent text-[14px] text-text-primary px-4 outline-none appearance-none cursor-pointer font-medium rounded-md",
+    input: "w-full h-full bg-transparent text-body text-text-primary placeholder:text-text-disabled px-4 outline-none font-medium rounded-md",
+    select: "w-full h-full bg-transparent text-body text-text-primary px-4 outline-none appearance-none cursor-pointer font-medium rounded-md",
     iconLeft: "pl-12",
     iconElement: "absolute left-4 text-text-disabled pointer-events-none",
     iconRight: "absolute right-4 text-text-disabled pointer-events-none",
@@ -141,7 +141,7 @@ const PayableModal: React.FC<PayableModalProps> = ({ isOpen, onClose, onSubmit, 
                    type="number" min="0"
                    value={months} 
                    onChange={e => setMonths(e.target.value)} 
-                   className="w-full bg-transparent text-center text-text-primary font-bold outline-none text-[14px] pl-12"
+                   className="w-full bg-transparent text-center text-text-primary font-bold outline-none text-body pl-12"
                    placeholder="0"
                    inputMode="numeric"
                    pattern="[0-9]*"
@@ -156,7 +156,7 @@ const PayableModal: React.FC<PayableModalProps> = ({ isOpen, onClose, onSubmit, 
                    type="number" min="0"
                    value={days} 
                    onChange={e => setDays(e.target.value)} 
-                   className="w-full bg-transparent text-center text-text-primary font-bold outline-none text-[14px] pl-12"
+                   className="w-full bg-transparent text-center text-text-primary font-bold outline-none text-body pl-12"
                    placeholder="0"
                    inputMode="numeric"
                    pattern="[0-9]*"
@@ -171,7 +171,7 @@ const PayableModal: React.FC<PayableModalProps> = ({ isOpen, onClose, onSubmit, 
               </div>
               <input 
                 type="date" value={dueDate} onChange={e => setDueDate(e.target.value)}
-                className="bg-transparent text-right text-text-primary font-mono text-[14px] font-bold outline-none cursor-pointer"
+                className="bg-transparent text-right text-text-primary font-mono text-body font-bold outline-none cursor-pointer"
                 required
               />
            </div>
@@ -198,7 +198,7 @@ const PayableModal: React.FC<PayableModalProps> = ({ isOpen, onClose, onSubmit, 
         <div className="pt-4">
            <button 
              type="submit" 
-             className="btn-primary w-full h-[52px] rounded-md text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_-5px_rgba(106,44,255,0.4)]"
+             className="btn-primary w-full h-[52px] rounded-md text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_-5px_rgb(var(--brand-primary)/0.4)]"
            >
               <Check size={18} /> {initialData ? 'Actualizar Gasto' : 'Guardar Gasto'}
            </button>

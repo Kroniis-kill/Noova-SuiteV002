@@ -41,7 +41,7 @@ const ActivityLogList: React.FC = () => {
       case 'UPDATE': return { icon: <Edit2 size={14} />, color: 'text-status-info-soft', bg: 'bg-status-info/10' };
       case 'DELETE': return { icon: <Trash2 size={14} />, color: 'text-status-danger-soft', bg: 'bg-status-danger/10' };
       case 'LOGIN': return { icon: <LogIn size={14} />, color: 'text-status-warning-soft', bg: 'bg-status-warning/10' };
-      default: return { icon: <History size={14} />, color: 'text-text-muted', bg: 'bg-[rgb(var(--fg-rgb))]/5' };
+      default: return { icon: <History size={14} />, color: 'text-text-muted', bg: 'bg-tint/5' };
     }
   };
 
@@ -110,7 +110,7 @@ const ActivityLogList: React.FC = () => {
                           const config = getActionConfig(log.action);
                           const time = new Date(log.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
                           return (
-                              <div key={log.id} className="flex items-start gap-4 p-3 rounded-xl hover:bg-[rgb(var(--fg-rgb))]/[0.02] transition-colors group">
+                              <div key={log.id} className="flex items-start gap-4 p-3 rounded-xl hover:bg-tint/[0.02] transition-colors group">
                                   <div className={`mt-1 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${config.bg} ${config.color}`}>
                                       {config.icon}
                                   </div>
@@ -118,7 +118,7 @@ const ActivityLogList: React.FC = () => {
                                       <p className="text-sm text-text-secondary leading-snug">{log.details}</p>
                                       <div className="flex items-center gap-2 mt-1">
                                           <span className="text-tiny font-mono text-text-disabled">{time}</span>
-                                          <span className="w-1 h-1 rounded-full bg-zinc-700" />
+                                          <span className="w-1 h-1 rounded-full bg-border-strong" />
                                           <span className="text-tiny font-semibold text-text-disabled uppercase">{getEntityLabel(log.entity)}</span>
                                       </div>
                                   </div>

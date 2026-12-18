@@ -16,15 +16,13 @@ import React from 'react';
  *
  * Padding (`pad`):
  *  - none → sin padding (el consumidor lo controla)
- *  - sm   → p-3 lg:p-3.5
- *  - md   → p-4 lg:p-5   (default)
- *  - lg   → p-5 lg:p-6
+ *  - sm / md (default) / lg → tokens --space-card-* (crecen solos en pantallas ≥1024px)
  *
- * Radio (`radius`): xs | sm | md | lg | xl | 2xl  (default: xl = 24px, estándar de tarjetas en toda la app)
+ * Radio (`radius`): card | xs | sm | md | lg | xl | 2xl  (default: card = token --radius-card)
  */
 export type CardVariant = 'default' | 'flat' | 'elevated' | 'interactive' | 'ghost' | 'bare';
 export type CardPad = 'none' | 'sm' | 'md' | 'lg';
-export type CardRadius = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type CardRadius = 'card' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
@@ -37,19 +35,20 @@ const VARIANT_CLASSES: Record<CardVariant, string> = {
   default:     'bg-surface-1 border border-border-subtle shadow-elev-sm',
   flat:        'bg-surface-sunken border border-hairline',
   elevated:    'bg-surface-3/80 backdrop-blur-xl border border-border-subtle shadow-elev-md',
-  interactive: 'bg-surface-1 border border-border-subtle shadow-elev-sm cursor-pointer hover:border-border-strong hover:bg-surface-2 active:scale-[0.99] transition-all duration-150 ease-out-soft',
+  interactive: 'bg-surface-1 border border-border-subtle shadow-elev-sm cursor-pointer hover:border-border-strong hover:bg-surface-2 active:scale-[0.99] transition-all duration-fast ease-out-soft',
   ghost:       'bg-transparent border border-border-subtle hover:border-border-strong transition-colors',
   bare:        '',
 };
 
 const PAD_CLASSES: Record<CardPad, string> = {
   none: '',
-  sm:   'p-3 lg:p-3.5',
-  md:   'p-4 lg:p-5',
-  lg:   'p-5 lg:p-6',
+  sm:   'p-card-sm',
+  md:   'p-card-md',
+  lg:   'p-card-lg',
 };
 
 const RADIUS_CLASSES: Record<CardRadius, string> = {
+  card: 'rounded-card',
   xs: 'rounded-xs',
   sm: 'rounded-sm',
   md: 'rounded-md',
@@ -68,7 +67,7 @@ export function cardClass(opts: {
   radius?: CardRadius;
   className?: string;
 } = {}): string {
-  const { variant = 'default', pad = 'md', radius = 'xl', className = '' } = opts;
+  const { variant = 'default', pad = 'md', radius = 'card', className = '' } = opts;
   return [
     VARIANT_CLASSES[variant],
     PAD_CLASSES[pad],
@@ -79,7 +78,7 @@ export function cardClass(opts: {
 }
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ variant = 'default', pad = 'md', radius = 'xl', className = '', as, children, ...rest }, ref) => {
+  ({ variant = 'default', pad = 'md', radius = 'card', className = '', as, children, ...rest }, ref) => {
     const Comp = (as ?? 'div') as React.ElementType;
     return (
       <Comp

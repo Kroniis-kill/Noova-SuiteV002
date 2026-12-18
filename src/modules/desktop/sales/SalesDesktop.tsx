@@ -110,18 +110,18 @@ const SalesDesktop: React.FC = () => {
           <div className="flex items-center gap-2">
               <div className="relative group mr-2">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-faint group-focus-within:text-brand-primary" size={18} />
-                <input aria-label="Buscar cliente o servicio..." placeholder="Buscar cliente o servicio..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-72 bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline rounded-md pl-11 pr-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary/50 transition-all" />
+                <input aria-label="Buscar cliente o servicio..." placeholder="Buscar cliente o servicio..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-72 bg-tint/[0.02] border border-hairline rounded-md pl-11 pr-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary/50 transition-all" />
               </div>
 
               {!viewFails && (
                 <>
-                  <button onClick={() => setIsImportModalOpen(true)} className="w-12 h-12 rounded-2xl bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline flex items-center justify-center text-text-muted hover:text-text-primary active:scale-95 transition-all shadow-sm" title="Importar Ventas desde Excel"><Upload size={20} /></button>
-                  <button onClick={() => setIsFilterModalOpen(true)} className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all active:scale-95 shadow-sm relative ${statusFilter !== 'all' ? 'bg-brand-primary/20 border-brand-primary text-brand-primary' : 'bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline text-text-muted hover:text-text-primary'}`} title="Filtrar por estado"><Filter size={20} />{statusFilter !== 'all' && <div className="absolute top-3 right-3 w-2 h-2 bg-brand-accent rounded-full" />}</button>
+                  <button onClick={() => setIsImportModalOpen(true)} className="w-12 h-12 rounded-2xl bg-tint/[0.02] border border-hairline flex items-center justify-center text-text-muted hover:text-text-primary active:scale-95 transition-all shadow-sm" title="Importar Ventas desde Excel"><Upload size={20} /></button>
+                  <button onClick={() => setIsFilterModalOpen(true)} className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all active:scale-95 shadow-sm relative ${statusFilter !== 'all' ? 'bg-brand-primary/20 border-brand-primary text-brand-primary' : 'bg-tint/[0.02] border border-hairline text-text-muted hover:text-text-primary'}`} title="Filtrar por estado"><Filter size={20} />{statusFilter !== 'all' && <div className="absolute top-3 right-3 w-2 h-2 bg-brand-accent rounded-full" />}</button>
                 </>
               )}
 
-              <button aria-label="Ver ventas fallidas" aria-pressed={viewFails} onClick={() => setViewFails(!viewFails)} className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all shadow-sm ${viewFails ? 'bg-status-warning/10 border-status-warning text-status-warning' : 'bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline text-text-muted hover:text-text-primary'}`}><ClipboardList size={20} /></button>
-              <button onClick={handleNewSale} className="h-12 px-6 bg-gradient-to-r from-brand-primary to-brand-accent rounded-md flex items-center justify-center gap-2 text-white font-bold text-sm shadow-glow active:scale-95"><Plus size={20} strokeWidth={2.5} /> Nueva Venta</button>
+              <button aria-label="Ver ventas fallidas" aria-pressed={viewFails} onClick={() => setViewFails(!viewFails)} className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all shadow-sm ${viewFails ? 'bg-status-warning/10 border-status-warning text-status-warning' : 'bg-tint/[0.02] border border-hairline text-text-muted hover:text-text-primary'}`}><ClipboardList size={20} /></button>
+              <button onClick={handleNewSale} className="h-12 px-6 bg-gradient-to-r from-brand-primary to-brand-accent rounded-md flex items-center justify-center gap-2 text-on-brand font-bold text-sm shadow-glow active:scale-95"><Plus size={20} strokeWidth={2.5} /> Nueva Venta</button>
           </div>
       </div>
 
@@ -130,30 +130,30 @@ const SalesDesktop: React.FC = () => {
             <div className="space-y-8 mb-8 relative z-10">
                 {/* Stats Section */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline rounded-2xl p-6 flex items-center gap-5 shadow-sm group hover:bg-[rgb(var(--fg-rgb))]/[0.04] transition-all">
+                    <div className="bg-tint/[0.02] border border-hairline rounded-2xl p-6 flex items-center gap-5 shadow-sm group hover:bg-tint/[0.04] transition-all">
                         <div className="w-14 h-14 rounded-2xl bg-status-danger/10 flex items-center justify-center text-status-danger shadow-inner">
                             <AlertCircle size={28} strokeWidth={2.5} />
                         </div>
                         <div>
-                            <p className="text-text-disabled text-tiny font-semibold uppercase tracking-[0.2em]">Fallas de Clientes</p>
+                            <p className="text-text-disabled text-tiny font-semibold uppercase tracking-eyebrow">Fallas de Clientes</p>
                             <h4 className="text-3xl font-black text-text-primary mt-1 tabular-nums">{serviceFailures.length}</h4>
                         </div>
                     </div>
-                    <div className="bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline rounded-2xl p-6 flex items-center gap-5 shadow-sm group hover:bg-[rgb(var(--fg-rgb))]/[0.04] transition-all">
+                    <div className="bg-tint/[0.02] border border-hairline rounded-2xl p-6 flex items-center gap-5 shadow-sm group hover:bg-tint/[0.04] transition-all">
                         <div className="w-14 h-14 rounded-2xl bg-status-warning/10 flex items-center justify-center text-status-warning shadow-inner">
                             <AlertTriangle size={28} strokeWidth={2.5} />
                         </div>
                         <div>
-                            <p className="text-text-disabled text-tiny font-semibold uppercase tracking-[0.2em]">Cuentas en Falla</p>
+                            <p className="text-text-disabled text-tiny font-semibold uppercase tracking-eyebrow">Cuentas en Falla</p>
                             <h4 className="text-3xl font-black text-text-primary mt-1 tabular-nums">{accounts.filter(a => a.status === 'fallando').length}</h4>
                         </div>
                     </div>
-                    <div className="bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline rounded-2xl p-6 flex items-center gap-5 shadow-sm group hover:bg-[rgb(var(--fg-rgb))]/[0.04] transition-all">
+                    <div className="bg-tint/[0.02] border border-hairline rounded-2xl p-6 flex items-center gap-5 shadow-sm group hover:bg-tint/[0.04] transition-all">
                         <div className="w-14 h-14 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary shadow-inner">
                             <CheckCircle2 size={28} strokeWidth={2.5} />
                         </div>
                         <div>
-                            <p className="text-text-disabled text-tiny font-semibold uppercase tracking-[0.2em]">Tasa de Resolución</p>
+                            <p className="text-text-disabled text-tiny font-semibold uppercase tracking-eyebrow">Tasa de Resolución</p>
                             <h4 className="text-3xl font-black text-text-primary mt-1 tabular-nums">98.4%</h4>
                         </div>
                     </div>
@@ -161,17 +161,17 @@ const SalesDesktop: React.FC = () => {
 
                 {/* Sub-navigation Tabs */}
                 <div className="flex items-center justify-between">
-                    <div className="flex p-1 bg-[rgb(var(--fg-rgb))]/[0.02] border border-hairline rounded-md w-fit">
+                    <div className="flex p-1 bg-tint/[0.02] border border-hairline rounded-md w-fit">
                         <button 
                             onClick={() => { haptic('nav'); setFailsSubView('clients'); }}
-                            className={`flex items-center gap-2 py-3 px-8 rounded-sm text-xs font-semibold uppercase tracking-widest transition-all ${failsSubView === 'clients' ? 'bg-brand-primary text-white shadow-glow-sm' : 'text-text-disabled hover:text-text-secondary'}`}
+                            className={`flex items-center gap-2 py-3 px-8 rounded-sm text-xs font-semibold uppercase tracking-widest transition-all ${failsSubView === 'clients' ? 'bg-brand-primary text-on-brand shadow-glow-sm' : 'text-text-disabled hover:text-text-secondary'}`}
                         >
                             <User size={14} />
                             Clientes
                         </button>
                         <button 
                             onClick={() => { haptic('nav'); setFailsSubView('accounts'); }}
-                            className={`flex items-center gap-2 py-3 px-8 rounded-sm text-xs font-normal uppercase tracking-widest transition-all ${failsSubView === 'accounts' ? 'bg-brand-primary text-white shadow-glow-sm' : 'bg-bg text-text-disabled hover:text-text-secondary'}`}
+                            className={`flex items-center gap-2 py-3 px-8 rounded-sm text-xs font-normal uppercase tracking-widest transition-all ${failsSubView === 'accounts' ? 'bg-brand-primary text-on-brand shadow-glow-sm' : 'bg-bg text-text-disabled hover:text-text-secondary'}`}
                         >
                             <Database size={14} />
                             Cuentas Maestras
@@ -213,7 +213,7 @@ const SalesDesktop: React.FC = () => {
                                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-status-danger" />
                                     
                                     <div className="flex justify-between items-center w-full z-10 pl-2">
-                                        <div className="flex items-center gap-1 text-micro text-text-disabled font-medium bg-[rgb(var(--fg-rgb))]/[0.03] px-1.5 py-0.5 rounded-md -mt-[2px]">
+                                        <div className="flex items-center gap-1 text-micro text-text-disabled font-medium bg-tint/[0.03] px-1.5 py-0.5 rounded-md -mt-[2px]">
                                             <Layers size={10} strokeWidth={3} />
                                             <span>{sale?.screensCount || 1}</span>
                                         </div>
@@ -247,7 +247,7 @@ const SalesDesktop: React.FC = () => {
                                     <div className="mt-2 w-full shrink-0 pl-2">
                                         <button 
                                           onClick={(e) => { e.stopPropagation(); deleteFailure(failure.id); }} 
-                                          className="w-full h-[31px] rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled border border-hairline flex items-center justify-center gap-2 hover:text-status-danger hover:bg-status-danger/10 hover:border-status-danger/20 transition-all active:scale-95 text-caption"
+                                          className="w-full h-[31px] rounded-md bg-tint/5 text-text-disabled border border-hairline flex items-center justify-center gap-2 hover:text-status-danger hover:bg-status-danger/10 hover:border-status-danger/20 transition-all active:scale-95 text-caption"
                                         >
                                            <Trash2 size={11} />
                                            <span className="text-nano font-black uppercase tracking-widest">Eliminar Reporte</span>
@@ -317,14 +317,14 @@ const SalesDesktop: React.FC = () => {
                                                 <div className="flex items-center gap-2">
                                                     <button 
                                                         onClick={(e) => { e.stopPropagation(); haptic('nav'); setExpandedAccountId(isExpanded ? null : account.id); }}
-                                                        className={`h-[35px] px-4 rounded-md border flex items-center justify-center gap-2 transition-all active:scale-90 ${isExpanded ? 'bg-white text-black font-bold' : 'bg-[rgb(var(--fg-rgb))]/5 border-hairline text-text-muted hover:text-text-primary'}`}
+                                                        className={`h-[35px] px-4 rounded-md border flex items-center justify-center gap-2 transition-all active:scale-90 ${isExpanded ? 'bg-inverse text-on-inverse font-bold' : 'bg-tint/5 border-hairline text-text-muted hover:text-text-primary'}`}
                                                     >
                                                         <ChevronDown size={14} className={`transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
                                                         <span className="text-tiny font-semibold uppercase tracking-widest">{isExpanded ? 'Cerrar' : 'Detalles'}</span>
                                                     </button>
                                                     <button 
                                                         onClick={(e) => { e.stopPropagation(); onHandleSolveAccountFailure(account); }} 
-                                                        className="h-[35px] px-4 rounded-md bg-status-success text-white shadow-glow-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-90"
+                                                        className="h-[35px] px-4 rounded-md bg-status-success text-on-brand shadow-glow-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-90"
                                                     >
                                                         <CheckCircle2 size={14} strokeWidth={3} />
                                                         <span className="text-tiny font-semibold uppercase tracking-widest">Resolver</span>
@@ -407,7 +407,7 @@ const SalesDesktop: React.FC = () => {
       <SaleDetailPage isOpen={isDetailOpen} onClose={() => setIsDetailOpen(false)} group={mobileSelectedGroup} onEdit={handleEditSale} onDelete={handleDeleteSingleSale} />
       <ImportGuideModal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} onConfirm={() => fileInputRef.current?.click()} title="Importar Ventas" type="sales" />
       <input type="file" ref={fileInputRef} onChange={handleFileUpload} className="hidden" accept=".xlsx,.xls,.csv" />
-      <Modal isOpen={isFilterModalOpen} onClose={() => setIsFilterModalOpen(false)} title="Filtrar Ventas"><div className="space-y-3 pt-2">{filterOptions.map(opt => (<button key={opt.id} onClick={() => { haptic('nav'); setStatusFilter(opt.id as any); setIsFilterModalOpen(false); }} className={`w-full p-4 rounded-2xl border flex items-center justify-between transition-all group ${statusFilter === opt.id ? 'bg-brand-primary/10 border-brand-primary/40' : 'bg-transparent border border-hairline hover:bg-[rgb(var(--fg-rgb))]/5'}`}><span className={`text-sm font-bold ${statusFilter === opt.id ? 'text-text-primary' : 'text-text-muted group-hover:text-text-primary'}`}>{opt.label}</span>{statusFilter === opt.id && <Check size={18} className="text-brand-primary" strokeWidth={3} />}</button>))}</div></Modal>
+      <Modal isOpen={isFilterModalOpen} onClose={() => setIsFilterModalOpen(false)} title="Filtrar Ventas"><div className="space-y-3 pt-2">{filterOptions.map(opt => (<button key={opt.id} onClick={() => { haptic('nav'); setStatusFilter(opt.id as any); setIsFilterModalOpen(false); }} className={`w-full p-4 rounded-2xl border flex items-center justify-between transition-all group ${statusFilter === opt.id ? 'bg-brand-primary/10 border-brand-primary/40' : 'bg-transparent border border-hairline hover:bg-tint/5'}`}><span className={`text-sm font-bold ${statusFilter === opt.id ? 'text-text-primary' : 'text-text-muted group-hover:text-text-primary'}`}>{opt.label}</span>{statusFilter === opt.id && <Check size={18} className="text-brand-primary" strokeWidth={3} />}</button>))}</div></Modal>
       <ConfirmDialog
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}

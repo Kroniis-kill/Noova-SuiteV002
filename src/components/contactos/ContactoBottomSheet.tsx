@@ -97,7 +97,7 @@ const ContactoBottomSheet: React.FC<ContactoBottomSheetProps> = ({ client, onClo
           <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }}
+            className="fixed inset-0 bg-scrim/60 backdrop-blur-sm" style={{ zIndex: layerZ - 1 }}
           />
           
           <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Ficha del cliente" tabIndex={-1} style={{ zIndex: layerZ }} className="fixed inset-0 flex items-end justify-center pointer-events-none outline-none">
@@ -183,7 +183,7 @@ const ContactoBottomSheet: React.FC<ContactoBottomSheetProps> = ({ client, onClo
                 </div>
 
                 <div className="px-5 pb-[18px] pt-2 shrink-0">
-                    <button onClick={onClose} className="w-full h-10 text-text-disabled text-tiny font-bold uppercase tracking-[0.1em] active:text-text-primary transition-colors">Cerrar</button>
+                    <button onClick={onClose} className="w-full h-10 text-text-disabled text-tiny font-bold uppercase tracking-widest active:text-text-primary transition-colors">Cerrar</button>
                 </div>
 
                 <WhatsAppMenu 

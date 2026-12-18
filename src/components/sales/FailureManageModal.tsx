@@ -11,7 +11,7 @@ import { SALE_TYPE_LABELS } from './ItemConfigForm';
 
 const SECTION_LABEL = "text-tiny font-bold text-text-disabled uppercase tracking-widest ml-1 block";
 
-const ROW_DIVIDER = "w-full h-px bg-[rgb(var(--fg-rgb))]/5";
+const ROW_DIVIDER = "w-full h-px bg-tint/5";
 
 const DAY_MS = 1000 * 3600 * 24;
 
@@ -52,8 +52,8 @@ interface CopyRowProps {
 }
 
 // Fila de credencial: al tocarla copia el valor
-const CopyRow: React.FC<CopyRowProps> = ({ icon, iconClass = 'bg-[rgb(var(--fg-rgb))]/5 text-text-disabled', label, labelClass = 'text-text-faint', value, mono, onCopy }) => (
-  <button type="button" onClick={onCopy} className="w-full flex items-center gap-3 px-3 py-2.5 text-left group active:bg-[rgb(var(--fg-rgb))]/[0.03] transition-colors">
+const CopyRow: React.FC<CopyRowProps> = ({ icon, iconClass = 'bg-tint/5 text-text-disabled', label, labelClass = 'text-text-faint', value, mono, onCopy }) => (
+  <button type="button" onClick={onCopy} className="w-full flex items-center gap-3 px-3 py-2.5 text-left group active:bg-tint/[0.03] transition-colors">
     <div className={`w-[30px] h-[30px] rounded-md flex items-center justify-center shrink-0 ${iconClass}`}>{icon}</div>
     <div className="flex-1 min-w-0 flex flex-col">
       <span className={`text-tiny font-semibold ${labelClass}`}>{label}</span>
@@ -103,7 +103,7 @@ const FailureManageModal: React.FC<FailureManageModalProps> = ({ failure, onClos
                 {service?.image_url ? <img src={service.image_url} alt="" className="w-full h-full object-cover" /> : <Tv size={20} />}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[15px] font-bold text-text-primary truncate">{sale?.serviceName}</p>
+                <p className="text-body-lg font-bold text-text-primary truncate">{sale?.serviceName}</p>
                 <p className="text-xs text-text-muted font-medium mt-0.5 flex items-center gap-1.5 min-w-0">
                   <User size={13} className="shrink-0" />
                   <span className="truncate">{client?.name}</span>

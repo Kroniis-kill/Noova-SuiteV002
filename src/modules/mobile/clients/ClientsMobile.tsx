@@ -201,7 +201,7 @@ const ClientsMobile: React.FC<ClientsMobileProps> = ({ onBack }) => {
              <div className="flex justify-between items-center mb-4">
                  <div className="flex flex-col">
                     <h1 className="text-2xl font-black text-text-primary tracking-tight leading-none mb-1">Clientes</h1>
-                    <p className="text-text-muted text-micro font-bold uppercase tracking-[0.15em]">{clients.length} en cartera</p>
+                    <p className="text-text-muted text-micro font-bold uppercase tracking-loose">{clients.length} en cartera</p>
                  </div>
                  <div className="flex gap-2">
                      <button onClick={handleSync} disabled={isSyncing} className="w-10 h-10 rounded-md bg-surface-3 border border-hairline flex items-center justify-center text-text-muted hover:text-text-primary transition-all active:scale-95">
@@ -210,7 +210,7 @@ const ClientsMobile: React.FC<ClientsMobileProps> = ({ onBack }) => {
                      <button aria-label="Importar" onClick={() => setIsImportOpen(true)} className="w-10 h-10 rounded-md bg-surface-3 border border-hairline flex items-center justify-center text-text-muted hover:text-text-primary transition-all active:scale-95">
                         <Upload size={16} />
                      </button>
-                     <button aria-label="Agregar" onClick={() => { setEditingClient(null); setIsModalOpen(true); }} className={`w-10 h-10 rounded-md bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-glow-md active:scale-95 transition-all ${isHighlighted ? 'ring-2 ring-white' : ''}`}>
+                     <button aria-label="Agregar" onClick={() => { setEditingClient(null); setIsModalOpen(true); }} className={`w-10 h-10 rounded-md bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-on-brand shadow-glow-md active:scale-95 transition-all ${isHighlighted ? 'ring-2 ring-text-primary' : ''}`}>
                         <Plus size={20} strokeWidth={3} />
                      </button>
                  </div>
@@ -228,7 +228,7 @@ const ClientsMobile: React.FC<ClientsMobileProps> = ({ onBack }) => {
                 <div className="w-px h-[22px] bg-border-subtle" />
                 <button
                   onClick={() => onHandleTabChange('inactive')}
-                  className={`flex-1 flex items-center justify-center gap-2 h-[42px] rounded-sm transition-all ${activeTab === 'inactive' ? 'bg-[rgb(var(--fg-rgb))]/[0.05]' : ''}`}
+                  className={`flex-1 flex items-center justify-center gap-2 h-[42px] rounded-sm transition-all ${activeTab === 'inactive' ? 'bg-tint/[0.05]' : ''}`}
                 >
                    <span className="w-[7px] h-[7px] rounded-full bg-text-faint" />
                    <span className="text-body-sm font-bold text-text-secondary">{stats.inactive}</span>
@@ -289,7 +289,7 @@ const ClientsMobile: React.FC<ClientsMobileProps> = ({ onBack }) => {
                          <Avatar name={client.name} size={56} className="rounded-full shadow-md border border-border-subtle" />
                          {badge && (
                             <span className={`absolute -right-1 -bottom-1 w-7 h-7 rounded-full border-[2.5px] border-surface-1 flex items-center justify-center shadow-md ${badge.className}`}>
-                               <badge.icon size={14} strokeWidth={2.5} className="text-white" aria-hidden="true" />
+                               <badge.icon size={14} strokeWidth={2.5} className="text-on-brand" aria-hidden="true" />
                             </span>
                          )}
                       </div>

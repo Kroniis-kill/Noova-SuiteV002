@@ -61,7 +61,7 @@ interface StepperControlProps {
 
 const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label }) => (
   <div className="bg-surface-sunken rounded-md border border-border-subtle p-1 flex items-center justify-between h-[52px] w-full focus-within:border-border-strong transition-colors">
-    <button type="button" aria-label={`Menos ${label}`} onClick={() => onChange(Math.max(0, value - 1))} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
+    <button type="button" aria-label={`Menos ${label}`} onClick={() => onChange(Math.max(0, value - 1))} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Minus size={16} /></button>
     <div className="flex-1 min-w-0 flex flex-col items-center justify-center h-full gap-0.5">
       <input
         type="number"
@@ -77,7 +77,7 @@ const StepperControl: React.FC<StepperControlProps> = ({ value, onChange, label 
       />
       <span className="text-micro font-bold text-text-faint uppercase tracking-wide leading-none">{label}</span>
     </div>
-    <button type="button" aria-label={`Más ${label}`} onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-[rgb(var(--fg-rgb))]/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
+    <button type="button" aria-label={`Más ${label}`} onClick={() => onChange(value + 1)} className="w-10 h-full shrink-0 rounded-sm bg-tint/5 text-text-muted hover:text-text-primary flex items-center justify-center active:scale-90 transition-all"><Plus size={16} /></button>
   </div>
 );
 
@@ -253,7 +253,7 @@ const QuickRenewModal: React.FC<QuickRenewModalProps> = ({ isOpen, onClose, sale
 
   return createPortal(
     <>
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" style={{ zIndex: (zIndex || 20000) - 1 }} onClick={onClose} />
+      <div className="fixed inset-0 bg-scrim/60 backdrop-blur-sm transition-opacity" style={{ zIndex: (zIndex || 20000) - 1 }} onClick={onClose} />
       <div className="fixed inset-0 flex items-end lg:items-center justify-center p-0 lg:p-4 pointer-events-none" style={{ zIndex: zIndex || 20000 }}>
         <motion.div
           initial={{ y: '100%' }}
@@ -293,7 +293,7 @@ const QuickRenewModal: React.FC<QuickRenewModalProps> = ({ isOpen, onClose, sale
                       onClick={() => toggleSale(s.id)}
                       className={`w-full text-left bg-surface-zinc rounded-xl p-4 border flex items-center gap-3 transition-all active:scale-[0.98] ${active ? 'border-brand-primary/40' : 'border-hairline opacity-60'}`}
                     >
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center border shrink-0 ${active ? 'bg-brand-primary border-brand-primary text-white' : 'border-zinc-600'}`}>
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center border shrink-0 ${active ? 'bg-brand-primary border-brand-primary text-on-brand' : 'border-border-strong'}`}>
                         {active && <Check size={12} strokeWidth={3} />}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -362,7 +362,7 @@ const QuickRenewModal: React.FC<QuickRenewModalProps> = ({ isOpen, onClose, sale
                       </>
                     ) : (
                       <>
-                        <div className="w-8 h-8 rounded-sm bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-disabled shrink-0"><X size={14} /></div>
+                        <div className="w-8 h-8 rounded-sm bg-tint/5 flex items-center justify-center text-text-disabled shrink-0"><X size={14} /></div>
                         <span className="text-label font-medium text-text-disabled">No registrar pago</span>
                       </>
                     )}

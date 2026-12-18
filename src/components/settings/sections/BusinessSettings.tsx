@@ -6,6 +6,7 @@ import { useToast } from '../../../context/ToastContext';
 import { generateUUID } from '../../../utils/uuid';
 import { styles, ToggleSwitch, TabSwitcher, SectionHeading } from './_shared';
 
+import { CATEGORY_COLORS } from '../../../theme/palette';
 export const BusinessSettings = () => {
     const { settings, updateSettings, expenseCategories, addCategory, deleteCategory } = useData();
     const { showToast } = useToast();
@@ -67,8 +68,7 @@ export const BusinessSettings = () => {
 
     const handleAddCategory = async () => {
         if (!newCatName.trim()) return;
-        const colors = ['#6A2CFF', '#FF1493', '#10b981', '#f59e0b', '#3b82f6'];
-        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        const randomColor = CATEGORY_COLORS[Math.floor(Math.random() * CATEGORY_COLORS.length)];
 
         await addCategory({
             id: generateUUID(),
@@ -180,7 +180,7 @@ export const BusinessSettings = () => {
 
                             <div className="flex gap-2">
                                 <input aria-label="Nueva categoría" value={newCatName} onChange={e => setNewCatName(e.target.value)} placeholder="Nueva categoría..." className={styles.input} />
-                                <button aria-label="Agregar" onClick={handleAddCategory} className="w-[52px] h-[52px] rounded-xl bg-surface-4 border border-border-subtle flex items-center justify-center text-text-primary hover:bg-[rgb(var(--fg-rgb))]/10 transition-colors shrink-0 active:scale-[0.98]">
+                                <button aria-label="Agregar" onClick={handleAddCategory} className="w-[52px] h-[52px] rounded-xl bg-surface-4 border border-border-subtle flex items-center justify-center text-text-primary hover:bg-tint/10 transition-colors shrink-0 active:scale-[0.98]">
                                     <Plus size={20} />
                                 </button>
                             </div>

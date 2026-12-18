@@ -39,10 +39,10 @@ const MyPlanMobile: React.FC = () => {
 
   // Determine card style based on plan
   const getCardGradient = () => {
-      if (isBlocked) return 'from-red-900/40 to-black';
-      if (isLifetime) return 'from-amber-600/40 to-black'; // Gold for Lifetime
-      if (isPro) return 'from-brand-primary/40 to-black'; // Purple for Pro
-      return 'from-surface-3 to-black'; // Grey for Trial/Free
+      if (isBlocked) return 'from-status-danger/40 to-surface-sunken';
+      if (isLifetime) return 'from-status-warning/40 to-surface-sunken'; // Gold for Lifetime
+      if (isPro) return 'from-brand-primary/40 to-surface-sunken'; // Purple for Pro
+      return 'from-surface-3 to-surface-sunken'; // Grey for Trial/Free
   };
 
   const getPlanTypeLabel = () => {
@@ -70,7 +70,7 @@ const MyPlanMobile: React.FC = () => {
           
           {/* Shine Effect for Lifetime */}
           {isLifetime && (
-             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-30 animate-pulse" />
+             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-tint/5 to-transparent opacity-30 animate-pulse" />
           )}
           
           <div className="absolute inset-0 p-5 flex flex-col justify-between z-10">
@@ -91,7 +91,7 @@ const MyPlanMobile: React.FC = () => {
                       </div>
                       <h2 className="text-2xl font-extrabold text-text-primary tracking-tight">{planLabel}</h2>
                   </div>
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center border backdrop-blur-md ${isBlocked ? 'bg-status-danger/20 border-status-danger/30' : 'bg-[rgb(var(--fg-rgb))]/10 border-border-subtle'}`}>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center border backdrop-blur-md ${isBlocked ? 'bg-status-danger/20 border-status-danger/30' : 'bg-tint/10 border-border-subtle'}`}>
                       {isBlocked ? <AlertTriangle size={18} className="text-status-danger" /> : <Shield size={18} className="text-text-primary" />}
                   </div>
               </div>
@@ -138,10 +138,10 @@ const MyPlanMobile: React.FC = () => {
              onClick={handleUpgrade}
              className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent rounded-md flex items-center justify-between px-6 shadow-glow relative overflow-hidden group mb-8"
            >
-              <div className="absolute inset-0 bg-[rgb(var(--fg-rgb))]/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+              <div className="absolute inset-0 bg-tint/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
               <div className="flex items-center gap-3 relative z-10">
-                  <div className="w-10 h-10 rounded-full bg-black/20 flex items-center justify-center">
-                      <Star size={20} className="text-text-primary fill-white" />
+                  <div className="w-10 h-10 rounded-full bg-scrim/20 flex items-center justify-center">
+                      <Star size={20} className="text-text-primary fill-text-primary" />
                   </div>
                   <div className="text-left">
                       <span className="block text-text-primary font-bold text-sm">{isTrial ? 'Activar Plan PRO' : 'Renovar Plan'}</span>
@@ -173,7 +173,7 @@ const MyPlanMobile: React.FC = () => {
              {/* Ventas Card */}
              <div className="bg-surface-1 p-5 rounded-xl border border-border-subtle shadow-sm flex flex-col justify-between h-[120px] relative overflow-hidden group">
                 
-                <div className="w-10 h-10 rounded-md bg-surface-sunken flex items-center justify-center text-purple-400 border border-hairline shadow-sm relative z-10">
+                <div className="w-10 h-10 rounded-md bg-surface-sunken flex items-center justify-center text-accent-purple-soft border border-hairline shadow-sm relative z-10">
                     <TrendingUp size={20} />
                 </div>
                 
@@ -194,7 +194,7 @@ const MyPlanMobile: React.FC = () => {
              {!isLifetime && (
                  <button 
                     onClick={() => handleSupport('renew')} 
-                    className="w-full p-5 flex items-center justify-between border-b border-hairline active:bg-[rgb(var(--fg-rgb))]/5 transition-colors group"
+                    className="w-full p-5 flex items-center justify-between border-b border-hairline active:bg-tint/5 transition-colors group"
                  >
                      <div className="flex items-center gap-4">
                          <div className="w-12 h-12 rounded-md bg-status-success/10 flex items-center justify-center text-status-success-soft border border-status-success/20">
@@ -211,7 +211,7 @@ const MyPlanMobile: React.FC = () => {
 
              <button 
                 onClick={() => handleSupport('tech')} 
-                className="w-full p-5 flex items-center justify-between border-b border-hairline active:bg-[rgb(var(--fg-rgb))]/5 transition-colors group"
+                className="w-full p-5 flex items-center justify-between border-b border-hairline active:bg-tint/5 transition-colors group"
              >
                  <div className="flex items-center gap-4">
                      <div className="w-12 h-12 rounded-md bg-status-info/10 flex items-center justify-center text-status-info-soft border border-status-info/20">
@@ -227,7 +227,7 @@ const MyPlanMobile: React.FC = () => {
 
              <button 
                 onClick={() => handleSupport('tutorial')} 
-                className="w-full p-5 flex items-center justify-between active:bg-[rgb(var(--fg-rgb))]/5 transition-colors group"
+                className="w-full p-5 flex items-center justify-between active:bg-tint/5 transition-colors group"
              >
                  <div className="flex items-center gap-4">
                      <div className="w-12 h-12 rounded-md bg-brand-primary/10 flex items-center justify-center text-brand-primary border border-brand-primary/20">

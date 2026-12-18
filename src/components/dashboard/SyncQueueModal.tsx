@@ -32,7 +32,7 @@ const SyncQueueModal: React.FC<SyncQueueModalProps> = ({ isOpen, onClose, pendin
         {pendingItems.map((item) => (
           <div key={item.id} className="p-3 bg-surface-sunken border border-hairline rounded-md flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted">
+              <div className="w-8 h-8 rounded-full bg-tint/5 flex items-center justify-center text-text-muted">
                 <Activity size={14} />
               </div>
               <div>
@@ -56,7 +56,7 @@ const SyncQueueModal: React.FC<SyncQueueModalProps> = ({ isOpen, onClose, pendin
         )}
       </div>
 
-      <button onClick={onClose} className="w-full mt-4 bg-[rgb(var(--fg-rgb))]/10 hover:bg-[rgb(var(--fg-rgb))]/15 text-text-primary font-semibold text-xs py-3 rounded-md transition-colors">
+      <button onClick={onClose} className="w-full mt-4 bg-tint/10 hover:bg-tint/15 text-text-primary font-semibold text-xs py-3 rounded-md transition-colors">
         Entendido
       </button>
     </Modal>

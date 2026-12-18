@@ -72,9 +72,9 @@ export const BusinessIdentitySection = () => {
 
                         {logo && (
                             <div className="mt-4 flex flex-col items-center">
-                                <div className="w-24 h-24 rounded-xl bg-black border border-border-subtle overflow-hidden p-2 relative group">
+                                <div className="w-24 h-24 rounded-xl bg-surface-sunken border border-border-subtle overflow-hidden p-2 relative group">
                                     <img src={logo} alt="Logo Preview" className="w-full h-full object-contain" />
-                                    <button aria-label="Cerrar" onClick={() => setLogo('')} className="absolute top-1 right-1 p-1 bg-status-danger rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button aria-label="Cerrar" onClick={() => setLogo('')} className="absolute top-1 right-1 p-1 bg-status-danger rounded-full text-on-brand opacity-0 group-hover:opacity-100 transition-opacity">
                                         <X size={12} />
                                     </button>
                                 </div>

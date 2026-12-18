@@ -35,7 +35,7 @@ const IconTile: React.FC<{ icon: React.ElementType; active?: boolean }> = ({ ico
   <div
     className={`w-10 h-10 shrink-0 rounded-sm flex items-center justify-center transition-colors ${
       active
-        ? 'bg-brand-gradient text-white shadow-glow-sm'
+        ? 'bg-brand-gradient text-on-brand shadow-glow-sm'
         : 'bg-brand-primary/15 text-brand-primary-hi'
     }`}
   >
@@ -95,7 +95,7 @@ const MobileMenuSheet: React.FC<MobileMenuSheetProps> = ({ isOpen, onClose, curr
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-scrim/60 backdrop-blur-sm"
             style={{ zIndex: layerZ - 1 }}
           />
 
@@ -126,7 +126,7 @@ const MobileMenuSheet: React.FC<MobileMenuSheetProps> = ({ isOpen, onClose, curr
               onPointerDown={(e) => dragControls.start(e)}
             >
               <div className="w-10 h-1 rounded-pill bg-text-faint mx-auto" />
-              <h2 className="text-center text-[17px] font-black tracking-premium text-text-primary mt-3.5">
+              <h2 className="text-center text-title-sm font-black tracking-premium text-text-primary mt-3.5">
                 Menú
               </h2>
             </div>
@@ -142,7 +142,7 @@ const MobileMenuSheet: React.FC<MobileMenuSheetProps> = ({ isOpen, onClose, curr
                 >
                   <IconTile icon={Users} active={isContactsActive} />
                   <div className="flex-1 min-w-0 flex flex-col">
-                    <span className={`text-[15px] text-text-primary ${isContactsActive ? 'font-bold' : 'font-medium'}`}>
+                    <span className={`text-body-lg text-text-primary ${isContactsActive ? 'font-bold' : 'font-medium'}`}>
                       Contactos
                     </span>
                     <span className="text-label text-text-muted truncate">
@@ -173,13 +173,13 @@ const MobileMenuSheet: React.FC<MobileMenuSheetProps> = ({ isOpen, onClose, curr
                             onClick={() => go(sub.id)}
                             className={`ml-[54px] flex items-center justify-between gap-2 px-3 py-3 rounded-sm text-left outline-none transition-colors ${
                               isSubActive
-                                ? 'bg-[rgb(var(--fg-rgb))]/[0.06] text-text-primary font-bold'
-                                : 'text-text-muted active:bg-[rgb(var(--fg-rgb))]/[0.04]'
+                                ? 'bg-tint/[0.06] text-text-primary font-bold'
+                                : 'text-text-muted active:bg-tint/[0.04]'
                             }`}
                           >
                             <span className="flex items-center gap-2.5">
                               <SubIcon size={16} className={isSubActive ? 'text-brand-accent' : 'text-text-faint'} aria-hidden="true" />
-                              <span className="text-[14px] tracking-tight">{sub.label}</span>
+                              <span className="text-body tracking-tight">{sub.label}</span>
                             </span>
                             {isSubActive && <span className="w-1.5 h-1.5 rounded-pill bg-brand-accent shadow-glow-accent" />}
                           </button>
@@ -203,7 +203,7 @@ const MobileMenuSheet: React.FC<MobileMenuSheetProps> = ({ isOpen, onClose, curr
                       className="w-full min-h-[58px] flex items-center gap-3.5 text-left border-t border-hairline outline-none active:opacity-70"
                     >
                       <IconTile icon={item.icon} active={isActive} />
-                      <span className={`flex-1 text-[15px] text-text-primary ${isActive ? 'font-bold' : 'font-medium'}`}>
+                      <span className={`flex-1 text-body-lg text-text-primary ${isActive ? 'font-bold' : 'font-medium'}`}>
                         {item.label}
                       </span>
                       <ChevronRight size={18} className="text-text-disabled" aria-hidden="true" />
@@ -222,7 +222,7 @@ const MobileMenuSheet: React.FC<MobileMenuSheetProps> = ({ isOpen, onClose, curr
                   <div className="w-10 h-10 shrink-0 rounded-sm bg-status-danger/10 text-status-danger-soft flex items-center justify-center">
                     <LogOut size={20} aria-hidden="true" />
                   </div>
-                  <span className="text-[15px] font-medium text-status-danger-soft">Cerrar sesión</span>
+                  <span className="text-body-lg font-medium text-status-danger-soft">Cerrar sesión</span>
                 </button>
               </div>
 

@@ -119,12 +119,12 @@ const SyncIconButton: React.FC = () => {
         transition={{ type: 'spring', stiffness: 500, damping: 26 }}
         onClick={() => { haptic('nav'); setOpen(o => !o); }}
         aria-label={`Estado de guardado: ${title}`}
-        className="relative w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/[0.06] border border-border-subtle flex items-center justify-center transition-colors hover:bg-[rgb(var(--fg-rgb))]/10"
+        className="relative w-8 h-8 rounded-full bg-tint/[0.06] border border-border-subtle flex items-center justify-center transition-colors hover:bg-tint/10"
       >
         <Icon size={16} className={`${iconColor} ${spinning ? 'animate-spin' : ''}`} strokeWidth={2.2} />
 
         {view === 'pending' && pendingCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-status-warning text-black text-micro font-extrabold leading-none flex items-center justify-center border-2 border-bg">
+          <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-status-warning text-on-bright text-micro font-extrabold leading-none flex items-center justify-center border-2 border-bg">
             {pendingCount > 9 ? '9+' : pendingCount}
           </span>
         )}
@@ -145,7 +145,7 @@ const SyncIconButton: React.FC = () => {
             <div className="flex items-center gap-3">
               <Icon size={18} className={`${iconColor} shrink-0 ${spinning ? 'animate-spin' : ''}`} />
               <div className="min-w-0">
-                <p className="text-[14px] font-semibold text-text-primary leading-tight">{title}</p>
+                <p className="text-body font-semibold text-text-primary leading-tight">{title}</p>
                 <p className="text-caption text-text-muted leading-snug">{subtitle}</p>
               </div>
             </div>
@@ -170,7 +170,7 @@ const SyncIconButton: React.FC = () => {
             {canAct && (
               <button
                 onClick={handleAction}
-                className="mt-3 w-full h-10 rounded-md bg-brand-primary hover:bg-brand-primary-hi text-white text-body-sm font-semibold active:scale-[0.98] transition"
+                className="mt-3 w-full h-10 rounded-md bg-brand-primary hover:bg-brand-primary-hi text-on-brand text-body-sm font-semibold active:scale-[0.98] transition"
               >
                 {view === 'error' ? 'Reintentar' : 'Subir ahora'}
               </button>

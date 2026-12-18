@@ -16,11 +16,11 @@ interface PersonalizeHomePageProps {
 const WIDGET_OPTIONS: { key: keyof DashboardWidgets; label: string; desc: string; icon: React.ElementType; color: string; bg: string }[] = [
   { key: 'showExpiringSales', label: 'Vencimientos · Ventas', desc: 'Clientes vencidos y por vencer', icon: AlertTriangle, color: 'text-status-danger-soft', bg: 'bg-status-danger/10' },
   { key: 'showExpiringAccounts', label: 'Vencimientos · Cuentas', desc: 'Cuentas / inventario por vencer', icon: AlertOctagon, color: 'text-status-warning-soft', bg: 'bg-status-warning/10' },
-  { key: 'showMovements', label: 'Últimos movimientos', desc: 'Ingresos y egresos recientes', icon: ArrowUpRight, color: 'text-indigo-400', bg: 'bg-indigo-400/10' },
+  { key: 'showMovements', label: 'Últimos movimientos', desc: 'Ingresos y egresos recientes', icon: ArrowUpRight, color: 'text-accent-indigo-soft', bg: 'bg-accent-indigo/10' },
   { key: 'showStock', label: 'Stock', desc: 'Disponibilidad de cuentas por servicio', icon: Search, color: 'text-status-success-soft', bg: 'bg-status-success/10' },
   { key: 'showAgenda', label: 'Agenda', desc: 'Seguimiento de fallas pendientes', icon: ClipboardList, color: 'text-brand-primary', bg: 'bg-brand-primary/10' },
   { key: 'showProfit', label: 'Ventas y gastos', desc: 'Resumen del mes', icon: BarChart3, color: 'text-status-success-soft', bg: 'bg-status-success/10' },
-  { key: 'showExchangeRate', label: 'Tasa de cambio', desc: '', icon: RefreshCw, color: 'text-text-muted', bg: 'bg-[rgb(var(--fg-rgb))]/5' },
+  { key: 'showExchangeRate', label: 'Tasa de cambio', desc: '', icon: RefreshCw, color: 'text-text-muted', bg: 'bg-tint/5' },
 ];
 
 const PersonalizeHomePage: React.FC<PersonalizeHomePageProps> = ({ onBack }) => {
@@ -53,7 +53,7 @@ const PersonalizeHomePage: React.FC<PersonalizeHomePageProps> = ({ onBack }) => 
         </button>
         <div>
           <h1 className="text-xl font-black text-text-primary tracking-tight">Personaliza tu inicio</h1>
-          <p className="text-text-muted text-tiny font-semibold uppercase tracking-[0.15em] mt-0.5">Elige qué quieres ver en tu dashboard</p>
+          <p className="text-text-muted text-tiny font-semibold uppercase tracking-loose mt-0.5">Elige qué quieres ver en tu dashboard</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ const PersonalizeHomePage: React.FC<PersonalizeHomePageProps> = ({ onBack }) => 
                       <button aria-label="Confirmar" onClick={handleSaveRate} className="tap-44 w-6 h-6 rounded-md bg-status-success/15 text-status-success-soft flex items-center justify-center active:scale-90">
                         <Check size={12} />
                       </button>
-                      <button aria-label="Cerrar" onClick={() => { setIsEditingRate(false); setRateInput(String(settings.exchangeRate || '')); }} className="tap-44 w-6 h-6 rounded-md bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center active:scale-90">
+                      <button aria-label="Cerrar" onClick={() => { setIsEditingRate(false); setRateInput(String(settings.exchangeRate || '')); }} className="tap-44 w-6 h-6 rounded-md bg-tint/5 text-text-disabled flex items-center justify-center active:scale-90">
                         <X size={12} />
                       </button>
                     </div>
@@ -112,9 +112,9 @@ const PersonalizeHomePage: React.FC<PersonalizeHomePageProps> = ({ onBack }) => 
 
               <button
                 onClick={() => toggleWidget(opt.key)}
-                className={`w-10 h-6 rounded-full p-1 shrink-0 transition-colors duration-300 ${widgets[opt.key] ? 'bg-gradient-to-r from-brand-primary to-brand-accent' : 'bg-zinc-700'}`}
+                className={`w-10 h-6 rounded-full p-1 shrink-0 transition-colors duration-300 ${widgets[opt.key] ? 'bg-gradient-to-r from-brand-primary to-brand-accent' : 'bg-border-strong'}`}
               >
-                <div className={`w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-300 ${widgets[opt.key] ? 'translate-x-4' : 'translate-x-0'}`} />
+                <div className={`w-4 h-4 bg-switch-thumb rounded-full shadow-md transform transition-transform duration-300 ${widgets[opt.key] ? 'translate-x-4' : 'translate-x-0'}`} />
               </button>
             </motion.div>
           );
@@ -123,7 +123,7 @@ const PersonalizeHomePage: React.FC<PersonalizeHomePageProps> = ({ onBack }) => 
 
       <button
         onClick={onBack}
-        className="mt-6 w-full py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md text-xs font-semibold shadow-[0_0_20px_-5px_rgba(106,44,255,0.4)] active:scale-95 transition-all hover:brightness-110"
+        className="mt-6 w-full py-3.5 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md text-xs font-semibold shadow-[0_0_20px_-5px_rgb(var(--brand-primary)/0.4)] active:scale-95 transition-all hover:brightness-110"
       >
         Guardar cambios
       </button>

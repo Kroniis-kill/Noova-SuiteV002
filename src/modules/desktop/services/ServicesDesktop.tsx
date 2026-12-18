@@ -121,7 +121,7 @@ const ServicesDesktop: React.FC = () => {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-disabled group-focus-within:text-brand-primary transition-colors" size={18} />
                 <input aria-label="Filtrar catálogo..." placeholder="Filtrar catálogo..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-72 bg-surface-3 border border-hairline rounded-md pl-11 pr-4 py-3 text-sm text-text-primary outline-none focus:border-brand-primary/50 transition-all" />
             </div>
-            <button onClick={() => { setEditingService(null); resetForm(); setIsModalOpen(true); }} className="bg-brand-gradient text-white px-8 py-3 rounded-lg font-bold text-sm shadow-glow hover:scale-105 transition-all flex items-center gap-2"><Plus size={20} /> Nuevo Servicio</button>
+            <button onClick={() => { setEditingService(null); resetForm(); setIsModalOpen(true); }} className="bg-brand-gradient text-on-brand px-8 py-3 rounded-lg font-bold text-sm shadow-glow hover:scale-105 transition-all flex items-center gap-2"><Plus size={20} /> Nuevo Servicio</button>
         </div>
       </div>
 
@@ -143,7 +143,7 @@ const ServicesDesktop: React.FC = () => {
                                 </div>
                             </div>
                             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button aria-label="Editar" onClick={() => openEditModal(service)} className="tap-44 w-9 h-9 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted hover:text-text-primary border border-hairline"><Edit2 size={14} /></button>
+                                <button aria-label="Editar" onClick={() => openEditModal(service)} className="tap-44 w-9 h-9 rounded-full bg-tint/5 flex items-center justify-center text-text-muted hover:text-text-primary border border-hairline"><Edit2 size={14} /></button>
                                 <button aria-label="Eliminar" onClick={() => deleteService(service.id)} className="tap-44 w-9 h-9 rounded-full bg-status-danger/10 flex items-center justify-center text-status-danger-soft border border-status-danger/10"><Trash2 size={14} /></button>
                             </div>
                         </div>
@@ -196,7 +196,7 @@ const ServicesDesktop: React.FC = () => {
                                <span className="text-tiny font-semibold uppercase tracking-widest">Subir Imagen</span>
                             </div>
                          )}
-                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                         <div className="absolute inset-0 bg-scrim/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                             <Upload size={24} className="text-text-primary" />
                          </div>
                       </div>
@@ -214,7 +214,7 @@ const ServicesDesktop: React.FC = () => {
                            <button 
                              type="button"
                              onClick={() => setImageUrl('')}
-                             className="mt-3 text-status-danger-soft text-xs font-semibold flex items-center gap-1.5 hover:text-red-300 transition-colors"
+                             className="mt-3 text-status-danger-soft text-xs font-semibold flex items-center gap-1.5 hover:text-status-danger-soft transition-colors"
                            >
                              <X size={14} /> Eliminar imagen actual
                            </button>
@@ -260,7 +260,7 @@ const ServicesDesktop: React.FC = () => {
                 <div><label className={labelClass}>Precio Venta Socio</label><input aria-label="Precio Venta Socio" type="number" step="0.01" value={resellerPrice} onChange={e => setResellerPrice(e.target.value)} className={inputClass} placeholder="0.00" /></div>
              </div>
              <div className="pt-6">
-               <button type="submit" className="w-full h-[60px] bg-brand-gradient text-white rounded-xl font-extrabold text-sm shadow-glow hover:scale-[1.01] transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+               <button type="submit" className="w-full h-[60px] bg-brand-gradient text-on-brand rounded-xl font-extrabold text-sm shadow-glow hover:scale-[1.01] transition-all active:scale-[0.98] flex items-center justify-center gap-3">
                  <Save size={22} /> {editingService ? 'Actualizar Datos' : 'Registrar Servicio'}
                </button>
              </div>

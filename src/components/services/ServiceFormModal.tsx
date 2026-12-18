@@ -99,7 +99,7 @@ const ServiceFormModal: React.FC<ServiceFormModalProps> = ({ isOpen, onClose, in
           <div className="flex items-center gap-4 bg-surface-sunken p-4 rounded-xl border border-hairline">
               <div onClick={() => fileInputRef.current?.click()} className="w-20 h-20 rounded-lg bg-surface-3 border border-border-subtle flex items-center justify-center overflow-hidden cursor-pointer relative group transition-transform active:scale-95">
                 {image_url ? <img alt="Vista previa" src={image_url} className="w-full h-full object-cover" /> : <Camera size={24} className="text-text-disabled" />}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"><Upload size={20} className="text-white" /></div>
+                <div className="absolute inset-0 bg-scrim/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"><Upload size={20} className="text-on-brand" /></div>
               </div>
               <div className="flex-1">
                  <h4 className="text-text-primary font-bold text-sm">Logo o Icono</h4>
@@ -144,7 +144,7 @@ const ServiceFormModal: React.FC<ServiceFormModalProps> = ({ isOpen, onClose, in
             <div className="bg-brand-primary/10 border border-brand-primary/20 rounded-md p-4 flex items-center justify-between"><span className="text-tiny font-semibold text-brand-primary uppercase">Costo Real Unitario</span><span className="text-lg font-bold text-text-primary">${calculatedCost.toFixed(2)}</span></div>
         </div>
 
-        <button type="submit" className="w-full h-[56px] bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md font-bold shadow-glow flex items-center justify-center gap-2 active:scale-95 transition-all">
+        <button type="submit" className="w-full h-[56px] bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md font-bold shadow-glow flex items-center justify-center gap-2 active:scale-95 transition-all">
           <Save size={20} /> {initialData ? 'Actualizar Servicio' : 'Guardar Servicio'}
         </button>
       </form>

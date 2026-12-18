@@ -10,7 +10,7 @@ import { FieldMessage, fieldLabelClass, useFieldIds } from './Field';
  */
 
 const BOX_FOCUS =
-  'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-primary';
+  'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus';
 
 const ROW_CLASS =
   'flex items-start gap-3 cursor-pointer select-none has-[:disabled]:opacity-50 has-[:disabled]:cursor-not-allowed';
@@ -43,7 +43,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           <span
             aria-hidden="true"
             className={cx(
-              'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border bg-surface-sunken text-white transition-colors',
+              'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border bg-surface-sunken text-on-brand transition-colors',
               error ? 'border-status-danger/60' : 'border-border-strong',
               'peer-checked:border-brand-primary peer-checked:bg-brand-primary',
               '[&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100',
@@ -127,7 +127,7 @@ export function RadioGroup<T extends string>({
                 BOX_FOCUS,
               )}
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-primary transition-transform duration-150" />
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-primary transition-transform duration-fast" />
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-medium text-text-primary">{opt.label}</span>

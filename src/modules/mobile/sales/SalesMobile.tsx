@@ -168,15 +168,15 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
          <div className="relative z-20 flex items-center justify-between mb-6">
             <div>
                <h1 className="text-2xl font-black text-text-primary tracking-tight">{viewFails ? 'Agenda de Fallas' : 'Ventas'}</h1>
-               <p className="text-text-muted text-tiny font-semibold uppercase tracking-[0.15em] mt-1">{viewFails ? 'Seguimiento de incidencias' : 'Gestión de servicios'}</p>
+               <p className="text-text-muted text-tiny font-semibold uppercase tracking-loose mt-1">{viewFails ? 'Seguimiento de incidencias' : 'Gestión de servicios'}</p>
             </div>
             <div className="flex gap-2">
                 {!viewFails && (
                     <>
                         <button aria-label="Importar" onClick={() => setIsImportModalOpen(true)} className="w-10 h-10 rounded-md bg-surface-3 border border-border-subtle flex items-center justify-center text-text-muted active:scale-95 transition-all shadow-sm"><Upload size={16} /></button>
-                        <button onClick={() => setIsFilterModalOpen(true)} className={`w-10 h-10 rounded-md flex items-center justify-center border transition-all active:scale-95 shadow-sm relative ${statusFilter !== 'all' ? 'bg-brand-primary/20 border-brand-primary text-brand-primary' : 'bg-surface-3 border border-border-subtle text-text-muted'}`}><Filter size={16} />{statusFilter !== 'all' && <div className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-[0_0_8px_#FF1493]" />}</button>
+                        <button onClick={() => setIsFilterModalOpen(true)} className={`w-10 h-10 rounded-md flex items-center justify-center border transition-all active:scale-95 shadow-sm relative ${statusFilter !== 'all' ? 'bg-brand-primary/20 border-brand-primary text-brand-primary' : 'bg-surface-3 border border-border-subtle text-text-muted'}`}><Filter size={16} />{statusFilter !== 'all' && <div className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-brand-accent rounded-full shadow-[0_0_8px_rgb(var(--brand-accent))]" />}</button>
                         <button aria-label="Ver ventas fallidas" onClick={() => setViewFails(true)} className="w-10 h-10 rounded-md bg-surface-3 border border-border-subtle flex items-center justify-center text-text-muted active:scale-95 transition-all shadow-sm"><ClipboardList size={16} /></button>
-                        <button aria-label="Agregar" onClick={handleNewSale} className={`w-10 h-10 bg-gradient-to-r from-brand-primary to-brand-accent rounded-md flex items-center justify-center text-white shadow-glow active:scale-95 transition-all mt-0 ${isHighlighted ? 'ring-4 ring-white animate-pulse' : ''}`}><Plus size={18} strokeWidth={2.5} /></button>
+                        <button aria-label="Agregar" onClick={handleNewSale} className={`w-10 h-10 bg-gradient-to-r from-brand-primary to-brand-accent rounded-md flex items-center justify-center text-on-brand shadow-glow active:scale-95 transition-all mt-0 ${isHighlighted ? 'ring-4 ring-text-primary animate-pulse' : ''}`}><Plus size={18} strokeWidth={2.5} /></button>
                     </>
                 )}
                 {viewFails && <button aria-label="Cerrar" onClick={() => setViewFails(false)} className="w-10 h-10 rounded-md bg-surface-3 border border-border-subtle flex items-center justify-center text-text-primary active:scale-95"><X size={16} /></button>}
@@ -267,7 +267,7 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
                                     >
                                         
                                         <div className="flex justify-between items-center w-full">
-                                            <div className="flex items-center gap-1 text-nano text-text-disabled font-bold bg-[rgb(var(--fg-rgb))]/5 px-1.5 py-0.5 rounded-md -mt-[7px]">
+                                            <div className="flex items-center gap-1 text-nano text-text-disabled font-bold bg-tint/5 px-1.5 py-0.5 rounded-md -mt-[7px]">
                                                 <Layers size={10} strokeWidth={3} />
                                                 <span>{sale?.screensCount || 1}</span>
                                             </div>
@@ -292,14 +292,14 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
                                         <div className="mt-2 w-full flex justify-between gap-1.5 px-1">
                                             <button 
                                                 onClick={(e) => { e.stopPropagation(); onHandleNotifyFailure(failure); }} 
-                                                className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-muted flex items-center justify-center border border-hairline active:bg-brand-primary/20 active:text-brand-primary transition-all"
+                                                className="tap-44 w-8 h-8 rounded-full bg-tint/5 text-text-muted flex items-center justify-center border border-hairline active:bg-brand-primary/20 active:text-brand-primary transition-all"
                                                 title="Notificar Falla"
                                             >
                                                 <MessageCircle size={14} />
                                             </button>
                                             <button 
                                                 onClick={(e) => { e.stopPropagation(); deleteFailure(failure.id); }} 
-                                                className="tap-44 w-8 h-8 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-disabled flex items-center justify-center border border-hairline active:bg-status-danger/10 active:text-status-danger transition-all"
+                                                className="tap-44 w-8 h-8 rounded-full bg-tint/5 text-text-disabled flex items-center justify-center border border-hairline active:bg-status-danger/10 active:text-status-danger transition-all"
                                                 title="Eliminar"
                                             >
                                                 <Trash2 size={14} />
@@ -321,7 +321,7 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
                                         <div 
                                             key={account.id} 
                                             onClick={() => { haptic('nav'); setExpandedAccountId(isExpanded ? null : account.id); }}
-                                            className="relative w-full bg-surface-1 border border-border-subtle rounded-xl p-4 transition-all duration-300 overflow-hidden cursor-pointer active:bg-[rgb(var(--fg-rgb))]/[0.02]"
+                                            className="relative w-full bg-surface-1 border border-border-subtle rounded-xl p-4 transition-all duration-300 overflow-hidden cursor-pointer active:bg-tint/[0.02]"
                                         >
                                             
                                             <div className="flex flex-col gap-4">
@@ -348,7 +348,7 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
                                                             <div className="text-status-expiring bg-status-expiring/10 p-2 rounded-xl border border-status-expiring/10">
                                                                 <AlertTriangle size={16} strokeWidth={2.5} className="animate-pulse" />
                                                             </div>
-                                                            <div className="flex items-center gap-1 text-tiny font-semibold text-text-disabled bg-[rgb(var(--fg-rgb))]/5 px-2 py-0.5 rounded-lg">
+                                                            <div className="flex items-center gap-1 text-tiny font-semibold text-text-disabled bg-tint/5 px-2 py-0.5 rounded-lg">
                                                                 <Users size={10} />
                                                                 <span>{account.usedScreens}/{account.maxScreens}</span>
                                                             </div>
@@ -410,7 +410,7 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
                                                                                 const s = sales.find(sale => sale.id === f.saleId);
                                                                                 const c = clients.find(client => client.id === s?.clientId);
                                                                                 return (
-                                                                                    <div key={f.id} className="flex items-center justify-between gap-2 bg-[rgb(var(--fg-rgb))]/5 p-2 rounded-xl border border-hairline">
+                                                                                    <div key={f.id} className="flex items-center justify-between gap-2 bg-tint/5 p-2 rounded-xl border border-hairline">
                                                                                         <div className="flex items-center gap-2 min-w-0">
                                                                                             <Avatar name={c?.name || 'Cliente'} size={24} className="rounded-full border border-border-subtle" />
                                                                                             <div className="min-w-0">
@@ -450,7 +450,7 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
                                                     <div className="flex gap-2">
                                                         <button 
                                                             onClick={(e) => { e.stopPropagation(); onHandleSolveAccountFailure(account); }} 
-                                                            className="flex-1 h-12 rounded-md bg-status-success text-black flex items-center justify-center gap-2 shadow-glow-sm active:scale-95 transition-all"
+                                                            className="flex-1 h-12 rounded-md bg-status-success text-on-bright flex items-center justify-center gap-2 shadow-glow-sm active:scale-95 transition-all"
                                                         >
                                                             <CheckCircle2 size={16} strokeWidth={2.5} />
                                                             <span className="text-tiny font-semibold uppercase tracking-widest">Resolver</span>
@@ -484,9 +484,9 @@ const SalesMobile: React.FC<SalesMobileProps> = ({ onBack, initialView = 'sales'
         <div className="space-y-3 pt-2">
             <p className="text-text-disabled text-tiny font-semibold uppercase tracking-widest ml-1 mb-4">Estado de Suscripción</p>
             {filterOptions.map(opt => (
-                <button key={opt.id} onClick={() => { haptic('nav'); setStatusFilter(opt.id as any); setIsFilterModalOpen(false); }} className={`w-full p-4 rounded-2xl border flex items-center justify-between transition-all group ${statusFilter === opt.id ? 'bg-brand-primary/10 border-brand-primary/40' : 'bg-transparent border border-hairline hover:bg-[rgb(var(--fg-rgb))]/5'}`}>
+                <button key={opt.id} onClick={() => { haptic('nav'); setStatusFilter(opt.id as any); setIsFilterModalOpen(false); }} className={`w-full p-4 rounded-2xl border flex items-center justify-between transition-all group ${statusFilter === opt.id ? 'bg-brand-primary/10 border-brand-primary/40' : 'bg-transparent border border-hairline hover:bg-tint/5'}`}>
                     <span className={`text-sm font-bold ${statusFilter === opt.id ? 'text-text-primary' : 'text-text-muted group-hover:text-text-primary'}`}>{opt.label}</span>
-                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${statusFilter === opt.id ? 'bg-brand-primary border-brand-primary text-white shadow-glow-sm' : 'border-zinc-800'}`}>{statusFilter === opt.id && <Check size={12} strokeWidth={3} />}</div>
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${statusFilter === opt.id ? 'bg-brand-primary border-brand-primary text-on-brand shadow-glow-sm' : 'border-border-subtle'}`}>{statusFilter === opt.id && <Check size={12} strokeWidth={3} />}</div>
                 </button>
             ))}
             <div className="pt-4"><button onClick={() => setIsFilterModalOpen(false)} className="w-full py-4 text-text-disabled text-xs font-semibold uppercase tracking-widest active:text-text-primary">Cerrar</button></div>

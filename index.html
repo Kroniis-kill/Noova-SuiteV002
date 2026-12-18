@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="__THEME_COLOR__" />
 
     <!-- Aplica el tema guardado (oscuro/claro/sistema) ANTES de que React
          monte, para evitar el parpadeo del tema equivocado al abrir la
@@ -71,20 +71,7 @@
       elimina la duplicación y el riesgo.
     -->
 
-    <!-- Estilos base -->
-    <style>
-      ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #27272a;
-        border-radius: 9999px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #6A2CFF;
-      }
-    </style>
+    <!-- Los estilos base (scrollbar, etc.) viven en src/index.css; los colores en src/styles/tokens.css -->
 
     <!-- OneSignal SDK Loader -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>

@@ -115,7 +115,7 @@ const WhatsAppMenu: React.FC<WhatsAppMenuProps> = ({ isOpen, onClose, sales, cli
     { id: 'data', label: 'Datos de acceso', desc: 'Correo, clave y perfil', icon: FileText, color: 'text-status-info-soft', bg: 'bg-status-info/10' },
     { id: 'renewal_success', label: 'Renovación', desc: 'Confirma el nuevo vencimiento', icon: RotateCw, color: 'text-status-success-soft', bg: 'bg-status-success/10' },
     { id: 'password', label: 'Nueva clave', desc: 'Avisa el cambio de contraseña', icon: Key, color: 'text-status-warning-soft', bg: 'bg-status-warning/10' },
-    { id: 'replacement', label: 'Garantía', desc: 'Informa la reposición del servicio', icon: ShieldCheck, color: 'text-purple-400', bg: 'bg-purple-500/10' },
+    { id: 'replacement', label: 'Garantía', desc: 'Informa la reposición del servicio', icon: ShieldCheck, color: 'text-accent-purple-soft', bg: 'bg-accent-purple/10' },
     { id: 'warrantyExtension', label: 'Extensión', desc: 'Compensa días por falla', icon: Timer, color: 'text-brand-primary-hi', bg: 'bg-brand-primary/15', badge: compensatedDays > 0 ? `+${compensatedDays}d` : null },
   ];
 
@@ -145,7 +145,7 @@ const WhatsAppMenu: React.FC<WhatsAppMenuProps> = ({ isOpen, onClose, sales, cli
           </div>
           <div className="flex gap-1.5">
             <div className="flex-1 h-[3px] rounded-full bg-brand-primary" />
-            <div className={`flex-1 h-[3px] rounded-full transition-colors ${step === 'config' ? 'bg-brand-primary' : 'bg-[rgb(var(--fg-rgb))]/10'}`} />
+            <div className={`flex-1 h-[3px] rounded-full transition-colors ${step === 'config' ? 'bg-brand-primary' : 'bg-tint/10'}`} />
           </div>
         </div>
 
@@ -154,7 +154,7 @@ const WhatsAppMenu: React.FC<WhatsAppMenuProps> = ({ isOpen, onClose, sales, cli
 
             {/* 1. CLIENTE */}
             <div className="flex items-center gap-3 bg-surface-3 p-3 rounded-xl border border-hairline">
-              <div className="w-11 h-11 rounded-full bg-brand-primary flex items-center justify-center text-white font-bold text-sm shrink-0">
+              <div className="w-11 h-11 rounded-full bg-brand-primary flex items-center justify-center text-on-brand font-bold text-sm shrink-0">
                 {clientName.substring(0, 2).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
@@ -189,7 +189,7 @@ const WhatsAppMenu: React.FC<WhatsAppMenuProps> = ({ isOpen, onClose, sales, cli
                           {isFailing && <span className="text-status-warning-soft flex items-center gap-0.5"><Zap size={10} className="fill-current" /> con falla</span>}
                         </p>
                       </div>
-                      <div className={`w-[22px] h-[22px] rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition-all ${isSelected ? 'bg-brand-primary border-brand-primary text-white' : 'border-border-strong'}`}>
+                      <div className={`w-[22px] h-[22px] rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition-all ${isSelected ? 'bg-brand-primary border-brand-primary text-on-brand' : 'border-border-strong'}`}>
                         {isSelected && <Check size={13} strokeWidth={3} />}
                       </div>
                     </button>
@@ -215,7 +215,7 @@ const WhatsAppMenu: React.FC<WhatsAppMenuProps> = ({ isOpen, onClose, sales, cli
                       <span className="block text-sm font-bold text-text-primary">{opt.label}</span>
                       <span className="block text-caption text-text-disabled mt-0.5 truncate">{opt.desc}</span>
                     </div>
-                    {opt.badge && <span className="px-2 py-0.5 bg-brand-primary text-white rounded-full text-caption font-bold shrink-0">{opt.badge}</span>}
+                    {opt.badge && <span className="px-2 py-0.5 bg-brand-primary text-on-brand rounded-full text-caption font-bold shrink-0">{opt.badge}</span>}
                     <ChevronRight size={16} className="text-text-faint group-hover:text-text-primary shrink-0" />
                   </button>
                 ))}
@@ -288,7 +288,7 @@ const WhatsAppMenu: React.FC<WhatsAppMenuProps> = ({ isOpen, onClose, sales, cli
                   <span className="block text-caption text-text-disabled mt-0.5">Incluye el link al portal del cliente</span>
                 </div>
                 <div className={`w-11 h-[26px] rounded-full relative shrink-0 transition-colors ${includeReceipt ? 'bg-brand-primary' : 'bg-surface-4'}`}>
-                  <div className={`absolute top-[3px] w-5 h-5 rounded-full bg-white transition-all ${includeReceipt ? 'left-[21px]' : 'left-[3px]'}`} />
+                  <div className={`absolute top-[3px] w-5 h-5 rounded-full bg-switch-thumb transition-all ${includeReceipt ? 'left-[21px]' : 'left-[3px]'}`} />
                 </div>
               </button>
             </div>

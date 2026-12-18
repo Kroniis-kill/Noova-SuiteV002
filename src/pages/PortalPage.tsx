@@ -67,7 +67,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
         {/* Header Compacto (Siempre visible) */}
         <div 
           onClick={() => setIsExpanded(!isExpanded)}
-          className="p-4 flex items-center justify-between cursor-pointer active:bg-[rgb(var(--fg-rgb))]/5"
+          className="p-4 flex items-center justify-between cursor-pointer active:bg-tint/5"
         >
             <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-sm bg-surface-3 flex items-center justify-center border border-hairline shrink-0 overflow-hidden">
@@ -112,7 +112,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
                         <Copy size={12} className="text-text-faint group-hover:text-text-primary transition-colors shrink-0" />
                       </div>
                       
-                      <div className="w-full h-px bg-[rgb(var(--fg-rgb))]/5" />
+                      <div className="w-full h-px bg-tint/5" />
                       
                       <div className="flex justify-between items-center group cursor-pointer" onClick={() => copyToClipboard(pass || '', 'Contraseña')}>
                         <div className="flex items-center gap-3 min-w-0 pr-2">
@@ -127,7 +127,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
                       
                       {(pName || pPin) && (
                           <>
-                            <div className="w-full h-px bg-[rgb(var(--fg-rgb))]/5" />
+                            <div className="w-full h-px bg-tint/5" />
                             <div className="grid grid-cols-2 gap-3 pt-1">
                               {pName && (
                                   <div className="bg-surface-1 rounded-md p-2.5 border border-hairline" onClick={() => copyToClipboard(pName, 'Perfil')}>
@@ -151,7 +151,7 @@ const ServiceCard: React.FC<{ service: PortalService; onReport: (s: PortalServic
                         <Calendar size={12} />
                         <span>Vence: <span className="text-text-secondary font-mono">{formatDate(service.expiry_date)}</span></span>
                       </div>
-                      <button onClick={() => onReport(service)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[rgb(var(--fg-rgb))]/5 hover:bg-status-danger/10 text-text-muted hover:text-status-danger-soft font-bold text-micro transition-colors border border-hairline">
+                      <button onClick={() => onReport(service)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-tint/5 hover:bg-status-danger/10 text-text-muted hover:text-status-danger-soft font-bold text-micro transition-colors border border-hairline">
                           <MessageSquareWarning size={12} /> Reportar Falla
                       </button>
                   </div>
@@ -301,13 +301,13 @@ const PortalPage: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-3 gap-3 w-full mb-6 select-none px-4">
                     {[1,2,3,4,5,6,7,8,9].map(n => (
-                        <button key={n} onClick={() => handleNum(n.toString())} className="h-14 rounded-lg bg-surface-1 text-xl font-bold text-text-primary hover:bg-[rgb(var(--fg-rgb))]/5 active:bg-[rgb(var(--fg-rgb))]/10 transition-all border border-border-subtle shadow-sm">{n}</button>
+                        <button key={n} onClick={() => handleNum(n.toString())} className="h-14 rounded-lg bg-surface-1 text-xl font-bold text-text-primary hover:bg-tint/5 active:bg-tint/10 transition-all border border-border-subtle shadow-sm">{n}</button>
                     ))}
                     <div />
-                    <button onClick={() => handleNum('0')} className="h-14 rounded-lg bg-surface-1 text-xl font-bold text-text-primary hover:bg-[rgb(var(--fg-rgb))]/5 active:bg-[rgb(var(--fg-rgb))]/10 transition-all border border-border-subtle shadow-sm">0</button>
-                    <button aria-label="Ver detalle" onClick={handleBackspace} className="h-14 rounded-lg flex items-center justify-center text-text-muted hover:text-text-primary active:bg-[rgb(var(--fg-rgb))]/10 transition-all"><ChevronRight className="rotate-180" size={24} /></button>
+                    <button onClick={() => handleNum('0')} className="h-14 rounded-lg bg-surface-1 text-xl font-bold text-text-primary hover:bg-tint/5 active:bg-tint/10 transition-all border border-border-subtle shadow-sm">0</button>
+                    <button aria-label="Ver detalle" onClick={handleBackspace} className="h-14 rounded-lg flex items-center justify-center text-text-muted hover:text-text-primary active:bg-tint/10 transition-all"><ChevronRight className="rotate-180" size={24} /></button>
                 </div>
-                <button onClick={handleNextStep} disabled={loadingAction || pin.length < 4} className="w-full max-w-[280px] h-14 bg-white text-black rounded-lg font-bold text-sm shadow-xl active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
+                <button onClick={handleNextStep} disabled={loadingAction || pin.length < 4} className="w-full max-w-[280px] h-14 bg-inverse text-on-inverse rounded-lg font-bold text-sm shadow-xl active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
                     {loadingAction ? <RefreshCw className="animate-spin" size={18} /> : (isSetup && !confirmPin ? 'Siguiente' : 'Acceder')} 
                     {!loadingAction && <ArrowRight size={16} strokeWidth={3} />}
                 </button>
@@ -324,12 +324,12 @@ const PortalPage: React.FC = () => {
               <div className="relative z-10 flex justify-between items-center mb-8">
                   <div className="flex items-center gap-2">
                      {branding?.logo ? (<img src={branding.logo} alt="Logo" className="h-8 w-auto object-contain" />) : (<AnimatedLogo size={24} isStatic showFill={false} />)}
-                     <span className="text-xs font-semibold text-text-primary tracking-[0.2em] uppercase">{branding?.name || 'Noova Suite'}</span>
+                     <span className="text-xs font-semibold text-text-primary tracking-eyebrow uppercase">{branding?.name || 'Noova Suite'}</span>
                   </div>
-                  <button aria-label="Cerrar sesión" onClick={handleLogout} className="w-10 h-10 rounded-full bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted hover:text-text-primary border border-hairline active:scale-90 transition-all"><LogOut size={18} /></button>
+                  <button aria-label="Cerrar sesión" onClick={handleLogout} className="w-10 h-10 rounded-full bg-tint/5 flex items-center justify-center text-text-muted hover:text-text-primary border border-hairline active:scale-90 transition-all"><LogOut size={18} /></button>
               </div>
               <div className="relative z-10 flex items-center gap-5">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent p-0.5 shadow-glow"><div className="w-full h-full bg-surface-1 rounded-lg flex items-center justify-center overflow-hidden"><User size={32} className="text-white" /></div></div>
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent p-0.5 shadow-glow"><div className="w-full h-full bg-surface-1 rounded-lg flex items-center justify-center overflow-hidden"><User size={32} className="text-on-brand" /></div></div>
                   <div><h1 className="text-xl font-bold text-text-primary tracking-tight">{clientData?.name}</h1><div className="flex items-center gap-2 mt-1"><span className="px-2.5 py-0.5 bg-status-success/10 border border-status-success/20 text-status-success-soft text-micro font-bold rounded-lg uppercase tracking-wider">Acceso Verificado</span></div></div>
               </div>
           </div>
@@ -345,7 +345,7 @@ const PortalPage: React.FC = () => {
                   services.map((service, idx) => <ServiceCard key={idx} service={service} onReport={handleReportIssue} />)
               )}
               
-              <div className="mt-12 text-center opacity-30 pb-8"><p className="text-tiny text-text-disabled font-semibold uppercase tracking-[0.3em]">Noova Suite • Client Portal</p></div>
+              <div className="mt-12 text-center opacity-30 pb-8"><p className="text-tiny text-text-disabled font-semibold uppercase tracking-ultra">Noova Suite • Client Portal</p></div>
           </div>
       </div>
   );

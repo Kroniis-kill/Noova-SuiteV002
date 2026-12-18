@@ -48,7 +48,7 @@ const NativeSplash: React.FC = () => {
     <div
       aria-hidden="true"
       style={{
-        position: 'fixed', inset: 0, zIndex: 2147483647, background: '#020203',
+        position: 'fixed', inset: 0, zIndex: 2147483647, background: 'rgb(var(--splash-bg))',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         overflow: 'hidden', opacity: phase === 'fade' ? 0 : 1,
         transition: `opacity ${FADE_MS}ms ease-out`,
@@ -57,19 +57,19 @@ const NativeSplash: React.FC = () => {
       }}
     >
       <style>{CSS}</style>
-      <div className="nv-glow" style={{ position: 'absolute', left: '50%', top: '50%', width: 520, height: 520, marginLeft: -260, marginTop: -300, background: 'radial-gradient(circle, rgba(168,54,255,.3) 0%, rgba(255,20,147,.1) 40%, rgba(2,2,3,0) 70%)' }} />
-      <div className="nv-ring" style={{ position: 'absolute', left: '50%', top: '50%', width: 240, height: 240, marginLeft: -120, marginTop: -250, borderRadius: 60, border: '2px solid rgba(255,20,147,.7)' }} />
-      <div className="nv-ring2" style={{ position: 'absolute', left: '50%', top: '50%', width: 240, height: 240, marginLeft: -120, marginTop: -250, borderRadius: 60, border: '2px solid rgba(168,54,255,.7)' }} />
+      <div className="nv-glow" style={{ position: 'absolute', left: '50%', top: '50%', width: 520, height: 520, marginLeft: -260, marginTop: -300, background: 'radial-gradient(circle, rgb(var(--splash-glow) / .3) 0%, rgb(var(--brand-accent) / .1) 40%, rgb(var(--splash-bg) / 0) 70%)' }} />
+      <div className="nv-ring" style={{ position: 'absolute', left: '50%', top: '50%', width: 240, height: 240, marginLeft: -120, marginTop: -250, borderRadius: 60, border: '2px solid rgb(var(--brand-accent) / .7)' }} />
+      <div className="nv-ring2" style={{ position: 'absolute', left: '50%', top: '50%', width: 240, height: 240, marginLeft: -120, marginTop: -250, borderRadius: 60, border: '2px solid rgb(var(--splash-glow) / .7)' }} />
       <img
         className="nv-pop"
         src="/splash-logo.png"
         alt=""
         style={{ position: 'relative', display: 'block', width: 260, height: 260, objectFit: 'contain', WebkitMaskImage: 'radial-gradient(circle, #000 52%, transparent 71%)', maskImage: 'radial-gradient(circle, #000 52%, transparent 71%)' }}
       />
-      <div className="nv-text" style={{ position: 'relative', marginTop: 8, fontSize: 22, fontWeight: 500, letterSpacing: '.32em', textIndent: '.32em', color: '#f3eaff' }}>NOOVA</div>
-      <div className="nv-sub" style={{ position: 'relative', marginTop: 6, fontSize: 11, fontWeight: 300, letterSpacing: '.5em', textIndent: '.5em', color: '#b9a6d6' }}>SUITE</div>
-      <div style={{ position: 'absolute', left: '50%', bottom: 96, width: 120, height: 3, marginLeft: -60, borderRadius: 3, background: 'rgba(255,255,255,.08)', overflow: 'hidden' }}>
-        <div className="nv-bar" style={{ width: '40%', height: '100%', borderRadius: 3, background: 'linear-gradient(90deg,#7c3aff,#ff1493)' }} />
+      <div className="nv-text" style={{ position: 'relative', marginTop: 8, fontSize: 22, fontWeight: 500, letterSpacing: '.32em', textIndent: '.32em', color: 'rgb(var(--splash-fg))' }}>NOOVA</div>
+      <div className="nv-sub" style={{ position: 'relative', marginTop: 6, fontSize: 11, fontWeight: 300, letterSpacing: '.5em', textIndent: '.5em', color: 'rgb(var(--splash-fg-muted))' }}>SUITE</div>
+      <div style={{ position: 'absolute', left: '50%', bottom: 96, width: 120, height: 3, marginLeft: -60, borderRadius: 3, background: 'rgb(var(--splash-fg) / .08)', overflow: 'hidden' }}>
+        <div className="nv-bar" style={{ width: '40%', height: '100%', borderRadius: 3, background: 'linear-gradient(90deg, rgb(var(--brand-primary-hi)), rgb(var(--brand-accent)))' }} />
       </div>
     </div>
   );

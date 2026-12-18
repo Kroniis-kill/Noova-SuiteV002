@@ -13,7 +13,7 @@ export const fieldLabelClass =
 
 /** Estilo del <input>/<select>/<textarea> interno (la caja la dibuja el contenedor). */
 export const fieldControlClass =
-  'w-full min-w-0 bg-transparent border-0 rounded-md p-0 text-sm font-medium text-text-primary ' +
+  'w-full min-w-0 bg-transparent border-0 rounded-control p-0 text-sm font-medium text-text-primary ' +
   'placeholder:text-text-disabled outline-none ring-0 disabled:cursor-not-allowed';
 
 export type FieldSize = 'sm' | 'md';
@@ -29,14 +29,14 @@ interface ShellOptions {
 /** Clases de la caja visual del campo. */
 export function fieldShellClass({ error, success, disabled, multiline, size = 'md' }: ShellOptions): string {
   return cx(
-    'relative flex gap-3 px-4 bg-surface-sunken border rounded-md transition-all duration-150',
-    multiline ? 'items-start py-3' : cx('items-center', size === 'sm' ? 'h-11' : 'h-[52px]'),
+    'relative flex gap-3 px-4 bg-surface-sunken border rounded-control transition-all duration-fast',
+    multiline ? 'items-start py-3' : cx('items-center', size === 'sm' ? 'h-control-sm' : 'h-control-md'),
     'focus-within:outline focus-within:outline-2 focus-within:outline-offset-0',
     error
       ? 'border-status-danger/60 focus-within:border-status-danger focus-within:outline-status-danger/20'
       : success
         ? 'border-status-success/50 focus-within:border-status-success focus-within:outline-status-success/20'
-        : 'border-border-subtle hover:border-border-strong focus-within:border-brand-primary/60 focus-within:outline-brand-primary/20',
+        : 'border-border-subtle hover:border-border-strong focus-within:border-focus/60 focus-within:outline-focus/20',
     disabled && 'opacity-50 cursor-not-allowed hover:border-border-subtle',
   );
 }

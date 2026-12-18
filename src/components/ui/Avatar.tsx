@@ -1,6 +1,7 @@
 
 import React, { useMemo } from 'react';
 
+import { AVATAR_GRADIENTS } from '../../theme/palette';
 interface AvatarProps {
   name: string;
   image?: string;
@@ -9,16 +10,7 @@ interface AvatarProps {
   fallbackIcon?: React.ReactNode;
 }
 
-const COLORS = [
-  ['#6A2CFF', '#B621FF'], // Primary Purple/Accent
-  ['#FF1493', '#FF69B4'], // Pink
-  ['#10b981', '#34d399'], // Emerald
-  ['#f59e0b', '#fbbf24'], // Amber
-  ['#3b82f6', '#60a5fa'], // Blue
-  ['#6366f1', '#8b5cf6'], // Indigo
-  ['#f43f5e', '#fb7185'], // Rose
-  ['#06b6d4', '#22d3ee'], // Cyan
-];
+const COLORS = AVATAR_GRADIENTS;
 
 const Avatar: React.FC<AvatarProps> = React.memo(({ 
   name, 

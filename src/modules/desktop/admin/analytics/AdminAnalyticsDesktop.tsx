@@ -16,7 +16,7 @@ const AdminAnalyticsDesktop: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
   const StatCard = ({ title, value, icon: Icon, color }: any) => (
      <div className="bg-surface-zinc/60 backdrop-blur-xl border border-border-subtle rounded-xl p-5 flex items-center gap-4">
-        <div className={`w-12 h-12 rounded-md flex items-center justify-center ${color} bg-[rgb(var(--fg-rgb))]/5`}>
+        <div className={`w-12 h-12 rounded-md flex items-center justify-center ${color} bg-tint/5`}>
            <Icon size={24} />
         </div>
         <div>
@@ -29,7 +29,7 @@ const AdminAnalyticsDesktop: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
        <div className="flex items-center gap-4">
-          <button aria-label="Volver" onClick={onBack} className="w-10 h-10 rounded-md bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-secondary hover:bg-[rgb(var(--fg-rgb))]/10 transition-colors">
+          <button aria-label="Volver" onClick={onBack} className="w-10 h-10 rounded-md bg-tint/5 flex items-center justify-center text-text-secondary hover:bg-tint/10 transition-colors">
              <ArrowLeft size={20} />
           </button>
           <h1 className="text-3xl font-bold text-text-primary">Analytics</h1>

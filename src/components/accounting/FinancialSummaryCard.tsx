@@ -7,6 +7,7 @@ import {
 import { AreaChart, Area, XAxis, Tooltip, ResponsiveContainer, CartesianGrid, YAxis } from 'recharts';
 import { motion } from 'framer-motion';
 
+import { cssColor } from '../../theme/tokens';
 const FinancialSummaryCard: React.FC = () => {
   const { getSummaryForPeriod, settings, movements } = useData();
   const [period, setPeriod] = useState<'week' | 'month' | 'year'>('month');
@@ -42,7 +43,7 @@ const FinancialSummaryCard: React.FC = () => {
                 <BarChart3 className="text-brand-primary" size={16} />
                 Inteligencia Real
              </h2>
-             <p className="text-text-faint text-nano font-black uppercase tracking-[0.2em] mt-1">Análisis de Flujo</p>
+             <p className="text-text-faint text-nano font-black uppercase tracking-eyebrow mt-1">Análisis de Flujo</p>
           </div>
           
           <div className="flex bg-bg p-1 rounded-sm border border-hairline">
@@ -90,8 +91,8 @@ const FinancialSummaryCard: React.FC = () => {
              <AreaChart data={chartData}>
                 <defs>
                    <linearGradient id="gradIncMin" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.1}/>
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                      <stop offset="5%" stopColor={cssColor('status-success')} stopOpacity={0.1}/>
+                      <stop offset="95%" stopColor={cssColor('status-success')} stopOpacity={0}/>
                    </linearGradient>
                 </defs>
                 <XAxis dataKey="name" hide />
@@ -99,7 +100,7 @@ const FinancialSummaryCard: React.FC = () => {
                 <Tooltip 
                     contentStyle={{ backgroundColor: 'rgb(var(--surface-2))', border: '1px solid rgb(var(--fg-rgb) / 0.08)', borderRadius: '10px', fontSize: '9px' }}
                 />
-                <Area type="monotone" dataKey="ingresos" stroke="#10b981" strokeWidth={2} fill="url(#gradIncMin)" />
+                <Area type="monotone" dataKey="ingresos" stroke={cssColor('status-success')} strokeWidth={2} fill="url(#gradIncMin)" />
              </AreaChart>
           </ResponsiveContainer>
        </div>
@@ -110,7 +111,7 @@ const FinancialSummaryCard: React.FC = () => {
                 <PieChart size={16} strokeWidth={2} />
              </div>
              <div>
-                <p className="text-nano text-text-faint font-black uppercase tracking-[0.2em]">Margen Neto</p>
+                <p className="text-nano text-text-faint font-black uppercase tracking-eyebrow">Margen Neto</p>
                 <p className="text-sm font-bold text-text-primary font-mono">{margin.toFixed(1)}%</p>
              </div>
           </div>

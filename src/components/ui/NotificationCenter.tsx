@@ -67,7 +67,7 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
     switch (priority) {
       case 'high': return <span className="px-2 py-0.5 rounded-full bg-status-danger/10 text-status-danger text-micro font-black uppercase tracking-widest border border-status-danger/20">Urgente</span>;
       case 'medium': return <span className="px-2 py-0.5 rounded-full bg-status-warning/10 text-status-warning text-micro font-black uppercase tracking-widest border border-status-warning/20">Pendiente</span>;
-      default: return <span className="px-2 py-0.5 rounded-full bg-zinc-500/10 text-text-disabled text-micro font-black uppercase tracking-widest border border-zinc-500/20">Info</span>;
+      default: return <span className="px-2 py-0.5 rounded-full bg-status-neutral/10 text-text-disabled text-micro font-black uppercase tracking-widest border border-status-neutral/20">Info</span>;
     }
   };
 
@@ -125,22 +125,22 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
             <div className="min-w-0">
               <div className="flex flex-wrap gap-2 mb-1.5">
                 {getPriorityBadge(n.priority)}
-                <span className="px-2 py-0.5 rounded-full bg-[rgb(var(--fg-rgb))]/5 text-text-muted text-micro font-black uppercase tracking-widest border border-border-subtle">{n.type}</span>
+                <span className="px-2 py-0.5 rounded-full bg-tint/5 text-text-muted text-micro font-black uppercase tracking-widest border border-border-subtle">{n.type}</span>
               </div>
               <h3 className="text-lg font-black text-text-primary leading-tight">{n.title}</h3>
               <p className="text-tiny text-text-disabled font-mono mt-1 uppercase tracking-wider">{new Date(n.date).toLocaleString()}</p>
             </div>
           </div>
 
-          <div className="bg-black/20 rounded-lg p-4 border border-hairline mb-6 relative z-10">
+          <div className="bg-scrim/20 rounded-lg p-4 border border-hairline mb-6 relative z-10">
             <p className="text-sm text-text-secondary leading-relaxed font-medium">
               {n.message}
             </p>
           </div>
 
           {(client || account) && (
-            <div className="bg-[rgb(var(--fg-rgb))]/5 rounded-lg p-4 border border-hairline mb-6 animate-in fade-in zoom-in-95 duration-500">
-              <h4 className="text-tiny font-bold text-text-disabled uppercase tracking-[0.2em] mb-3">Información Relevante</h4>
+            <div className="bg-tint/5 rounded-lg p-4 border border-hairline mb-6 animate-in fade-in zoom-in-95 duration-500">
+              <h4 className="text-tiny font-bold text-text-disabled uppercase tracking-eyebrow mb-3">Información Relevante</h4>
               {client && (
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-brand-primary/20 flex items-center justify-center text-brand-primary font-semibold text-xs">{client.name.charAt(0)}</div>
@@ -152,7 +152,7 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
               )}
               {account && (
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center text-text-muted"><Package size={18} /></div>
+                  <div className="w-10 h-10 rounded-lg bg-surface-4 flex items-center justify-center text-text-muted"><Package size={18} /></div>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-text-primary truncate">{account.email}</p>
                     <p className="text-tiny text-text-disabled font-mono uppercase">Vence: {formatDate(account.endDate)}</p>
@@ -166,7 +166,7 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
             {n.type === 'expiry' && client && (
               <button 
                 onClick={() => handleWhatsApp(n)}
-                className="flex items-center justify-center gap-2 h-12 bg-brand-whatsapp text-black rounded-2xl font-bold text-caption uppercase tracking-wider shadow-lg shadow-brand-whatsapp/20 active:scale-95 transition-all"
+                className="flex items-center justify-center gap-2 h-12 bg-brand-whatsapp text-on-bright rounded-2xl font-bold text-caption uppercase tracking-wider shadow-lg shadow-brand-whatsapp/20 active:scale-95 transition-all"
               >
                 <MessageCircle size={16} /> WhatsApp
               </button>
@@ -175,8 +175,8 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
               onClick={() => executeAction(n)}
               className={`flex items-center justify-center gap-2 h-12 rounded-2xl font-bold text-caption uppercase tracking-wider active:scale-95 transition-all ${
                 n.type === 'expiry' && client 
-                  ? 'bg-white text-black' 
-                  : 'col-span-2 bg-gradient-to-r from-brand-primary to-brand-accent text-white shadow-glow'
+                  ? 'bg-inverse text-on-inverse' 
+                  : 'col-span-2 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand shadow-glow'
               }`}
             >
               <Eye size={16} /> Ver registro
@@ -194,7 +194,7 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
           {!selectedNotification && (
             <div className="space-y-4 shrink-0 mb-4 animate-in fade-in slide-in-from-top-2 duration-300">
                {/* Elegant Category Filters */}
-               <div className="flex bg-black/20 p-1 rounded-md border border-hairline overflow-x-auto no-scrollbar">
+               <div className="flex bg-scrim/20 p-1 rounded-md border border-hairline overflow-x-auto no-scrollbar">
                   {[
                     { id: 'all', label: 'Todo', icon: Bell },
                     { id: 'expiry', label: 'Ventas', icon: Calendar },
@@ -252,9 +252,9 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
              ) : (
                <div className="space-y-2.5 pb-4 animate-in fade-in duration-500">
                   {filtered.length === 0 ? (
-                      <div className="h-full flex flex-col items-center justify-center text-text-disabled py-20 px-6 border border-dashed border-hairline rounded-2xl bg-[rgb(var(--fg-rgb))]/[0.01]">
-                        <div className="w-16 h-16 bg-[rgb(var(--fg-rgb))]/5 rounded-xl flex items-center justify-center mb-4"><Check size={32} className="text-status-success/40" /></div>
-                        <h3 className="text-tiny font-black text-text-faint uppercase tracking-[0.2em]">Sin pendientes</h3>
+                      <div className="h-full flex flex-col items-center justify-center text-text-disabled py-20 px-6 border border-dashed border-hairline rounded-2xl bg-tint/[0.01]">
+                        <div className="w-16 h-16 bg-tint/5 rounded-xl flex items-center justify-center mb-4"><Check size={32} className="text-status-success/40" /></div>
+                        <h3 className="text-tiny font-black text-text-faint uppercase tracking-eyebrow">Sin pendientes</h3>
                         <p className="text-xs mt-1 text-text-disabled italic text-center">No hay notificaciones que coincidan con los filtros seleccionados.</p>
                       </div>
                   ) : (
@@ -270,19 +270,19 @@ const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, onClose
                             <div className={`w-11 h-11 rounded-md flex items-center justify-center shrink-0 border transition-all ${
                               item.priority === 'high' 
                                 ? 'bg-status-danger/10 border-status-danger/20 text-status-danger' 
-                                : 'bg-[rgb(var(--fg-rgb))]/5 border-hairline text-text-muted group-hover:text-text-primary'
+                                : 'bg-tint/5 border-hairline text-text-muted group-hover:text-text-primary'
                             }`}>
                               {getIcon(item.type, item.priority)}
                             </div>
 
                             <div className="flex-1 min-w-0">
                                 <div className="flex justify-between items-start mb-0.5">
-                                  <h4 className={`text-xs font-semibold truncate pr-2 ${item.priority === 'high' ? 'text-red-100' : 'text-text-primary'}`}>{item.title}</h4>
-                                  <span className="text-micro text-text-disabled whitespace-nowrap font-mono bg-[rgb(var(--fg-rgb))]/5 px-1.5 py-0.5 rounded uppercase tracking-tighter shrink-0">{new Date(item.date).toLocaleDateString(undefined, { day: '2-digit', month: 'short' })}</span>
+                                  <h4 className={`text-xs font-semibold truncate pr-2 ${item.priority === 'high' ? 'text-status-danger-soft' : 'text-text-primary'}`}>{item.title}</h4>
+                                  <span className="text-micro text-text-disabled whitespace-nowrap font-mono bg-tint/5 px-1.5 py-0.5 rounded uppercase tracking-tighter shrink-0">{new Date(item.date).toLocaleDateString(undefined, { day: '2-digit', month: 'short' })}</span>
                                 </div>
                                 <p className="text-caption text-text-muted leading-snug line-clamp-1">{item.message}</p>
                                 <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-micro font-black uppercase text-text-faint tracking-wider bg-[rgb(var(--fg-rgb))]/5 px-1.5 rounded">{item.type}</span>
+                                  <span className="text-micro font-black uppercase text-text-faint tracking-wider bg-tint/5 px-1.5 rounded">{item.type}</span>
                                   {item.priority === 'high' && <span className="text-micro font-black uppercase text-status-danger/80 animate-pulse">Urgente</span>}
                                 </div>
                             </div>

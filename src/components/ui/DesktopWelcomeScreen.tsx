@@ -60,7 +60,7 @@ const DesktopWelcomeScreen: React.FC<DesktopWelcomeScreenProps> = ({ onFinish })
       <motion.div 
         variants={floatingVariants}
         animate="animate"
-        className="absolute left-[15%] top-[30%] w-20 h-20 bg-[rgb(var(--fg-rgb))]/5 backdrop-blur-md rounded-xl border border-border-subtle flex items-center justify-center shadow-2xl hidden lg:flex"
+        className="absolute left-[15%] top-[30%] w-20 h-20 bg-tint/5 backdrop-blur-md rounded-xl border border-border-subtle flex items-center justify-center shadow-2xl hidden lg:flex"
       >
          <LayoutGrid size={32} className="text-brand-primary" />
       </motion.div>
@@ -68,7 +68,7 @@ const DesktopWelcomeScreen: React.FC<DesktopWelcomeScreenProps> = ({ onFinish })
       <motion.div 
         variants={floatingVariantsReverse}
         animate="animate"
-        className="absolute right-[15%] bottom-[30%] w-24 h-24 bg-[rgb(var(--fg-rgb))]/5 backdrop-blur-md rounded-2xl border border-border-subtle flex items-center justify-center shadow-2xl hidden lg:flex"
+        className="absolute right-[15%] bottom-[30%] w-24 h-24 bg-tint/5 backdrop-blur-md rounded-2xl border border-border-subtle flex items-center justify-center shadow-2xl hidden lg:flex"
       >
          <Zap size={40} className="text-brand-accent" />
       </motion.div>
@@ -86,7 +86,7 @@ const DesktopWelcomeScreen: React.FC<DesktopWelcomeScreenProps> = ({ onFinish })
 
          {/* Text Content */}
          <motion.div variants={itemVariants} className="space-y-6 max-w-2xl">
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-zinc-400 pb-2">
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-text-primary via-text-primary to-text-muted pb-2">
                Bienvenido a Noova Suite
             </h1>
             
@@ -103,19 +103,19 @@ const DesktopWelcomeScreen: React.FC<DesktopWelcomeScreenProps> = ({ onFinish })
          <motion.div variants={itemVariants} className="mt-12">
             <button
                onClick={onFinish}
-               className="group relative inline-flex items-center justify-center gap-3 px-10 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md font-bold text-lg shadow-[0_0_40px_-10px_rgba(106,44,255,0.5)] hover:shadow-[0_0_60px_-10px_rgba(106,44,255,0.7)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+               className="group relative inline-flex items-center justify-center gap-3 px-10 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md font-bold text-lg shadow-[0_0_40px_-10px_rgb(var(--brand-primary)/0.5)] hover:shadow-[0_0_60px_-10px_rgb(var(--brand-primary)/0.7)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
             >
                <span className="relative z-10 flex items-center gap-2">
                   Iniciar <ArrowRight size={20} strokeWidth={3} className="group-hover:translate-x-1 transition-transform" />
                </span>
                
                {/* Inner Shine */}
-               <div className="absolute inset-0 rounded-xl bg-[rgb(var(--fg-rgb))]/20 opacity-0 group-hover:opacity-100 transition-opacity blur-md" />
+               <div className="absolute inset-0 rounded-xl bg-tint/20 opacity-0 group-hover:opacity-100 transition-opacity blur-md" />
             </button>
          </motion.div>
 
          {/* Footer Note */}
-         <motion.div variants={itemVariants} className="mt-16 flex items-center gap-2 text-text-faint text-xs font-medium uppercase tracking-widest bg-[rgb(var(--fg-rgb))]/5 px-4 py-2 rounded-full border border-hairline">
+         <motion.div variants={itemVariants} className="mt-16 flex items-center gap-2 text-text-faint text-xs font-medium uppercase tracking-widest bg-tint/5 px-4 py-2 rounded-full border border-hairline">
             <ShieldCheck size={12} />
             <span>Entorno Seguro & Sincronizado</span>
          </motion.div>

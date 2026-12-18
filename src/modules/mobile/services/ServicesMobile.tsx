@@ -173,7 +173,7 @@ const ServicesMobile: React.FC<ServicesMobileProps> = ({ onBack }) => {
                     <span className="text-nano font-bold uppercase">Subir</span>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <div className="absolute inset-0 bg-scrim/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                    <Upload size={20} className="text-text-primary" />
                 </div>
               </div>
@@ -262,7 +262,7 @@ const ServicesMobile: React.FC<ServicesMobileProps> = ({ onBack }) => {
             size="sm"
             aria-label="Agregar servicio"
             onClick={() => { resetForm(); setIsAddModalOpen(true); }}
-            className={isHighlighted ? 'ring-4 ring-white animate-pulse' : ''}
+            className={isHighlighted ? 'ring-4 ring-text-primary animate-pulse' : ''}
           >
             <Plus size={22} strokeWidth={2.5} />
           </Button>
@@ -310,7 +310,7 @@ const ServicesMobile: React.FC<ServicesMobileProps> = ({ onBack }) => {
                       </div>
                    </div>
                    <div className="flex gap-2">
-                      <button aria-label="Editar" onClick={() => handleEditClick(svc)} className="tap-44 w-9 h-9 rounded-sm bg-[rgb(var(--fg-rgb))]/5 flex items-center justify-center text-text-muted active:scale-90 transition-all"><Edit2 size={15} /></button>
+                      <button aria-label="Editar" onClick={() => handleEditClick(svc)} className="tap-44 w-9 h-9 rounded-sm bg-tint/5 flex items-center justify-center text-text-muted active:scale-90 transition-all"><Edit2 size={15} /></button>
                       <button aria-label="Eliminar" onClick={() => deleteService(svc.id)} className="tap-44 w-9 h-9 rounded-sm bg-status-danger/10 flex items-center justify-center text-status-danger-soft active:scale-90 transition-all"><Trash2 size={15} /></button>
                    </div>
                 </div>
@@ -327,14 +327,14 @@ const ServicesMobile: React.FC<ServicesMobileProps> = ({ onBack }) => {
       <Modal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} title="Nuevo Servicio">
         <form onSubmit={handleAdd} className="pb-4">
            {renderFields()}
-           <button type="submit" className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md font-bold shadow-glow mt-8 flex items-center justify-center gap-2 active:scale-95 transition-all"><Save size={20} /> Guardar Servicio</button>
+           <button type="submit" className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md font-bold shadow-glow mt-8 flex items-center justify-center gap-2 active:scale-95 transition-all"><Save size={20} /> Guardar Servicio</button>
         </form>
       </Modal>
 
       <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} title="Editar Servicio">
         <form onSubmit={handleUpdateSubmit} className="pb-4">
            {renderFields()}
-           <button type="submit" className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-md font-bold shadow-glow mt-8 flex items-center justify-center gap-2 active:scale-95 transition-all"><Save size={20} /> Actualizar Datos</button>
+           <button type="submit" className="w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-on-brand rounded-md font-bold shadow-glow mt-8 flex items-center justify-center gap-2 active:scale-95 transition-all"><Save size={20} /> Actualizar Datos</button>
         </form>
       </Modal>
 

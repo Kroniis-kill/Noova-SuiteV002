@@ -31,7 +31,7 @@ const ContactoCard: React.FC<ContactoCardProps> = React.memo(({ client, onClick,
 
   const getTagBadge = (tag: string) => {
       switch(tag) {
-          case 'VIP': return <span key={tag} className="text-micro bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-bold uppercase"><Star size={8} className="fill-yellow-500" /> VIP</span>;
+          case 'VIP': return <span key={tag} className="text-micro bg-status-warning/10 text-status-warning-soft border border-status-warning/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-bold uppercase"><Star size={8} className="fill-status-warning-soft" /> VIP</span>;
           case 'Problemático': return <span key={tag} className="text-micro bg-status-expiring/10 text-status-expiring border border-status-expiring/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-bold uppercase"><AlertTriangle size={8} /> Prob.</span>;
           case 'Nuevo': return <span key={tag} className="text-micro bg-status-info/10 text-status-info-soft border border-status-info/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-bold uppercase"><Zap size={8} /> Nuevo</span>;
           case 'Frecuente': return <span key={tag} className="text-micro bg-status-success/10 text-status-success-soft border border-status-success/20 px-1.5 py-0.5 rounded flex items-center gap-1 font-bold uppercase"><Clock size={8} /> Frec.</span>;
@@ -63,7 +63,7 @@ const ContactoCard: React.FC<ContactoCardProps> = React.memo(({ client, onClick,
          <div className="relative shrink-0">
             <Avatar name={client.name} size={48} className={`rounded-full shadow-lg border ${client.isBlocked ? 'border-status-danger/30' : 'border-border-subtle'}`} />
             <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-[3px] ${isActive ? 'border-surface-zinc' : 'border-surface-1'} flex items-center justify-center bg-surface-1`}>
-               {client.isBlocked ? (<div className="w-full h-full rounded-full bg-status-danger flex items-center justify-center"><Ban size={8} className="text-white" /></div>) : (<div className={`w-2 h-2 rounded-full ${client.activeServices > 0 ? 'bg-status-success shadow-dot-success-sm' : 'bg-zinc-600'}`} />)}
+               {client.isBlocked ? (<div className="w-full h-full rounded-full bg-status-danger flex items-center justify-center"><Ban size={8} className="text-on-brand" /></div>) : (<div className={`w-2 h-2 rounded-full ${client.activeServices > 0 ? 'bg-status-success shadow-dot-success-sm' : 'bg-border-strong'}`} />)}
             </div>
          </div>
          
@@ -71,11 +71,11 @@ const ContactoCard: React.FC<ContactoCardProps> = React.memo(({ client, onClick,
             <div className="flex justify-between items-start">
                 <div className="flex flex-col gap-1 w-full">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h3 className={`text-[14px] font-bold truncate leading-tight ${isActive ? 'text-text-primary' : client.isBlocked ? 'text-red-200' : 'text-text-secondary group-hover:text-text-primary'}`}>
+                        <h3 className={`text-body font-bold truncate leading-tight ${isActive ? 'text-text-primary' : client.isBlocked ? 'text-status-danger-soft' : 'text-text-secondary group-hover:text-text-primary'}`}>
                            {client.name}
                         </h3>
                         {displayTags.length > 0 && (<div className="flex flex-wrap gap-1">{displayTags.map(tag => getTagBadge(tag))}</div>)}
-                        {client.isBlocked && <span className="text-micro bg-status-danger text-white px-1.5 py-0.5 rounded font-bold uppercase">Bloqueado</span>}
+                        {client.isBlocked && <span className="text-micro bg-status-danger text-on-brand px-1.5 py-0.5 rounded font-bold uppercase">Bloqueado</span>}
                     </div>
                 </div>
 
@@ -93,7 +93,7 @@ const ContactoCard: React.FC<ContactoCardProps> = React.memo(({ client, onClick,
                 <button 
                 onClick={handleHistory}
                 className={`tap-44 
-                    w-8 h-8 rounded-sm flex items-center justify-center transition-all bg-[rgb(var(--fg-rgb))]/5 text-text-disabled hover:text-brand-primary hover:bg-brand-primary/10 border border-border-subtle
+                    w-8 h-8 rounded-sm flex items-center justify-center transition-all bg-tint/5 text-text-disabled hover:text-brand-primary hover:bg-brand-primary/10 border border-border-subtle
                 `}
                 title="Historial de compras"
                 >
@@ -105,8 +105,8 @@ const ContactoCard: React.FC<ContactoCardProps> = React.memo(({ client, onClick,
                 className={`tap-44 
                     w-8 h-8 rounded-sm flex items-center justify-center transition-all shrink-0
                     ${isActive 
-                        ? 'bg-brand-whatsapp text-black shadow-lg hover:brightness-110' 
-                        : 'bg-[rgb(var(--fg-rgb))]/5 text-text-disabled hover:text-brand-whatsapp hover:bg-brand-whatsapp/10 border border-border-subtle'
+                        ? 'bg-brand-whatsapp text-on-bright shadow-lg hover:brightness-110' 
+                        : 'bg-tint/5 text-text-disabled hover:text-brand-whatsapp hover:bg-brand-whatsapp/10 border border-border-subtle'
                     }
                 `}
             >
